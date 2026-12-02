@@ -1,0 +1,75 @@
+// nexus auto-update: when the site has changed since this browser last visited, throw away
+// everything old (cookies, caches, service workers, proxy data, cached lists) and reload
+// once, so nobody ends up with an old look or a broken proxy. settings are kept.
+(function () {
+   if (window.top !== window.self) return;
+
+   const KEY = "nexusSiteVersion";
+
+   function stored() {
+      try { return localStorage.getItem(KEY); } catch (error) { return null; }
+   }
+
+   async function clearAll() {
+      // service workers (the proxy, cross-origin isolation helpers)
+      if (navigator.serviceWorker) {
+         const registrations = await navigator.serviceWorker.getRegistrations().catch(() => []);
+         await Promise.all(registrations.map((r) => r.unregister().catch(() => {})));
+      }
+
+      // cache storage
+      if (window.caches) {
+         const names = await caches.keys().catch(() => []);
+         await Promise.all(names.map((name) => caches.delete(name).catch(() => {})));
+      }
+
+      // indexeddb (scramjet, games' save-less caches)
+      if (indexedDB.databases) {
+         const databases = await indexedDB.databases().catch(() => []);
+         await Promise.all(databases.map((db) => new Promise((resolve) => {
+            const request = indexedDB.deleteDatabase(db.name);
+            request.onsuccess = request.onerror = request.onblocked = resolve;
+            setTimeout(resolve, 2000);
+         })));
+      }
+
+      // cookies for this site
+      document.cookie.split(";").forEach((cookie) => {
+         const name = cookie.split("=")[0].trim();
+         if (!name) return;
+         document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+         document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=" + location.hostname;
+      });
+
+      try { sessionStorage.clear(); } catch (error) {}
+
+      // cached copies of how the site looks (games list etc.) - not settings
+      try {
+         Object.keys(localStorage).forEach((key) => {
+            if (/cache/i.test(key)) localStorage.removeItem(key);
+         });
+      } catch (error) {}
+
+      // make the browser fetch fresh copies of this page's files before reloading
+      const urls = [location.href];
+      document.querySelectorAll("link[rel=stylesheet][href], script[src]").forEach((el) => {
+         const url = new URL(el.getAttribute("href") || el.getAttribute("src"), location.href);
+         if (url.origin === location.origin) urls.push(url.href);
+      });
+      await Promise.all(urls.map((url) => fetch(url, { cache: "reload" }).catch(() => {})));
+   }
+
+   // every push redeploys the site, which changes index.html's Last-Modified date - that's the version
+   fetch("/index.html", { method: "HEAD", cache: "no-store" })
+      .then((response) => (response.ok ? response.headers.get("Last-Modified") || response.headers.get("ETag") : null))
+      .then(async (text) => {
+         const latest = text && text.trim();
+         if (!latest || latest === stored()) return;
+
+         await clearAll();
+         // only reload if the new version could be saved, otherwise it would loop forever
+         try { localStorage.setItem(KEY, latest); } catch (error) { return; }
+         if (stored() === latest) location.reload();
+      })
+      .catch(() => {});
+}());
