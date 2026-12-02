@@ -34,10 +34,10 @@ body.frame-open #page-frame {
     align-items: center;
     gap: 7px;
     padding: 8px;
-    border-radius: 20px;
-    background: rgba(26, 26, 30, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+    border-radius: 10px;
+    background: #080808;
+    border: 2px solid #141414;
+    box-shadow: none;
     z-index: 50;
 }
 
@@ -52,30 +52,19 @@ body.proxy-open .nexus-nav {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    color: #6a6a6a;
     text-decoration: none;
     font-size: 1.25rem;
-    opacity: 0.78;
     background: transparent;
     cursor: pointer;
-    transition:
-        background 0.18s ease,
-        opacity 0.18s ease,
-        transform 0.18s ease;
+    transition: none;
 }
 
-.nav-item:hover {
-    background: rgba(255, 255, 255, 0.12);
-    opacity: 1;
-}
-
-.nav-item:active {
-    transform: translateY(-1px) scale(0.95);
-}
-
+/* the page you're on (and hover) is just a white icon - no box behind it */
+.nav-item:hover,
 .nav-item.active {
-    background: rgba(255, 255, 255, 0.14);
-    opacity: 1;
+    background: transparent;
+    color: #ffffff;
 }
 
 .nav-item i {
@@ -84,12 +73,32 @@ body.proxy-open .nexus-nav {
 
 .nav-item,
 .nav-item:visited,
-.nav-item:hover,
 .nav-item:active,
 .nav-item:focus {
-    color: white;
     text-decoration: none;
     outline: none;
+}
+
+.nav-item:hover,
+.nav-item.active,
+.nav-item.active:visited,
+.nav-item.active:focus {
+    color: #ffffff;
+}
+
+/* the site's "a:visited" rule would otherwise turn every page you've opened before white -
+   in the nav, only the page you're on (or hovering) is white */
+.nexus-nav .nav-item,
+.nexus-nav .nav-item:link,
+.nexus-nav .nav-item:visited {
+    color: #6a6a6a;
+}
+
+.nexus-nav .nav-item:hover,
+.nexus-nav .nav-item.active,
+.nexus-nav .nav-item.active:link,
+.nexus-nav .nav-item.active:visited {
+    color: #ffffff;
 }
 
 @media (max-width: 600px) {
@@ -97,7 +106,7 @@ body.proxy-open .nexus-nav {
         bottom: 14px;
         gap: 5px;
         padding: 7px;
-        border-radius: 17px;
+        border-radius: 9px;
     }
 
     .nav-item {
@@ -119,10 +128,10 @@ body.proxy-open .nexus-nav {
     justify-content: center;
     gap: 7px;
     padding: 8px;
-    border-radius: 20px;
-    background: rgba(26, 26, 30, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+    border-radius: 10px;
+    background: #080808;
+    border: 2px solid #141414;
+    box-shadow: none;
     z-index: 9999;
 }
 

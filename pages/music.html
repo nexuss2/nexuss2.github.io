@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script>
+  const theme = localStorage.getItem("nexusTheme") || "default";
+
+  document.documentElement.classList.add("theme-" + theme);
+
+  if (window.self !== window.top) {
+    document.documentElement.classList.add("in-frame");
+  }
+</script>
+
+  <meta property="og:title" content="Classroom Management Tools & Resources - Google for Education">
+   <meta property="og:description" content="Google Classroom is your central place where teaching and learning come together. This easy-to-use and secure tool helps educators manage, measure and enrich learning experiences.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Home</title>
+
+  <link rel="icon" href="../storage/images/googleclassroom.png" type="image/png">
+  <link rel="stylesheet" href="/storage/css/fonts.css">
+  <link rel="stylesheet" href="../storage/css/anotherstyle.css">
+  <link rel="stylesheet" href="../storage/css/style.css">
+  <link href="/storage/vendor/fontawesome/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../storage/css/background.css">
+  <link rel="stylesheet" href="../storage/css/override.css?v=5">
+  <script src="/storage/js/tile-size.js"></script>
+  <link rel="stylesheet" href="/storage/css/music.css?v=6">
+  <link href="/storage/css/cursor.css" rel="stylesheet">
+
+  <script src="/storage/js/cursor.js"></script>
+  <script src="/storage/themes/particles/theme.js?v=9"></script>
+  <script src="/storage/js/translate.js?v=2"></script>
+</head>
+
+<body>
+
+  <div class="game-title music-title">music <span class="beta-badge">beta</span></div>
+
+  <div class="search-bar-container">
+    <input
+      type="text"
+      id="musicSearch"
+      autocomplete="off"
+      class="search-bar"
+      placeholder="search songs or artists..."
+    />
+  </div>
+
+  <div class="music-tabs" role="tablist">
+    <button type="button" class="music-tab is-active" data-tab="charts" role="tab">top songs</button>
+    <button type="button" class="music-tab" data-tab="favourites" role="tab">favourites</button>
+    <button type="button" class="music-tab" data-tab="playlists" role="tab">playlists</button>
+    <button type="button" class="music-tab" data-tab="history" role="tab">history</button>
+    <button type="button" class="music-tab" data-tab="radio" role="tab">radio</button>
+
+    <!-- top songs: which country's chart (only shows on that tab) -->
+    <select class="music-country" id="musicCountry" aria-label="chart country" data-nx-select>
+      <option value="gb" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/gb.svg">uk</option>
+      <option value="us" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/us.svg">us</option>
+      <option value="ca" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/ca.svg">canada</option>
+      <option value="au" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/au.svg">australia</option>
+      <option value="ie" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/ie.svg">ireland</option>
+      <option value="fr" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/fr.svg">france</option>
+      <option value="de" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/de.svg">germany</option>
+      <option value="es" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/es.svg">spain</option>
+      <option value="it" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/it.svg">italy</option>
+      <option value="nl" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/nl.svg">netherlands</option>
+      <option value="br" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/br.svg">brazil</option>
+      <option value="mx" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/mx.svg">mexico</option>
+      <option value="jp" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/jp.svg">japan</option>
+      <option value="kr" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/kr.svg">south korea</option>
+      <option value="in" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/in.svg">india</option>
+      <option value="ng" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/ng.svg">nigeria</option>
+      <option value="za" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/za.svg">south africa</option>
+    </select>
+  </div>
+
+  <p class="music-status" id="musicStatus"></p>
+
+  <div class="playlist-head" id="playlistHead" hidden></div>
+
+  <div class="game-grid music-grid" id="musicGrid"></div>
+
+  <!-- the player bar comes from music-player.js; inside nexus it lives in the main page so music keeps playing -->
+  <script src="/storage/js/music-proxy.js?v=5"></script>
+  <script src="/storage/js/music-player.js?v=21"></script>
+  <script src="/storage/js/music.js?v=13"></script>
+  <script src="/storage/js/nexus-select.js?v=2"></script>
+
+</body>
+
+</html>

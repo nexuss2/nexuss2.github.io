@@ -1,12 +1,7 @@
-site isn't in beta anymore
-
-next update will lots more games
-
--- stuff --
-
--- games --
-stopped games from opening advertising content
+-- features --
+added new themes
+new settings
+added new music + radio player
 
 -- bugs --
-fixed cursor bug
-fixed css positioning bugs
+fixed proxy bug

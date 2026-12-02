@@ -6,12 +6,6 @@
     "title": "Discord"
   },
   {
-    "url": "/pages/pframe.html?url=https://thirtydollar.website/",
-    "img": "/pages/apps/images/dollar.png",
-    "alt": "Thirty Dollar Website",
-    "title": "Thirty Dollar Website"
-  },
-  {
   "url": "/pages/pframe.html?url=https://www.youtube.com/",
   "img": "/pages/apps/images/youtube.png",
   "alt": "Youtube",
@@ -19,9 +13,27 @@
 },
 {
   "url": "/pages/pframe.html?url=https://chatgpt.com/",
-  "img": "/pages/apps/images/chatgpt.png",
+  "img": "/pages/apps/images/chatgpt.jpg",
   "alt": "ChatGPT",
   "title": "ChatGPT"
+},
+{
+  "url": "/pages/pframe.html?url=https://instagram.com/",
+  "img": "/pages/apps/images/instagram.jpg",
+  "alt": "Instagram",
+  "title": "Instagram"
+},
+{
+  "url": "/pages/pframe.html?url=https://web.whatsapp.com/",
+  "img": "/pages/apps/images/whatsapp.avif",
+  "alt": "WhatsApp",
+  "title": "WhatsApp"
+},
+{
+  "url": "/pages/pframe.html?url=https://claude.ai/",
+  "img": "/pages/apps/images/claude.svg",
+  "alt": "Claude",
+  "title": "Claude"
 },
   {
     "url": "/pages/pframe.html?url=https://snapchat.com/",
@@ -30,34 +42,46 @@
     "title": "Snapchat"
   },
   {
-    "url": "/pages/pframe.html?url=https://soundbuttonsworld.com/",
-    "img": "/pages/apps/images/sound-button.png",
-    "alt": "Sound Buttons World",
-    "title": "Sound Buttons World"
-  },
-  {
-    "url": "/pages/iframe.html?url=/emujs/",
-    "img": "/pages/apps/images/emulatorjs.png",
-    "alt": "Emulator JS",
-    "title": "Emulator JS"
-  },
-  {
     "url": "/pages/pframe.html?url=https://soundcloud.com/",
     "img": "/pages/apps/images/soundcloud.png",
     "alt": "Soundcloud",
     "title": "Soundcloud"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/apps/v86/",
-    "img": "/pages/apps/images/v86.png",
-    "alt": "copy.sh - v86",
-    "title": "copy.sh - v86"
+    "url": "/pages/pframe.html?url=https://www.spotify.com/",
+    "img": "/pages/apps/images/spotify.png",
+    "alt": "Spotify",
+    "title": "Spotify"
   },
   {
-    "url": "/pages/pframe.html?url=https://figurestand.workerlo.workers.dev/",
-    "img": "/pages/apps/images/figure.jpg",
-    "alt": "Figure Cloud",
-    "title": "Figure Cloud"
+    "url": "/pages/pframe.html?url=https://www.vinted.com/",
+    "img": "/pages/apps/images/vinted.png",
+    "alt": "Vinted",
+    "title": "Vinted"
+  },
+  {
+    "url": "/pages/pframe.html?url=https://fomo.family/r/nexus_",
+    "img": "/pages/apps/images/fomo.webp",
+    "alt": "fomo",
+    "title": "fomo"
+  },
+  {
+    "url": "/pages/pframe.html?url=http://amazon.com/",
+    "img": "/pages/apps/images/amazon.jpg",
+    "alt": "Amazon",
+    "title": "Amazon"
+  },
+  {
+    "url": "/pages/pframe.html?url=http://x.com/",
+    "img": "/pages/apps/images/x.png",
+    "alt": "X",
+    "title": "X"
+  },
+  {
+    "url": "/pages/pframe.html?url=http://music.apple.com/",
+    "img": "/pages/apps/images/music.jpg",
+    "alt": "Apple Music",
+    "title": "Apple Music"
   },
   {
     "url": "/pages/pframe.html?url=https://play.geforcenow.com/mall/#/loginwall",
@@ -78,28 +102,10 @@
     "title": "Xbox Cloud Gaming"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/apps/mariosequencer/",
-    "img": "/pages/apps/images/marioseq.jpg",
-    "alt": "Mario Sequencer",
-    "title": "Mario Sequencer"
-  },
-  {
     "url": "/pages/pframe.html?url=https://www.netflix.com/",
     "img": "/pages/apps/images/netflix.png",
     "alt": "Netflix",
     "title": "Netflix"
-  },
-  {
-    "url": "/pages/iframe.html?url=/pages/apps/engine-sim/",
-    "img": "/pages/apps/images/engine.png",
-    "alt": "Engine Simulator",
-    "title": "Engine Simulator"
-  },
-  {
-    "url": "/pages/iframe.html?url=/pages/apps/print3r",
-    "img": "/pages/apps/images/print.png",
-    "alt": "ExtPrint3r",
-    "title": "ExtPrint3r"
   },
   {
     "url": "/pages/pframe.html?url=https://google.com/",
@@ -118,11 +124,5 @@
     "img": "/pages/apps/images/tt.png",
     "alt": "TikTok",
     "title": "TikTok"
-  },
-  {
-    "url": "/pages/pframe.html?url=https://duck.ai",
-    "img": "/pages/apps/images/ddgai.png",
-    "alt": "Duck.ai",
-    "title": "Duck.ai"
   }
 ]

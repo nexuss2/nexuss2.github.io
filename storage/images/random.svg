@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- the "random game" tile on the games page: a big white question mark on dark grey -->
+  <rect width="200" height="200" fill="#161616"/>
+  <path d="M68 74 a32 32 0 1 1 46 29 c-10 5 -14 11 -14 22 v6" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="160" r="12" fill="#ffffff"/>
+</svg>

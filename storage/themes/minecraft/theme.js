@@ -1,4 +1,26 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+// three.js is big (about 1.2 MB) and pages wait for module imports before they finish
+// loading - so it's only downloaded when the minecraft theme is actually picked
+const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+let THREE = null;
+let threePromise = null;
+
+function loadThree() {
+    if (!threePromise) {
+        threePromise = import(THREE_URL).then(function (module) {
+            THREE = module;
+            return module;
+        });
+
+        threePromise.catch(function () {
+            threePromise = null;
+        });
+    }
+
+    return threePromise;
+}
+
+// bumped whenever the theme changes, so a slow download can't start a theme that's been switched off
+let themeRun = 0;
 
 let scene = null;
 let camera = null;
@@ -61,7 +83,21 @@ function disposeMinecraftTheme() {
     document.body.classList.remove("minecraft-theme");
 }
 
-function startMinecraftTheme() {
+async function startMinecraftTheme() {
+    const run = ++themeRun;
+
+    try {
+        await loadThree();
+    } catch (error) {
+        console.warn("[minecraft theme] couldn't load three.js", error);
+        return;
+    }
+
+    // the theme was changed while three.js was downloading
+    if (run !== themeRun) {
+        return;
+    }
+
     disposeMinecraftTheme();
 
     document.documentElement.classList.add("minecraft-theme");
@@ -159,9 +195,13 @@ function startMinecraftTheme() {
 function applyNexusTheme() {
     const selectedTheme = localStorage.getItem("nexusTheme") || "default";
 
-    if (selectedTheme === "minecraft") {
+    // low wifi mode skips the 3d background (about 1.2 MB of three.js plus the panorama images)
+    const lowWifi = localStorage.getItem("nexusLowWifiMode") === "true";
+
+    if (selectedTheme === "minecraft" && !lowWifi) {
         startMinecraftTheme();
     } else {
+        themeRun++;
         disposeMinecraftTheme();
     }
 }
@@ -169,7 +209,7 @@ function applyNexusTheme() {
 window.applyNexusTheme = applyNexusTheme;
 
 window.addEventListener("storage", function (event) {
-    if (event.key === "nexusTheme") {
+    if (event.key === "nexusTheme" || event.key === "nexusLowWifiMode") {
         applyNexusTheme();
     }
 });

@@ -10,7 +10,7 @@
    <title>home</title>
 
    <link rel="icon" href="/storage/images/googleclassroom.png" type="image/png">
-   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+   <link href="/storage/vendor/fontawesome/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
    <link href="/storage/css/iframe.css" rel="stylesheet">
    <link href="/storage/css/cursor.css" rel="stylesheet">
 
@@ -22,7 +22,7 @@
    <main class="frame-page">
       <section class="game-panel">
          <div class="game-shell">
-            <iframe id="game-frame" class="game-iframe" allowfullscreen tabindex="0"></iframe>
+            <iframe id="game-frame" class="game-iframe" allow="cross-origin-isolated; fullscreen; autoplay; gamepad; clipboard-write" allowfullscreen tabindex="0"></iframe>
          </div>
 
          <div class="frame-controls">
@@ -40,6 +40,10 @@
 
             <button id="downloads-button" type="button" aria-label="downloads">
                <i class="fa-solid fa-file-arrow-down"></i>
+            </button>
+
+            <button id="mute-button" type="button" aria-label="mute" title="mute">
+               <i class="fa-solid fa-volume-high"></i>
             </button>
          </div>
       </section>
@@ -144,7 +148,37 @@
             return;
          }
 
-         gameFrame.src = "/scramjet/embed.html#" + finalUrl;
+         // thread games (ttyd, mario kart wii, minecraft story mode) need an isolated proxy page
+         const threadGame = /^https:\/\/pub-e23e933511954d6b800894eb915b67c3\.r2\.dev\/(ttyd|mkwii|mcsm)\//i.test(finalUrl);
+         const src = "/scramjet/index.html?embed=1" + (threadGame ? "&coi=1" : "") + "#" + finalUrl;
+
+         if (!threadGame || !navigator.serviceWorker) {
+            gameFrame.src = src;
+            return;
+         }
+
+         // the proxy's worker is what isolates thread games, so make sure it's installed and
+         // running first (otherwise the very first visit would need a refresh)
+         navigator.serviceWorker.register("/scramjet/sw.js", { scope: "/scramjet/", updateViaCache: "none" })
+            .then(function (registration) {
+               if (registration.active) {
+                  return;
+               }
+               const worker = registration.installing || registration.waiting;
+               return new Promise(function (resolve) {
+                  const timer = setTimeout(resolve, 10000);
+                  worker.addEventListener("statechange", function () {
+                     if (worker.state === "activated" || worker.state === "redundant") {
+                        clearTimeout(timer);
+                        resolve();
+                     }
+                  });
+               });
+            })
+            .catch(function () {})
+            .then(function () {
+               gameFrame.src = src;
+            });
       }
 
       function reloadFrame() {
@@ -304,6 +338,8 @@ iframe {
       window.addEventListener("DOMContentLoaded", setFrameUrl);
    </script>
 
+   <script src="/storage/js/frame-mute.js?v=5"></script>
+   <script src="/storage/js/mobile-fullscreen.js?v=2"></script>
    <script src="/storage/js/settings.js"></script>
    <script id="cursor-state-fix-js" src="/storage/js/cursor-state-fix.js"></script>
 </body>

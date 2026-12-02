@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script>
+  const theme = localStorage.getItem("nexusTheme") || "default";
+
+  document.documentElement.classList.add("theme-" + theme);
+
+  if (window.self !== window.top) {
+    document.documentElement.classList.add("in-frame");
+  }
+</script>
+
+  <meta property="og:title" content="Classroom Management Tools & Resources - Google for Education">
+   <meta property="og:description" content="Google Classroom is your central place where teaching and learning come together. This easy-to-use and secure tool helps educators manage, measure and enrich learning experiences.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Home</title>
+
+  <link rel="icon" href="../storage/images/googleclassroom.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap">
+  <link rel="stylesheet" href="../storage/css/anotherstyle.css">
+  <link rel="stylesheet" href="../storage/css/style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../storage/css/background.css">
+  <link rel="stylesheet" href="../storage/css/override.css">
+  <link rel="stylesheet" href="/storage/css/music.css?v=2">
+  <link href="/storage/css/cursor.css" rel="stylesheet">
+
+  <script src="/storage/js/cursor.js"></script>
+  <script src="/storage/themes/particles/theme.js?v=4"></script>
+  <script src="/storage/js/translate.js?v=2"></script>
+</head>
+
+<body>
+
+  <div class="game-title music-title">Music <span class="beta-badge">beta</span></div>
+
+  <div class="search-bar-container">
+    <input
+      type="text"
+      id="musicSearch"
+      autocomplete="off"
+      class="search-bar"
+      placeholder="search songs or artists..."
+    />
+  </div>
+
+  <div class="music-tabs" role="tablist">
+    <button type="button" class="music-tab is-active" data-tab="charts" role="tab">top songs</button>
+    <button type="button" class="music-tab" data-tab="favourites" role="tab">favourites</button>
+    <button type="button" class="music-tab" data-tab="history" role="tab">history</button>
+  </div>
+
+  <p class="music-status" id="musicStatus"></p>
+
+  <div class="game-grid music-grid" id="musicGrid"></div>
+
+  <!-- the player bar comes from music-player.js; inside nexus it lives in the main page so music keeps playing -->
+  <script src="/storage/js/music-player.js?v=3"></script>
+  <script src="/storage/js/music.js?v=3"></script>
+
+</body>
+
+</html>

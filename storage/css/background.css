@@ -69,6 +69,7 @@ html.minecraft-theme #search-container {
 
 html.minecraft-theme .settings-card,
 html.minecraft-theme .nexus-nav,
+html.minecraft-theme .nx-player,
 html.minecraft-theme #uv-form {
     background: rgba(22, 22, 24, 0.72);
     backdrop-filter: blur(8px);

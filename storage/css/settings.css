@@ -42,6 +42,8 @@ body.modal-open .settings-page {
 
 .settings-header h1 {
     margin: 0;
+    font-family: "Poppins", Arial, sans-serif;
+    font-weight: 700;
     font-size: 2.7rem;
     line-height: 1;
     letter-spacing: -1px;
@@ -49,6 +51,8 @@ body.modal-open .settings-page {
 
 .settings-header p {
     margin: 12px 0 0;
+    font-family: "Poppins", Arial, sans-serif;
+    font-weight: 600;
     color: rgba(255, 255, 255, 0.62);
     font-size: 1rem;
 }

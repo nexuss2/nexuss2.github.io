@@ -20,14 +20,17 @@
    <title>Home</title>
 
    <link rel="icon" href="../storage/images/googleclassroom.png" type="image/png">
-   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="/storage/css/fonts.css">
    <link rel="stylesheet" href="../storage/css/anotherstyle.css">
    <link rel="stylesheet" href="../storage/css/style.css">
-   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+   <link href="/storage/vendor/fontawesome/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
    <link rel="stylesheet" href="../storage/css/background.css">
-   <link rel="stylesheet" href="../storage/css/override.css">
+   <link rel="stylesheet" href="../storage/css/override.css?v=5">
+   <script src="/storage/js/tile-size.js"></script>
    <link href="/storage/css/cursor.css" rel="stylesheet">
    <script src="/storage/js/cursor.js"></script>
+   <script src="/storage/themes/particles/theme.js?v=9"></script>
+   <script src="/storage/js/translate.js?v=2"></script>
    </head>
 
    <body>
@@ -42,20 +45,21 @@
       </div>
    </div>
 
-   <div class="game-title">Apps</div>
+   <div class="game-title">apps</div>
 
    <div class="search-bar-container">
       <input
          type="text"
          id="gameSearch"
          class="search-bar"
-         placeholder="Search apps..."
+         placeholder="search apps..."
          autocomplete="off"
          oninput="filterApps()"
       >
    </div>
 
    <div class="game-grid" id="gameGrid"></div>
+   <script src="/storage/js/tile-loading.js"></script>
 
    <div class="tooltip"></div>
 
@@ -107,7 +111,7 @@
 
          div.innerHTML = `
             <a href="${app.url}">
-               <img src="${app.img}" alt="${app.alt || app.title}" onerror="this.onerror=null;this.src='/storage/images/404.png';">
+               <img src="${app.img}"${localStorage.getItem("nexusLowWifiMode") === "true" ? ' loading="lazy"' : ""} alt="${app.alt || app.title}" onerror="this.onerror=null;this.src='/storage/images/404.png';">
             </a>
          `;
 
@@ -204,7 +208,6 @@
                "nexus-is.onthewifi.com",
                "nexuss.global.ssl.fastly.net",
                "workforschool.global.ssl.fastly.net",
-               "schoolstuff.serveminecraft.net",
                "nexus-school.github.io",
                "nexuss.zapto.org"
             ];

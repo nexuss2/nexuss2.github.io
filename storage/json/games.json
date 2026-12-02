@@ -12,7 +12,7 @@
     "title": "Among Us"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/games/angrybirds2/",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/angrybirds2/index.html",
     "img": "/pages/images/ab2.jpg",
     "alt": "Angry Birds 2",
     "title": "Angry Birds 2"
@@ -24,7 +24,7 @@
     "title": "Animal Crossing Population: Growing!"
   },
     {
-    "url": "/pages/iframe.html?url=/pages/games/angrybirdsepic/",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/angrybirdsepic/index.html",
     "img": "/pages/images/angrybirdsepic.webp",
     "alt": "Angry Birds Epic",
     "title": "Angry Birds Epic"
@@ -168,7 +168,7 @@
     "title": "Clash Royale"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/games/cheeserolling/",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/cheeserolling/index.html",
     "img": "/pages/images/cheeser.webp",
     "alt": "Cheese Rolling",
     "title": "Cheese Rolling"
@@ -228,7 +228,7 @@
     "title": "Dadish 3"
   },
     {
-    "url": "/pages/iframe.html?url=/pages/games/deltarune/",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/deltarune/index.html",
     "img": "/pages/images/deltarune.jpg",
     "alt": "Deltarune",
     "title": "Deltarune"
@@ -306,13 +306,13 @@
     "title": "Duck Life 5: Treasure Hunt"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/games/ducklifebattle/",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/ducklifebattle/index.html",
     "img": "/pages/images/ducklife7.png",
     "alt": "Duck Life 7: Battle",
     "title": "Duck Life 7: Battle"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/games/ducklife8/",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/ducklife8/index.html",
     "img": "/pages/images/ducklife8.png",
     "alt": "Duck Life 8: Adventure",
     "title": "Duck Life 8: Adventure"
@@ -324,7 +324,7 @@
     "title": "dud"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/games/eaglercraft/",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/eaglercraft/index.html",
     "img": "/pages/images/eaglercraft.png",
     "alt": "Eaglercraft (Minecraft)",
     "title": "Eaglercraft (Minecraft)"
@@ -360,13 +360,13 @@
     "title": "Fancy Pants 3"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/games/fridaynightfunkin/",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/fridaynightfunkin/index.html",
     "img": "/pages/images/fnf.png",
     "alt": "Friday Night Funkin",
     "title": "Friday Night Funkin"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/games/gdl/",
+    "url": "/pages/pframe.html?url=https://shoes.page.gd/",
     "img": "/pages/images/gdl.png",
     "alt": "Geometry Dash",
     "title": "Geometry Dash"
@@ -378,19 +378,19 @@
     "title": "Getaway Shootout"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/games/gorillatag/",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/gorillatag/index.html",
     "img": "/pages/images/gorillatag.png",
     "alt": "Gorilla Tag",
     "title": "Gorilla Tag"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/games/hollowknight/",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/hollowknight/index.html",
     "img": "/pages/images/hollowknight.jpg",
     "alt": "Hollow Knight: Silksong",
     "title": "Hollow Knight: Silksong"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/games/incredibox/",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/incredibox/index.html",
     "img": "/pages/images/incredibox.png",
     "alt": "Incredibox",
     "title": "Incredibox"
@@ -462,7 +462,7 @@
     "title": "Mario Kart DS"
   },
    {
-    "url": "/pages/iframe.html?url=/pages/games/mkwii/WiiCompiled.html",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/mkwii/WiiCompiled.html",
     "img": "/pages/images/mkwii.png",
     "alt": "Mario Kart Wii",
     "title": "Mario Kart Wii"
@@ -472,6 +472,12 @@
     "img": "/pages/images/mclegacy.webp",
     "alt": "Minecraft Legacy Edition",
     "title": "Minecraft Legacy Edition"
+  },
+  {
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/mcsm/index.html",
+    "img": "/pages/images/mcsm.jpg",
+    "alt": "Minecraft Story Mode",
+    "title": "Minecraft Legacy Mode"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/monkey-mart/",
@@ -528,7 +534,7 @@
     "title": "Pako 3"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/games/pikuniku/",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/pikuniku/index.html",
     "img": "/pages/images/pikuniku.jpg",
     "alt": "Pikuniku",
     "title": "Pikuniku"
@@ -540,7 +546,7 @@
     "title": "Poly Track"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/games/ttyd/",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/ttyd/index.html",
     "img": "/pages/images/ttyd.webp",
     "alt": "Paper Mario: TTYD",
     "title": "Paper Mario: The Thousand Year Door"
@@ -580,6 +586,12 @@
     "img": "/pages/images/rocketgoal.png",
     "alt": "Rocket Goal",
     "title": "Rocket Goal"
+  },
+  {
+    "url": "/pages/iframe.html?url=/pages/games/rocketleague/",
+    "img": "/pages/images/rocketleague.jpg",
+    "alt": "Rocket League",
+    "title": "Rocket League"
   },
   {
     "url": "/pages/pframe.html?url=https://easyfun.gg/embed/roblox.html",
@@ -804,7 +816,7 @@
     "title": "Tomb Of The Mask"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/games/undertale/",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/undertale/index.html",
     "img": "/pages/images/undertale.png",
     "alt": "Undertale",
     "title": "Undertale"
@@ -816,7 +828,7 @@
     "title": "Untitled Goose Game"
   },
   {
-    "url": "/pages/iframe.html?url=/pages/games/vex-series/",
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/vex-series/index.html",
     "img": "/pages/images/vex.png",
     "alt": "Vex Series (3-8)",
     "title": "Vex Series (3-8)"

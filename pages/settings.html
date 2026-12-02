@@ -11,483 +11,470 @@
    <title>Home - Classroom</title>
 
    <link rel="icon" href="/storage/images/googleclassroom.png" type="image/png">
-   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+   <link href="/storage/vendor/fontawesome/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
 
    <link href="/storage/css/background.css" rel="stylesheet">
    <link href="/storage/css/navigation.css" rel="stylesheet">
    <link href="/storage/css/cursor.css" rel="stylesheet">
-   <link href="/storage/css/settings.css" rel="stylesheet">
+   <link rel="stylesheet" href="/storage/css/fonts.css">
+   <link href="/storage/css/settings.css?v=4" rel="stylesheet">
 
    <script src="/storage/js/cursor.js"></script>
+   <script src="/storage/themes/particles/theme.js?v=9"></script>
+   <script src="/storage/js/translate.js?v=2"></script>
    <style>
+      /* ---------- page + grid ---------- */
+      /* 4 columns on big screens, 2 on medium, 1 on phones.
+         each column is a .settings-stack so cards stack with no gaps under short ones */
+      .settings-page {
+         width: min(1640px, calc(100% - 64px));
+         max-width: 1640px;
+         margin: 0 auto;
+      }
+
       .settings-grid {
          display: grid;
-         grid-template-columns: repeat(2, minmax(0, 1fr));
-         gap: 26px;
-         align-items: stretch;
+         grid-template-columns: repeat(4, minmax(0, 1fr));
+         grid-auto-flow: row;
+         gap: 20px;
+         align-items: start;
       }
 
-      .settings-grid > .settings-card,
-      .settings-grid > .data-card {
-         grid-column: auto;
+      .settings-grid > .settings-stack {
+         display: flex;
+         flex-direction: column;
+         gap: 20px;
          width: 100%;
-         max-width: none;
-         justify-self: stretch;
+         min-width: 0;
+         height: max-content;
+         align-self: start;
       }
 
-      @media (max-width: 850px) {
+      @media (max-width: 1279px) {
+         .settings-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+         }
+      }
+
+      @media (max-width: 720px) {
+         .settings-page {
+            width: min(100%, calc(100% - 28px));
+         }
+
          .settings-grid {
             grid-template-columns: 1fr;
          }
       }
-         .settings-card-head {
+
+      /* ---------- cards ---------- */
+      /* same spacing, sizes and text styles in every card */
+      .settings-page .settings-card {
          display: flex;
-         align-items: flex-start;
+         flex-direction: column;
+         gap: 12px;
+         width: 100%;
+         max-width: none;
+         height: auto;
+         min-height: 0;
+         margin: 0;
+         padding: 26px;
+         border-radius: 16px;
+         box-sizing: border-box;
+      }
+
+      @media (max-width: 720px) {
+         .settings-page .settings-card {
+            padding: 22px 20px;
+         }
+      }
+
+      .settings-page .settings-card > *,
+      .settings-page .settings-card-head > div > * {
+         margin: 0;
+      }
+
+      .settings-page .settings-card h2 {
+         margin: 0;
+         font-size: 1.35rem;
+         line-height: 1.1;
+      }
+
+      /* the description under each title */
+      .settings-page .settings-card h2 + p,
+      .settings-page .settings-card-head p {
+         margin: 6px 0 4px;
+         color: rgba(255, 255, 255, 0.55);
+         font-size: 0.88rem;
+         line-height: 1.45;
+      }
+
+      .settings-page .settings-card p,
+      .settings-page .settings-card label,
+      .settings-page .setting-status,
+      .settings-page .small-note {
+         font-size: 0.9rem;
+         line-height: 1.4;
+      }
+
+      .settings-page .setting-status,
+      .settings-page .small-note {
+         color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* ---------- controls ---------- */
+      .settings-page .settings-card select,
+      .settings-page .settings-card input[type="text"] {
+         height: 42px;
+         border-radius: 10px;
+         font-size: 0.92rem;
+      }
+
+      .settings-page .settings-card button:not(.cursor-choice) {
+         align-self: flex-start;
+         min-height: 40px;
+         padding: 0 18px;
+         border-radius: 10px;
+         font-size: 0.88rem;
+         white-space: nowrap;
+      }
+
+      .settings-page .settings-card .button-row {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 10px;
+         margin: 0;
+      }
+
+      .settings-page .settings-card .button-row button {
+         flex: 1 1 auto;
+      }
+
+      .settings-page .settings-card .range-row {
+         display: flex;
          justify-content: space-between;
-         gap: 18px;
+         margin-top: 14px;
+         font-size: 0.9rem;
       }
 
-      .settings-card-head h2,
-      .settings-card-head p {
-         margin-right: 0;
+      .settings-page .settings-card input[type="range"] {
+         width: 100%;
+         height: 6px;
+         margin: 10px 0 4px;
+         padding: 0;
+         border: 0;
+         border-radius: 999px;
+         background: #1c1c1c;
+         accent-color: #fff;
+         appearance: none;
+         -webkit-appearance: none;
+         cursor: pointer;
       }
 
+      .settings-page .settings-card input[type="range"]::-webkit-slider-thumb {
+         -webkit-appearance: none;
+         width: 16px;
+         height: 16px;
+         border-radius: 50%;
+         background: #fff;
+      }
+
+      .settings-page .settings-card input[type="range"]::-moz-range-thumb {
+         width: 16px;
+         height: 16px;
+         border: 0;
+         border-radius: 50%;
+         background: #fff;
+      }
+
+      .settings-page .settings-card .switch-row {
+         margin: 0;
+         padding: 10px 0 0;
+      }
+
+      .settings-page .settings-card .switch-row + .setting-status,
+      .settings-page .settings-card .switch-row + .small-note {
+         margin-top: -4px;
+      }
+
+      /* ---------- custom cursor card ---------- */
       .cursor-settings-card {
          overflow: hidden;
       }
 
-      .cursor-switch-row {
-         min-width: 150px;
-         margin-top: 4px;
+      .settings-card-head {
+         display: block;
       }
 
-      .cursor-picker-head {
-         margin-top: 18px;
+      .cursor-settings-card .cursor-switch-row {
+         width: 100%;
+         min-width: 0;
       }
 
-      .cursor-picker-head h3 {
+      .cursor-settings-card .cursor-picker-head h3 {
          margin: 0;
          color: #ffffff;
-         font-size: 22px;
+         font-size: 1rem;
          line-height: 1.1;
          text-transform: lowercase;
       }
 
-      .cursor-picker-head p {
-         margin: 8px 0 0;
+      .cursor-settings-card .cursor-picker-head p {
+         margin: 4px 0 0;
          color: rgba(255, 255, 255, 0.62);
-         font-size: 13px;
+         font-size: 0.82rem;
       }
 
+      /* cursor picker: plain rows in the same style as the rest of nexus -
+         no press animation, no glow. the picked one gets a white outline */
       .cursor-choice-grid {
          display: grid;
-         grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
+         grid-template-columns: minmax(0, 1fr);
+         gap: 8px;
+         margin-top: 10px;
+      }
+
+      .settings-page .settings-card .cursor-choice {
+         display: flex;
+         align-items: center;
          gap: 12px;
-         margin-top: 16px;
-      }
-
-      .cursor-choice {
-         min-height: 116px;
-         display: grid;
-         align-content: center;
-         justify-items: center;
-         gap: 9px;
-         border: 2px solid rgba(255, 255, 255, 0.12);
-         border-radius: 18px;
-         background: rgba(255, 255, 255, 0.035);
-         color: #ffffff;
-         padding: 13px 10px;
+         width: 100%;
+         min-height: 0;
+         padding: 8px 12px 8px 8px;
+         border: 1px solid rgba(255, 255, 255, 0.12);
+         border-radius: 10px;
+         background: rgba(255, 255, 255, 0.045);
+         color: rgba(255, 255, 255, 0.78);
+         text-align: left;
+         box-shadow: none;
+         transform: none;
+         transition: border-color 0.15s ease, color 0.15s ease;
          box-sizing: border-box;
-         position: relative;
-         overflow: hidden;
       }
 
-      .cursor-choice.is-selected {
-         border-color: rgba(255, 255, 255, 0.74);
-         background: rgba(255, 255, 255, 0.09);
-         box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+      .settings-page .settings-card .cursor-choice:hover {
+         border-color: rgba(255, 255, 255, 0.22);
+         background: rgba(255, 255, 255, 0.075);
+         color: #ffffff;
+      }
+
+      .settings-page .settings-card .cursor-choice:active {
+         transform: none;
+      }
+
+      .settings-page .settings-card .cursor-choice.is-selected {
+         border-color: #ffffff;
+         background: rgba(255, 255, 255, 0.075);
+         color: #ffffff;
+         box-shadow: none;
       }
 
       .cursor-preview {
-         width: 52px;
-         height: 52px;
+         flex: 0 0 auto;
+         width: 34px;
+         height: 34px;
          display: inline-flex;
          align-items: center;
          justify-content: center;
-         border-radius: 16px;
-         background: rgba(0, 0, 0, 0.22);
-         border: 1px solid rgba(255, 255, 255, 0.08);
+         border-radius: 8px;
+         background: rgba(255, 255, 255, 0.07);
       }
 
       .cursor-preview img {
-         width: 34px;
-         height: 34px;
+         width: 22px;
+         height: 22px;
          object-fit: contain;
          pointer-events: none;
          user-select: none;
       }
 
       .cursor-name {
-         max-width: 100%;
+         flex: 1;
+         min-width: 0;
          overflow: hidden;
          text-overflow: ellipsis;
          white-space: nowrap;
-         font-size: 13px;
-         color: rgba(255, 255, 255, 0.82);
+         font-size: 14px;
+         font-weight: 600;
+         color: inherit;
       }
 
-      @media (max-width: 560px) {
-         .settings-card-head {
-            display: grid;
-         }
-
-         .cursor-switch-row {
-            width: 100%;
-         }
+   </style>
+   <style id="settings-layout">
+      /* settings layout: centred, title on the left, 4 equal columns of cards (3 on smaller screens).
+         sizes only - colours stay nexus's. delete this block to go back to the old layout */
+      .settings-page,
+      .settings-page h1,
+      .settings-page h2,
+      .settings-page h3,
+      .settings-page p,
+      .settings-page label,
+      .settings-page span:not([class*="fa-"]),
+      .settings-page button,
+      .settings-page input,
+      .settings-page select {
+         font-family: "Poppins", Arial, sans-serif;
       }
 
-         .settings-page {
-         width: min(1500px, calc(100% - 48px));
+      .settings-page {
          max-width: 1500px;
          margin: 0 auto;
+         padding-top: 76px;
+         box-sizing: content-box;
+      }
+
+      .settings-header {
+         text-align: left;
+         margin-bottom: 22px;
+      }
+
+      /* same look as the "games" / "apps" / "music" titles (.game-title in override.css) */
+      .settings-header h1 {
+         font-size: 36px;
+         font-weight: 600;
+         line-height: 1.15;
+         letter-spacing: 0;
+         text-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+      }
+
+      @media (max-width: 700px) {
+         .settings-header h1 {
+            font-size: 32px;
+         }
+      }
+
+      .settings-header p {
+         margin-top: 8px;
+         font-size: 15px;
+         font-weight: 400;
       }
 
       .settings-grid {
-         display: grid;
-         grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-         gap: 18px;
+         grid-template-columns: repeat(4, minmax(0, 1fr));
+         gap: 16px;
          align-items: stretch;
       }
 
-      .settings-grid > .settings-card,
-      .settings-grid > .data-card {
-         grid-column: auto;
-         width: 100%;
-         max-width: none;
-         justify-self: stretch;
+      /* the old 4 column stacks just become cards in the grid */
+      .settings-grid .settings-stack {
+         display: contents;
       }
 
-      .settings-card {
-         min-height: 210px;
+      .settings-page .settings-card {
+         min-height: 232px;
+         margin: 0;
+         padding: 22px;
+         border-radius: 8px;
          box-sizing: border-box;
       }
 
-      @media (min-width: 1200px) {
-         .settings-grid {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-         }
+      /* proxy server: coloured dot before the status */
+      #wispServerStatus {
+         display: flex;
+         align-items: center;
+         gap: 8px;
       }
 
-      @media (min-width: 850px) and (max-width: 1199px) {
+      /* proxy card: the server list hides while ultraviolet is picked */
+      .wisp-card [hidden] {
+         display: none !important;
+      }
+
+      .wisp-dot {
+         flex: 0 0 auto;
+         width: 8px;
+         height: 8px;
+         border-radius: 50%;
+         background: #5a5a5a;
+      }
+
+      .wisp-dot.is-online {
+         background: #22c55e;
+      }
+
+      .wisp-dot.is-offline {
+         background: #ef4444;
+      }
+
+      /* data saving used to stretch across the whole page - now it's a normal card */
+      .settings-grid .settings-card.data-card {
+         grid-column: auto;
+         width: auto;
+         justify-self: stretch;
+      }
+
+      .settings-page .settings-card h2 {
+         margin: 0 0 7px;
+         font-size: 21px;
+         font-weight: 700;
+         line-height: 1.2;
+      }
+
+      .settings-page .settings-grid .settings-card p,
+      .settings-page .settings-grid .settings-card .setting-status {
+         font-size: 15px;
+         font-weight: 400;
+         line-height: 1.45;
+      }
+
+      .settings-page .settings-card h3,
+      .settings-page .settings-card label,
+      .settings-page .settings-card .switch-row > span:first-child,
+      .settings-page .settings-card .range-row {
+         font-size: 13px;
+         font-weight: 600;
+      }
+
+      .settings-page .settings-card button:not(.nx-select-option):not(.cursor-choice),
+      .settings-page .settings-card .nx-select-button,
+      .settings-page .settings-card input[type="text"] {
+         height: 42px;
+         border-radius: 8px;
+         box-sizing: border-box;
+      }
+
+      .settings-page .settings-card button:not(.nx-select-option):not(.cursor-choice):not(.nx-select-button) {
+         padding: 0 16px;
+         font-size: 14px;
+         font-weight: 600;
+      }
+
+      .settings-page .settings-card .nx-select-button,
+      .settings-page .settings-card input[type="text"] {
+         font-size: 15px;
+      }
+
+      /* not enough room for 4 cards of the same size - go to 3 */
+      @media (max-width: 1560px) {
+         .settings-page {
+            max-width: 1120px;
+         }
+
          .settings-grid {
             grid-template-columns: repeat(3, minmax(0, 1fr));
          }
       }
 
-      @media (max-width: 849px) {
+      @media (max-width: 1180px) {
          .settings-page {
-            width: min(100%, calc(100% - 28px));
-         }
-
-         .settings-grid {
-            grid-template-columns: 1fr;
+            max-width: calc(100% - 48px);
          }
       }
 
-
-         /* fixed settings layout */
-      .settings-page {
-         width: min(1320px, calc(100% - 48px));
-         max-width: 1320px;
-         margin: 0 auto;
-      }
-
-      .settings-grid {
-         display: grid;
-         grid-template-columns: repeat(3, minmax(0, 1fr));
-         gap: 18px;
-         align-items: start;
-      }
-
-      .settings-grid > .settings-card,
-      .settings-grid > .data-card {
-         grid-column: auto;
-         width: 100%;
-         max-width: none;
-         justify-self: stretch;
-         align-self: start;
-      }
-
-      .settings-card {
-         height: auto;
-         min-height: 0;
-         max-height: none;
-         box-sizing: border-box;
-      }
-
-      .cursor-settings-card {
-         grid-column: span 1;
-      }
-
-      .settings-card-head {
-         display: block;
-      }
-
-      .cursor-switch-row {
-         margin-top: 14px;
-         min-width: 0;
-      }
-
-      .cursor-choice-grid {
-         display: grid;
-         grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
-         gap: 12px;
-         margin-top: 16px;
-      }
-
-      .cursor-choice {
-         min-height: 104px;
-         padding: 12px 8px;
-      }
-
-      .cursor-preview {
-         width: 48px;
-         height: 48px;
-      }
-
-      .cursor-preview img {
-         width: 32px;
-         height: 32px;
-         object-fit: contain;
-      }
-
-      @media (max-width: 1120px) {
+      @media (max-width: 900px) {
          .settings-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
          }
       }
 
-      @media (max-width: 720px) {
+      @media (max-width: 600px) {
+         .settings-grid {
+            grid-template-columns: minmax(0, 1fr);
+         }
+
          .settings-page {
-            width: min(100%, calc(100% - 28px));
-         }
-
-         .settings-grid {
-            grid-template-columns: 1fr;
+            padding-top: 40px;
          }
       }
-
-
-         /* clean cursor/settings layout */
-      .settings-page {
-         width: min(1320px, calc(100% - 48px));
-         max-width: 1320px;
-         margin: 0 auto;
-      }
-
-      .settings-grid {
-         display: grid;
-         grid-template-columns: repeat(3, minmax(0, 1fr));
-         gap: 18px;
-         align-items: start;
-      }
-
-      .settings-card {
-         height: auto;
-         min-height: 0;
-         max-height: none;
-         box-sizing: border-box;
-      }
-
-      .settings-grid > .settings-card,
-      .settings-grid > .data-card {
-         width: 100%;
-         max-width: none;
-         align-self: start;
-         justify-self: stretch;
-      }
-
-      .settings-card-head {
-         display: block;
-      }
-
-      .cursor-switch-row {
-         margin-top: 14px;
-         min-width: 0;
-      }
-
-      .cursor-choice-grid {
-         display: grid;
-         grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
-         gap: 12px;
-         margin-top: 16px;
-      }
-
-      .cursor-choice {
-         min-height: 104px;
-         padding: 12px 8px;
-      }
-
-      .cursor-preview {
-         width: 48px;
-         height: 48px;
-      }
-
-      .cursor-preview img {
-         width: 32px;
-         height: 32px;
-         object-fit: contain;
-      }
-
-      @media (max-width: 1120px) {
-         .settings-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-         }
-      }
-
-      @media (max-width: 720px) {
-         .settings-page {
-            width: min(100%, calc(100% - 28px));
-         }
-
-         .settings-grid {
-            grid-template-columns: 1fr;
-         }
-      }
-
-
-   
-      /* proxy opener + panic key stacked column */
-      .settings-grid > .settings-stack {
-         width: 100%;
-         max-width: none;
-         display: grid;
-         grid-template-columns: 1fr;
-         gap: 18px;
-         align-self: start;
-         justify-self: stretch;
-      }
-
-      .settings-stack > .settings-card {
-         width: 100%;
-         max-width: none;
-         box-sizing: border-box;
-      }
-
-   
-      /* final stacked settings layout fix */
-      .settings-grid {
-         align-items: start;
-         grid-auto-flow: row;
-      }
-
-      .settings-grid > .settings-card,
-      .settings-grid > .settings-stack {
-         grid-column: auto;
-         grid-row: auto;
-         align-self: start;
-         justify-self: stretch;
-         width: 100%;
-         max-width: none;
-         min-width: 0;
-      }
-
-      .settings-grid > .settings-stack {
-         display: flex;
-         flex-direction: column;
-         gap: 18px;
-         height: max-content;
-      }
-
-      .settings-stack > .settings-card {
-         width: 100%;
-         max-width: none;
-         margin: 0;
-         min-height: 0;
-         height: auto;
-         box-sizing: border-box;
-      }
-
-   
-      /* cursor stack fix */
-      .settings-grid {
-         align-items: start;
-      }
-
-      .settings-grid > .settings-stack {
-         grid-column: auto;
-         grid-row: auto;
-         align-self: start;
-         justify-self: stretch;
-         width: 100%;
-         max-width: none;
-         min-width: 0;
-         display: flex;
-         flex-direction: column;
-         gap: 18px;
-      }
-
-      .settings-stack > .settings-card {
-         width: 100%;
-         max-width: none;
-         margin: 0;
-         height: auto;
-         min-height: 0;
-         box-sizing: border-box;
-      }
-
-      .cursor-settings-card {
-         overflow: hidden;
-      }
-
-      .cursor-settings-card .settings-card-head {
-         display: block;
-      }
-
-      .cursor-settings-card .cursor-switch-row {
-         margin-top: 14px;
-         min-width: 0;
-         width: 100%;
-      }
-
-      .cursor-settings-card #cursorStatus,
-      .cursor-settings-card .cursor-picker-head,
-      .cursor-settings-card #cursorChoiceGrid {
-         display: block;
-         position: static;
-         float: none;
-         clear: both;
-      }
-
-      .cursor-settings-card #cursorStatus {
-         margin-top: 14px;
-      }
-
-      .cursor-settings-card .cursor-picker-head {
-         margin-top: 18px;
-      }
-
-      .cursor-settings-card .cursor-picker-head h3 {
-         margin: 0;
-         color: #ffffff;
-         font-size: 22px;
-         line-height: 1.1;
-         text-transform: lowercase;
-      }
-
-      .cursor-settings-card .cursor-picker-head p {
-         margin: 8px 0 0;
-         color: rgba(255, 255, 255, 0.62);
-         font-size: 13px;
-      }
-
-      .cursor-settings-card #cursorChoiceGrid {
-         display: grid;
-         grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
-         gap: 12px;
-         margin-top: 16px;
-      }
-
    </style>
 </head>
 
@@ -495,91 +482,98 @@
 
    <main class="settings-page">
       <header class="settings-header">
-         <h1>Settings</h1>
+         <h1>settings</h1>
          <p>customise how the site looks and functions</p>
       </header>
 
       <section class="settings-grid">
 
-         <div class="settings-card">
-            <h2>tab cloak</h2>
-            <p>change the tab title and icon</p>
+         <div class="settings-stack stack-a">
+            <div class="settings-card">
+               <h2>tab cloak</h2>
+               <p>change the tab title and icon</p>
 
-            <select id="cloakPreset">
-               <option value="default">Google Classroom</option>
-               <option value="googledrive">Google Drive</option>
-               <option value="google">Google</option>
-               <option value="youtube">YouTube</option>
-               <option value="sparx">Sparx Maths</option>
-               <option value="schoology">Schoology</option>
-            </select>
+               <select id="cloakPreset" data-icon-shape="square">
+                  <option value="default" data-icon="/storage/favicon/googleclassroom.png">Google Classroom</option>
+                  <option value="googledrive" data-icon="/storage/favicon/googledrive.png">Google Drive</option>
+                  <option value="google" data-icon="/storage/favicon/google.png">Google</option>
+                  <option value="youtube" data-icon="/storage/favicon/youtube.png">YouTube</option>
+                  <option value="sparx" data-icon="/storage/favicon/sparx.png">Sparx Maths</option>
+                  <option value="schoology" data-icon="/storage/favicon/schoology.png">Schoology</option>
+               </select>
 
-            <button id="resetCloak" type="button">reset cloak</button>
-         </div>
+               <button id="resetCloak" type="button">reset cloak</button>
 
-         <div class="settings-card">
-            <h2>themes</h2>
-            <p>choose the theme of nexus</p>
+               <label class="switch-row">
+                  <span>auto cloak</span>
+                  <input type="checkbox" id="autoCloakToggle">
+                  <span class="switch"></span>
+               </label>
 
-            <select id="themeSelect">
-               <option value="default">default</option>
-               <option value="minecraft">minecraft</option>
-            </select>
-
-            <p class="setting-status" id="themeStatus">default theme selected</p>
-         </div>
-
-         <div class="settings-card data-card">
-            <h2>data saving</h2>
-            <p>export or import your data</p>
-
-            <button id="exportData" type="button">export your data</button>
-
-            <div class="button-row">
-               <button id="importData" type="button">import data</button>
-               <button id="clearData" type="button">clear all data</button>
+               <p class="small-note" id="autoCloakStatus">tab is always cloaked</p>
             </div>
 
-            <input type="file" id="importFile" accept="application/json">
+            <div class="settings-card wisp-card">
+               <h2>proxy</h2>
+               <p>choose which proxy nexus uses, and the server it goes through. if a server stops working, nexus switches to the next one by itself</p>
+
+               <select id="proxySelect">
+                  <option value="scramjet">scramjet (default)</option>
+                  <option value="ultraviolet">ultraviolet (experimental)</option>
+               </select>
+
+               <select id="wispServerSelect"></select>
+
+               <p class="setting-status" id="wispServerStatus">checking...</p>
+               <p class="setting-status" id="proxySelectStatus" hidden>ultraviolet selected (experimental - not active yet)</p>
+
+               <label class="switch-row">
+                  <span>proxify - click if game is blocked</span>
+                  <input type="checkbox" id="proxyOpenToggle">
+                  <span class="switch"></span>
+               </label>
+
+               <p class="setting-status" id="proxyOpenStatus">localized mode selected</p>
+            </div>
+
+            <div class="settings-card search-engine-card">
+               <h2>search engine</h2>
+               <p>changes the default search engine</p>
+
+               <select id="searchEngineSelect" data-icon-shape="square"></select>
+
+               <p class="setting-status" id="searchEngineStatus">searching with DuckDuckGo</p>
+            </div>
          </div>
 
-         <div class="settings-stack cursor-stack">
+         <div class="settings-stack stack-b">
             <div class="settings-card cursor-settings-card">
-            <div class="settings-card-head">
-            <div>
-            <h2>custom cursor</h2>
-            <p>use a custom cursor icons across supported pages</p>
-            </div>
+               <h2>custom cursor</h2>
+               <p>use a custom cursor across nexus</p>
 
-            <label class="switch-row cursor-switch-row">
-            <span>enable</span>
-            <input type="checkbox" id="customCursorToggle">
-            <span class="switch"></span>
-            </label>
-            </div>
+               <label class="switch-row">
+                  <span>enable</span>
+                  <input type="checkbox" id="customCursorToggle">
+                  <span class="switch"></span>
+               </label>
 
-            <p class="setting-status" id="cursorStatus">custom cursor disabled</p>
+               <p class="setting-status" id="cursorStatus">custom cursor disabled</p>
 
-            <div class="cursor-picker-head">
-            <h3>choose cursor</h3>
-            <p>select your cursor style</p>
-            </div>
+               <div id="cursorChoiceGrid" class="cursor-choice-grid">
+                  <button class="cursor-choice" type="button" data-cursor-preset="default">
+                     <span class="cursor-preview">
+                        <img src="/storage/icons/cursor/cursor.png" alt="">
+                     </span>
+                     <span class="cursor-name">default</span>
+                  </button>
 
-            <div id="cursorChoiceGrid" class="cursor-choice-grid">
-            <button class="cursor-choice" type="button" data-cursor-preset="default">
-            <span class="cursor-preview">
-            <img src="/storage/icons/cursor/cursor.png" alt="">
-            </span>
-            <span class="cursor-name">default</span>
-            </button>
-
-            <button class="cursor-choice" type="button" data-cursor-preset="hollowknight">
-            <span class="cursor-preview">
-            <img src="/storage/icons/cursor/hollowknight/cursor.png" alt="">
-            </span>
-            <span class="cursor-name">hollow knight</span>
-            </button>
-            </div>
+                  <button class="cursor-choice" type="button" data-cursor-preset="hollowknight">
+                     <span class="cursor-preview">
+                        <img src="/storage/icons/cursor/hollowknight/cursor.png" alt="">
+                     </span>
+                     <span class="cursor-name">hollow knight</span>
+                  </button>
+               </div>
             </div>
 
             <div class="settings-card about-blank-card">
@@ -590,24 +584,60 @@
 
             <p class="small-note">this opens nexus in a new blank tab.</p>
             </div>
-         </div>
 
-<div class="settings-stack proxy-stack">
-            <div class="settings-card proxy-opener-card">
-            <h2>proxify</h2>
-            <p>switch between local and proxied games & apps
-               note: unity games will not work
-            </p>
+            <div class="settings-card nav-style-card">
+               <h2>nav bar</h2>
+               <p>keep the bottom bar showing, or hide it while you play</p>
 
-            <p class="setting-status" id="proxyOpenStatus">localized mode selected</p>
+               <select id="navStyleSelect">
+                  <option value="always">always show</option>
+                  <option value="games">hide during games</option>
+               </select>
 
-            <label class="switch-row">
-            <span>use proxify</span>
-            <input type="checkbox" id="proxyOpenToggle">
-            <span class="switch"></span>
-            </label>
+               <p class="setting-status" id="navStyleStatus">always showing</p>
             </div>
 
+            <div class="settings-card">
+               <h2>themes</h2>
+               <p>choose the theme of nexus</p>
+
+               <select id="themeSelect">
+                  <option value="default">default</option>
+                  <option value="minecraft">minecraft</option>
+                  <option value="rain">rain</option>
+                  <option value="christmas">christmas</option>
+                  <option value="confetti">confetti</option>
+                  <option value="fireworks">fireworks</option>
+               </select>
+
+               <p class="setting-status" id="themeStatus">default theme selected</p>
+
+               <label class="range-row" for="particleAmount">
+                  <span>particle amount</span>
+                  <span id="particleAmountValue">100%</span>
+               </label>
+               <input type="range" id="particleAmount" min="25" max="200" step="1" value="100">
+
+               <label class="switch-row">
+                  <span>seasonal themes</span>
+                  <input type="checkbox" id="seasonalToggle">
+                  <span class="switch"></span>
+               </label>
+
+               <p class="setting-status" id="seasonalStatus">off - always uses the theme above</p>
+            </div>
+
+            <div class="settings-card update-card">
+               <h2>updates</h2>
+               <p>get the latest version of nexus without clearing your settings</p>
+
+               <button id="updateNexus" type="button">update nexus</button>
+
+               <p class="setting-status" id="updateStatus">keeps your settings, themes and history</p>
+            </div>
+         </div>
+
+         <div class="settings-stack stack-c">
             <div class="settings-card panic-key-card">
             <h2>panic key</h2>
 
@@ -623,9 +653,50 @@
 
             <button id="savePanicUrl" type="button">set url</button>
             </div>
+
+            <div class="settings-card language-card">
+               <h2>language</h2>
+               <p>choose the language of nexus</p>
+
+               <select id="languageSelect">
+                  <option value="en" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/us.svg">English</option>
+                  <option value="es" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/es.svg">Español</option>
+                  <option value="ar" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/sa.svg">العربية</option>
+                  <option value="fr" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/fr.svg">Français</option>
+                  <option value="ru" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/ru.svg">Русский</option>
+                  <option value="zh" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/cn.svg">中文</option>
+                  <option value="ga" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/ie.svg">Gaeilge</option>
+                  <option value="sv" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/se.svg">Svenska</option>
+                  <option value="de" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/de.svg">Deutsch</option>
+                  <option value="pt" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/br.svg">Português</option>
+                  <option value="it" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/it.svg">Italiano</option>
+                  <option value="ja" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/jp.svg">日本語</option>
+                  <option value="ko" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/kr.svg">한국어</option>
+                  <option value="pl" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/pl.svg">Polski</option>
+                  <option value="tr" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/tr.svg">Türkçe</option>
+                  <option value="nl" data-icon="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/nl.svg">Nederlands</option>
+               </select>
+
+               <p class="setting-status" id="languageStatus">english selected</p>
+            </div>
          </div>
 
-         <div class="settings-card">
+         <div class="settings-stack stack-d">
+            <div class="settings-card data-card">
+               <h2>data saving</h2>
+               <p>export or import your data</p>
+
+               <button id="exportData" type="button">export your data</button>
+
+               <div class="button-row">
+                  <button id="importData" type="button">import data</button>
+                  <button id="clearData" type="button">clear all data</button>
+               </div>
+
+               <input type="file" id="importFile" accept="application/json">
+            </div>
+
+            <div class="settings-card">
             <h2>mobile mode</h2>
             <p>optimise games for mobile devices</p>
 
@@ -636,7 +707,94 @@
                <input type="checkbox" id="mobileModeToggle">
                <span class="switch"></span>
             </label>
+            </div>
+
+            <div class="settings-card performance-card">
+            <h2>performance mode</h2>
+            <p>turn off animations, blur and background effects for slower devices</p>
+
+            <p class="setting-status" id="performanceStatus">performance mode off</p>
+
+            <label class="switch-row">
+               <span>enable performance mode</span>
+               <input type="checkbox" id="performanceToggle">
+               <span class="switch"></span>
+            </label>
+            </div>
+
+            <div class="settings-card low-wifi-card">
+            <h2>low wifi mode</h2>
+            <p>use less data on slow wifi: pictures load as you scroll, smaller album covers and no 3d backgrounds</p>
+
+            <p class="setting-status" id="lowWifiStatus">low wifi mode off</p>
+
+            <label class="switch-row">
+               <span>enable low wifi mode</span>
+               <input type="checkbox" id="lowWifiToggle">
+               <span class="switch"></span>
+            </label>
+
+            <label class="switch-row">
+               <span>turn on when wifi is slow</span>
+               <input type="checkbox" id="lowWifiAutoToggle">
+               <span class="switch"></span>
+            </label>
+            </div>
+
+            <div class="settings-card continue-card">
+            <h2>continue playing</h2>
+            <p>show your recently played games on the home page</p>
+
+            <p class="setting-status" id="continueStatus">continue playing hidden</p>
+
+            <label class="switch-row">
+               <span>show continue playing</span>
+               <input type="checkbox" id="continueToggle">
+               <span class="switch"></span>
+            </label>
+            </div>
+
+            <div class="settings-card tile-size-card">
+               <h2>tile size</h2>
+               <p>how big the games, apps and music tiles are</p>
+
+               <select id="tileSizeSelect">
+                  <option value="small">small</option>
+                  <option value="medium">medium (default)</option>
+                  <option value="large">large</option>
+               </select>
+
+               <p class="setting-status" id="tileSizeStatus">medium tiles</p>
+            </div>
+
+            <div class="settings-card start-muted-card">
+               <h2>games start muted</h2>
+               <p>open every game and proxied site with its sound off - the speaker button under it turns it back on</p>
+
+               <label class="switch-row">
+                  <span>start muted</span>
+                  <input type="checkbox" id="startMutedToggle">
+                  <span class="switch"></span>
+               </label>
+
+               <p class="setting-status" id="startMutedStatus">games start with sound on</p>
+            </div>
+
+            <div class="settings-card ads-card">
+               <h2>ads</h2>
+               <p>turn off all ads across the site</p>
+
+               <label class="switch-row">
+                  <span>disable ads site-wide</span>
+                  <input type="checkbox" id="disableAdsToggle">
+                  <span class="switch"></span>
+               </label>
+
+               <p class="setting-status" id="disableAdsStatus">ads are on</p>
+            </div>
          </div>
+
+      </section>
 
    </main>
 
@@ -816,7 +974,7 @@
       }
 
       cloakPreset.value = localStorage.getItem("cloakPreset") || "default";
-      themeSelect.value = localStorage.getItem("nexusTheme") || "default";
+      themeSelect.value = localStorage.getItem("nexusTheme") || window.NEXUS_DEFAULT_THEME || "default";
       const savedCursorSetting = localStorage.getItem("nexusCustomCursor");
       customCursorToggle.checked = savedCursorSetting === null ? true : savedCursorSetting === "true";
       mobileModeToggle.checked = localStorage.getItem("mobileMode") === "true";
@@ -843,6 +1001,8 @@
          const selectedTheme = themeSelect.value;
 
          localStorage.setItem("nexusTheme", selectedTheme);
+         // picking a theme yourself switches seasonal themes off
+         localStorage.setItem("nexusSeasonalTheme", "false");
          applyThemeLabel(selectedTheme);
 
          location.reload();
@@ -983,7 +1143,7 @@
       });
 
       clearData.addEventListener("click", function () {
-         const confirmed = confirm("clear all nexus data?");
+         const confirmed = confirm("clear all data?");
 
          if (confirmed) {
             localStorage.clear();
@@ -1005,7 +1165,106 @@
       });
    </script>
 
-   <script type="module" src="../storage/themes/minecraft/theme.js"></script>
+
+   <script>
+      // particle amount, seasonal themes, nav bar style
+      (function () {
+         function save(key, value) {
+            try {
+               localStorage.setItem(key, value);
+            } catch (error) {
+               // storage blocked
+            }
+         }
+
+         function read(key) {
+            try {
+               return localStorage.getItem(key);
+            } catch (error) {
+               return null;
+            }
+         }
+
+         // storage events only reach the other pages, so redraw this one's particles too
+         function refreshHere() {
+            if (window.nexusParticlesRefresh) {
+               window.nexusParticlesRefresh();
+            }
+         }
+
+         const amount = document.getElementById("particleAmount");
+         const amountValue = document.getElementById("particleAmountValue");
+
+         if (amount && amountValue) {
+            const saved = parseFloat(read("nexusParticleAmount"));
+            amount.value = saved >= 0.25 && saved <= 2 ? Math.round(saved * 100) : 100;
+            amountValue.textContent = amount.value + "%";
+
+            amount.addEventListener("input", function () {
+               amountValue.textContent = amount.value + "%";
+               save("nexusParticleAmount", String(amount.value / 100));
+               refreshHere();
+            });
+         }
+
+         const seasonal = document.getElementById("seasonalToggle");
+         const seasonalStatus = document.getElementById("seasonalStatus");
+         const themeSelect = document.getElementById("themeSelect");
+         const themeStatus = document.getElementById("themeStatus");
+
+         if (seasonal && seasonalStatus) {
+            // on: the theme dropdown jumps to this season's theme. off: back to your own pick
+            function showSeasonal() {
+               const season = window.nexusSeason ? window.nexusSeason() : null;
+               const own = read("nexusTheme") || window.NEXUS_DEFAULT_THEME || "default";
+
+               if (seasonal.checked && season && own !== "minecraft") {
+                  themeSelect.value = season.theme;
+                  themeStatus.textContent = season.name + " - " + (season.name === "winter" ? "snow" : season.theme) + " theme";
+                  seasonalStatus.textContent = "on - changes with the time of year where you are";
+               } else {
+                  themeSelect.value = own;
+                  themeStatus.textContent = own + " theme selected";
+                  seasonalStatus.textContent = seasonal.checked
+                     ? "on - doesn't change the minecraft theme"
+                     : "off - always uses the theme above";
+               }
+            }
+
+            seasonal.checked = read("nexusSeasonalTheme") === "true";
+            showSeasonal();
+
+            // the season can change once your location has been looked up
+            window.addEventListener("nexus-season-change", showSeasonal);
+
+            seasonal.addEventListener("change", function () {
+               save("nexusSeasonalTheme", seasonal.checked ? "true" : "false");
+               showSeasonal();
+               refreshHere();
+            });
+         }
+
+         const navStyle = document.getElementById("navStyleSelect");
+         const navStatus = document.getElementById("navStyleStatus");
+
+         if (navStyle && navStatus) {
+            function showNav() {
+               navStatus.textContent = navStyle.value === "games"
+                  ? "hides during games - move your mouse to the bottom to show it"
+                  : "always showing";
+            }
+
+            navStyle.value = read("nexusNavStyle") === "games" ? "games" : "always";
+            showNav();
+
+            navStyle.addEventListener("change", function () {
+               save("nexusNavStyle", navStyle.value);
+               showNav();
+            });
+         }
+      }());
+   </script>
+   <script type="module" src="../storage/themes/minecraft/theme.js?v=4"></script>
    <script id="nexus-proxy-settings">
       (function () {
          const toggle = document.getElementById("proxyOpenToggle");
@@ -1030,6 +1289,446 @@
       }());
    </script>
    <script id="cursor-state-fix-js" src="/storage/js/cursor-state-fix.js"></script>
+   <script src="/storage/js/performance.js"></script>
+   <script src="/storage/js/low-wifi.js"></script>
+   <script src="/storage/js/nexus-update.js?v=2"></script>
+   <script src="/storage/js/wisp-servers.js?v=3"></script>
+   <script src="/storage/js/search-engine.js"></script>
+   <script id="nexus-extra-settings">
+      // proxy server, tile size, games start muted, ads (placeholder)
+      (function () {
+         function read(key) {
+            try {
+               return localStorage.getItem(key);
+            } catch (error) {
+               return null;
+            }
+         }
+
+         function save(key, value) {
+            try {
+               localStorage.setItem(key, value);
+            } catch (error) {
+               // storage blocked
+            }
+         }
+
+         // ---------- proxy server ----------
+         const wispSelect = document.getElementById("wispServerSelect");
+         const wispStatus = document.getElementById("wispServerStatus");
+         const wisp = window.nexusWisp;
+
+         if (wispSelect && wispStatus && wisp) {
+            wisp.servers.forEach(function (server) {
+               const option = document.createElement("option");
+               option.value = server.url;
+               option.textContent = server.name;
+               wispSelect.appendChild(option);
+            });
+
+            const current = wisp.current();
+            if (!wisp.servers.some(function (server) { return server.url === current; })) {
+               // a custom server typed into phosphur's settings
+               const custom = document.createElement("option");
+               custom.value = current;
+               custom.textContent = "custom (" + current.replace(/^wss?:\/\//, "").replace(/\/.*$/, "") + ")";
+               wispSelect.appendChild(custom);
+            }
+
+            wispSelect.value = current;
+
+            // checks the picked server: green dot and how fast it answered, or red if it doesn't
+            let checkToken = 0;
+
+            function showStatus(state, text) {
+               wispStatus.innerHTML = '<span class="wisp-dot is-' + state + '"></span>';
+               wispStatus.appendChild(document.createTextNode(text));
+            }
+
+            function checkServer(url) {
+               const token = ++checkToken;
+               showStatus("checking", "checking...");
+
+               (wisp.ping ? wisp.ping(url) : wisp.check(url).then(function (ok) { return ok ? 0 : null; })).then(function (ms) {
+                  if (token !== checkToken) {
+                     return;
+                  }
+
+                  if (ms === null) {
+                     showStatus("offline", "not answering - nexus will use the next server");
+                  } else {
+                     showStatus("online", ms ? "online · " + ms + "ms" : "online");
+                  }
+               });
+            }
+
+            checkServer(current);
+
+            wispSelect.addEventListener("change", function () {
+               wisp.use(wispSelect.value);
+               save("nexusWispChecked", "");
+               checkServer(wispSelect.value);
+            });
+         }
+
+         // ---------- search engine (shared with phosphur) ----------
+         const engineSelect = document.getElementById("searchEngineSelect");
+         const engineStatus = document.getElementById("searchEngineStatus");
+         const search = window.nexusSearch;
+
+         if (engineSelect && engineStatus && search) {
+            Object.keys(search.engines).forEach(function (key) {
+               const option = document.createElement("option");
+               option.value = key;
+               option.textContent = search.engines[key].name + (key === "duckduckgo" ? " (default)" : "");
+               option.dataset.icon = "/storage/favicon/" + key + ".png";
+               engineSelect.appendChild(option);
+            });
+
+            if (search.current() === "custom") {
+               const custom = document.createElement("option");
+               custom.value = "custom";
+               custom.textContent = "custom (set in phosphur)";
+               engineSelect.appendChild(custom);
+            }
+
+            engineSelect.value = search.current();
+            engineStatus.textContent = "searching with " + search.name();
+
+            engineSelect.addEventListener("change", function () {
+               search.use(engineSelect.value);
+               engineStatus.textContent = "searching with " + search.name();
+            });
+         }
+
+         // ---------- tile size ----------
+         const tileSelect = document.getElementById("tileSizeSelect");
+         const tileStatus = document.getElementById("tileSizeStatus");
+
+         if (tileSelect && tileStatus) {
+            const saved = read("nexusTileSize");
+            tileSelect.value = ["small", "medium", "large"].indexOf(saved) !== -1 ? saved : "medium";
+            tileStatus.textContent = tileSelect.value + " tiles";
+
+            tileSelect.addEventListener("change", function () {
+               save("nexusTileSize", tileSelect.value);
+               tileStatus.textContent = tileSelect.value + " tiles";
+            });
+         }
+
+         // ---------- games start muted ----------
+         const muteToggle = document.getElementById("startMutedToggle");
+         const muteStatus = document.getElementById("startMutedStatus");
+
+         if (muteToggle && muteStatus) {
+            const show = function () {
+               muteStatus.textContent = muteToggle.checked ? "games start muted" : "games start with sound on";
+            };
+
+            muteToggle.checked = read("nexusGamesStartMuted") === "true";
+            show();
+
+            muteToggle.addEventListener("change", function () {
+               save("nexusGamesStartMuted", muteToggle.checked ? "true" : "false");
+               show();
+            });
+         }
+
+         // ---------- ads ----------
+         // the home page reads this: adsense isn't loaded at all, and any ad already up is hidden
+         const adsToggle = document.getElementById("disableAdsToggle");
+         const adsStatus = document.getElementById("disableAdsStatus");
+
+         if (adsToggle && adsStatus) {
+            const showAds = function () {
+               adsStatus.textContent = adsToggle.checked ? "ads are off" : "ads are on";
+            };
+
+            adsToggle.checked = read("nexusDisableAds") === "true";
+            showAds();
+
+            adsToggle.addEventListener("change", function () {
+               save("nexusDisableAds", adsToggle.checked ? "true" : "false");
+               showAds();
+            });
+         }
+      }());
+   </script>
+   <script src="/storage/js/nexus-select.js"></script>
+   <script id="nexus-continue-playing">
+      // continue playing row on the home page - off by default; the home page updates
+      // straight away through the storage event (no reload)
+      (function () {
+         const toggle = document.getElementById("continueToggle");
+         const status = document.getElementById("continueStatus");
+
+         if (!toggle || !status) {
+            return;
+         }
+
+         function apply(on) {
+            toggle.checked = on;
+            status.textContent = on ? "continue playing shown" : "continue playing hidden";
+
+            try {
+               localStorage.setItem("nexusContinuePlaying", on ? "true" : "false");
+            } catch (error) {
+               // storage blocked
+            }
+         }
+
+         let saved = false;
+         try {
+            saved = localStorage.getItem("nexusContinuePlaying") === "true";
+         } catch (error) {
+            // storage blocked
+         }
+
+         apply(saved);
+
+         toggle.addEventListener("change", function () {
+            apply(toggle.checked);
+         });
+      }());
+   </script>
+   <script id="nexus-language-select">
+      // language - translates nexus with google translate (see /storage/js/translate.js)
+      (function () {
+         const select = document.getElementById("languageSelect");
+         const status = document.getElementById("languageStatus");
+
+         if (!select || !status) {
+            return;
+         }
+
+         function apply(value) {
+            const exists = Array.from(select.options).some(function (opt) {
+               return opt.value === value;
+            });
+
+            select.value = exists ? value : "en";
+            status.textContent = select.options[select.selectedIndex].textContent.toLowerCase() + " selected";
+
+            try {
+               localStorage.setItem("nexusLanguage", select.value);
+            } catch (error) {
+               // storage blocked, keep the choice for this visit only
+            }
+         }
+
+         let saved = "en";
+         try {
+            saved = localStorage.getItem("nexusLanguage") || "en";
+         } catch (error) {
+            // storage blocked
+         }
+
+         apply(saved);
+
+         select.addEventListener("change", function () {
+            apply(select.value);
+
+            // translate this page now; other open nexus pages follow through the storage event (no reload)
+            if (window.nexusSetLanguage) {
+               window.nexusSetLanguage(select.value);
+            }
+         });
+      }());
+   </script>
+   <script id="nexus-proxy-select">
+      // proxy selection - only saves the choice for now, nothing reads it yet
+      (function () {
+         const select = document.getElementById("proxySelect");
+         const status = document.getElementById("proxySelectStatus");
+
+         if (!select || !status) {
+            return;
+         }
+
+         function apply(value) {
+            const proxy = value === "ultraviolet" ? "ultraviolet" : "scramjet";
+
+            select.value = proxy;
+
+            // the server list is scramjet's - hide it while ultraviolet is picked
+            const ultraviolet = proxy === "ultraviolet";
+            const servers = document.getElementById("wispServerSelect");
+            const serverStatus = document.getElementById("wispServerStatus");
+            if (servers) {
+               servers.hidden = ultraviolet;
+               // the dropdown nexus draws for it sits in a wrapper around the select
+               const wrapper = servers.closest(".nx-select");
+               if (wrapper) {
+                  wrapper.hidden = ultraviolet;
+               }
+            }
+            if (serverStatus) {
+               serverStatus.hidden = ultraviolet;
+            }
+            status.hidden = !ultraviolet;
+
+            try {
+               localStorage.setItem("nexusProxy", proxy);
+            } catch (error) {
+               // storage blocked, keep the choice for this visit only
+            }
+         }
+
+         let saved = "scramjet";
+         try {
+            saved = localStorage.getItem("nexusProxy") || "scramjet";
+         } catch (error) {
+            // storage blocked
+         }
+
+         apply(saved);
+
+         // the custom dropdowns are drawn later - hide the server one again once they exist
+         window.addEventListener("load", function () {
+            apply(select.value);
+         });
+
+         select.addEventListener("change", function () {
+            apply(select.value);
+         });
+      }());
+   </script>
+   <script id="nexus-performance-settings">
+      (function () {
+         const perfToggle = document.getElementById("performanceToggle");
+         const perfStatus = document.getElementById("performanceStatus");
+         const autoToggle = document.getElementById("autoCloakToggle");
+         const autoStatus = document.getElementById("autoCloakStatus");
+
+         function applyPerformance(enabled) {
+            localStorage.setItem("nexusPerformanceMode", enabled ? "true" : "false");
+            perfToggle.checked = enabled;
+            perfStatus.textContent = enabled ? "performance mode on" : "performance mode off";
+
+            if (window.nexusApplyPerformance) {
+               window.nexusApplyPerformance();
+            }
+         }
+
+         function applyAutoCloak(enabled) {
+            localStorage.setItem("nexusAutoCloak", enabled ? "true" : "false");
+            autoToggle.checked = enabled;
+            autoStatus.textContent = enabled
+               ? "cloak only shows when you leave the tab"
+               : "tab is always cloaked";
+
+            // settings opened on its own (not inside nexus) updates its own title
+            if (window.top === window) {
+               if (enabled && window.nexusUpdateCloak) {
+                  window.nexusUpdateCloak();
+               } else if (!enabled && window.nexusRestoreCloak) {
+                  window.nexusRestoreCloak();
+               }
+            }
+         }
+
+         applyPerformance(localStorage.getItem("nexusPerformanceMode") === "true");
+         applyAutoCloak(localStorage.getItem("nexusAutoCloak") === "true");
+
+         perfToggle.addEventListener("change", function () {
+            // switched by hand - mobile mode no longer looks after it
+            localStorage.removeItem("nexusPerfFromMobile");
+            applyPerformance(perfToggle.checked);
+         });
+
+         // mobile mode turns performance mode on with it (phones are slower), and back off
+         // again when mobile mode goes off - unless performance mode was already on before
+         const mobileToggle = document.getElementById("mobileModeToggle");
+
+         if (mobileToggle) {
+            mobileToggle.addEventListener("change", function () {
+               const perfOn = localStorage.getItem("nexusPerformanceMode") === "true";
+
+               if (mobileToggle.checked && !perfOn) {
+                  localStorage.setItem("nexusPerfFromMobile", "true");
+                  applyPerformance(true);
+                  perfStatus.textContent = "performance mode on (turned on by mobile mode)";
+               } else if (!mobileToggle.checked && localStorage.getItem("nexusPerfFromMobile") === "true") {
+                  localStorage.removeItem("nexusPerfFromMobile");
+                  applyPerformance(false);
+               }
+            });
+
+            if (perfToggle.checked && localStorage.getItem("nexusPerfFromMobile") === "true") {
+               perfStatus.textContent = "performance mode on (turned on by mobile mode)";
+            }
+         }
+
+         autoToggle.addEventListener("change", function () {
+            applyAutoCloak(autoToggle.checked);
+         });
+      }());
+   </script>
+   <script id="nexus-low-wifi-settings">
+      (function () {
+         const lowToggle = document.getElementById("lowWifiToggle");
+         const autoToggle = document.getElementById("lowWifiAutoToggle");
+         const status = document.getElementById("lowWifiStatus");
+
+         if (!lowToggle || !autoToggle || !status || !window.nexusSetLowWifi) {
+            return;
+         }
+
+         const conn = window.nexusConnection();
+
+         function render() {
+            const on = window.nexusIsLowWifi();
+            lowToggle.checked = on;
+            autoToggle.checked = localStorage.getItem("nexusLowWifiAuto") === "true";
+
+            let text = on ? "low wifi mode on" : "low wifi mode off";
+
+            if (on && localStorage.getItem("nexusLowWifiByNetwork") === "true") {
+               text += " (slow wifi found)";
+            }
+
+            // chrome / edge / android say roughly how fast the connection is
+            if (conn && conn.effectiveType) {
+               const speed = conn.saveData ? "data saver" : (conn.effectiveType === "4g" ? "fast" : "slow (" + conn.effectiveType + ")");
+               text += " · connection: " + speed;
+            }
+
+            status.textContent = text;
+         }
+
+         lowToggle.addEventListener("change", function () {
+            window.nexusSetLowWifi(lowToggle.checked, false);
+            render();
+         });
+
+         autoToggle.addEventListener("change", function () {
+            localStorage.setItem("nexusLowWifiAuto", autoToggle.checked ? "true" : "false");
+
+            // the top nexus tab watches the connection - nudge it to check straight away
+            try {
+               if (window.top !== window && window.top.nexusCheckConnection) {
+                  window.top.nexusCheckConnection();
+               } else {
+                  window.nexusCheckConnection();
+               }
+            } catch (error) {
+               // not inside nexus
+            }
+
+            render();
+         });
+
+         window.addEventListener("nexus-lowwifi-change", render);
+
+         if (conn && conn.addEventListener) {
+            conn.addEventListener("change", render);
+         } else {
+            autoToggle.closest(".switch-row").title = "your browser doesn't share connection speed, so this can't turn on by itself";
+         }
+
+         render();
+      }());
+   </script>
 </body>
 
 </html>

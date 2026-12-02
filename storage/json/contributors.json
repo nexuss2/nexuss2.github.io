@@ -8,13 +8,13 @@
   {
     "url": "",
     "img": "/storage/images/supporters/tn.png",
-    "alt": "TitaniumNetwork - UV & Scramjet proxy",
+    "alt": "TitaniumNetwork - UV & Scramjet proxy base",
     "title": "TitaniumNetwork"
   },
     {
     "url": "",
     "img": "/storage/images/supporters/destroyed.png",
-    "alt": "Destroyed12121 - Static scramjet proxy",
+    "alt": "Destroyed12121 - old Static scramjet proxy",
     "title": "Destroyed12121"
   },
   {
@@ -44,7 +44,7 @@
   {
     "url": "",
     "img": "/storage/images/supporters/ts.webp",
-    "alt": "TS (plz dont @) - MCLE web port & Among Us web port",
+    "alt": "TS (plz dont @) - minecraft legacy edition web port, Among Us web port, paper mario thousand year door web port",
     "title": "TS (plz dont @)"
   }
 ]

@@ -16,15 +16,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home</title>
   <link rel="icon" href="../storage/images/googleclassroom.png" type="image/png" />
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/storage/css/fonts.css">
   <link rel="stylesheet" href="../storage/css/anotherstyle.css" />
   <link rel="stylesheet" href="../storage/css/style.css" />
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+  <link href="/storage/vendor/fontawesome/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../storage/css/background.css">
-  <link rel="stylesheet" href="../storage/css/override.css">
+  <link rel="stylesheet" href="../storage/css/override.css?v=5">
+  <script src="/storage/js/tile-size.js"></script>
   <link href="/storage/css/cursor.css" rel="stylesheet">
 
   <script src="/storage/js/cursor.js"></script>
+  <script src="/storage/themes/particles/theme.js?v=9"></script>
+  <script src="/storage/js/translate.js?v=2"></script>
 </head>
 <body>
 
@@ -37,7 +40,7 @@
     </div>
   </div>
 
-  <div class="game-title">Games</div>
+  <div class="game-title">games</div>
   <div class="games-title" id="gamesTitle">Select from 0 games!</div>
 
   <div class="search-bar-container">
@@ -46,12 +49,13 @@
       id="gameSearch"
       autocomplete="off"
       class="search-bar"
-      placeholder="Search games..."
+      placeholder="search games..."
       oninput="filterGames()"
     />
   </div>
 
   <div class="game-grid" id="gameGrid"></div>
+  <script src="/storage/js/tile-loading.js"></script>
 
   <div class="tooltip"></div>
 
@@ -59,6 +63,9 @@
     const CACHE_KEY = "games-cache";
     const CACHE_TIME_KEY = "games-cache-time";
     const JSON_PATH = "/storage/json/games.json";
+
+    // placeholders come from /storage/js/tile-loading.js; until the list arrives:
+    document.getElementById("gamesTitle").textContent = "Loading games...";
 
     async function loadGames() {
       const cached = localStorage.getItem(CACHE_KEY);
@@ -97,18 +104,46 @@
         div.className = "game-button";
         div.innerHTML = `
           <a href="${game.url}">
-            <img src="${game.img}" 
-                 alt="${game.alt || game.title}" 
+            <img src="${game.img}"${localStorage.getItem("nexusLowWifiMode") === "true" ? ' loading="lazy"' : ""}
+                 alt="${game.alt || game.title}"
                  onerror="this.onerror=null;this.src='/storage/images/404.png';" />
           </a>
         `;
+
         gameGrid.appendChild(div);
       }
 
       gamesTitle.textContent = `Select from ${games.length} games!`;
 
       sortGameButtons();
+      addRandomTile();
       checkGridAlignment();
+    }
+
+    // the "?" tile - always first (added after the A-Z sort). opens a random game by
+    // clicking that game's own tile, so proxify, play history etc. work like normal
+    function addRandomTile() {
+      const gameGrid = document.getElementById("gameGrid");
+      const tile = document.createElement("div");
+      tile.className = "game-button random-game";
+      tile.innerHTML = `
+        <a href="#" role="button">
+          <img src="/storage/images/random.svg" alt="random game" />
+        </a>
+      `;
+
+      tile.querySelector("a").addEventListener("click", function (event) {
+        event.preventDefault();
+
+        const games = Array.from(gameGrid.querySelectorAll(".game-button:not(.random-game) a"));
+        if (!games.length) {
+          return;
+        }
+
+        games[Math.floor(Math.random() * games.length)].click();
+      });
+
+      gameGrid.prepend(tile);
     }
 
     function filterGames() {
@@ -187,6 +222,7 @@
 
   <script type="text/javascript" src="/storage/js/settings.js"></script>
   <script type="text/javascript" src="/storage/js/resort.js"></script>
+  <script type="text/javascript" src="/storage/js/play-history.js"></script>
    <script id="mirror-pframe-switcher">
       (function () {
          const framePage = "/pages/pframe.html";
@@ -195,7 +231,6 @@
             "nexus-is.onthewifi.com",
             "nexuss.global.ssl.fastly.net",
             "workforschool.global.ssl.fastly.net",
-            "schoolstuff.serveminecraft.net",
             "nexus-school.github.io",
             "nexuss.zapto.org"
          ];
@@ -356,7 +391,19 @@
                return;
             }
 
-            const target = targetFrom(read(element));
+            const raw = read(element);
+
+            // the big games live on r2 - open them in pframe too (it loads the thread games direct)
+            const r2Game = decodeSafe(raw || "").match(/https:\/\/pub-e23e933511954d6b800894eb915b67c3\.r2\.dev\/[^"' <>&]+/i);
+            if (r2Game) {
+               event.preventDefault();
+               event.stopPropagation();
+               event.stopImmediatePropagation();
+               location.href = framePage + "?url=" + encodeURI(r2Game[0]);
+               return;
+            }
+
+            const target = targetFrom(raw);
 
             if (!target) {
                return;

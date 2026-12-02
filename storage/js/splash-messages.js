@@ -1,29 +1,16 @@
 const phrases = [
-    `the one guy that still uses quickadd`,
-    `btw i know what you searched yesterday`,
-    `i know the time is currently {time}`,
-    `i wonder if someone has ever been on {hostname} at {time} and there battery was at {battery}`,
-    `6'2 curly hair, why don't any of the girls like me?`,
-    `uʍop ǝpᴉsdn ɯᴉ ʻɥɐǝʎ`,
-    `quick alt tab`,
-    `nexus`,
-    `your battery is at {battery}`,
+    `nexus has been updated! check the changelog {here}`,
+    `merry christmas!`,
+    `it is currently {time}`,
+    `your ip address is {ip}, don't ask how i know 🤫`,
+    `your on {hostname}`,
+    `idk what to put here`,
+    `nexus is a work in progress, so expect bugs!`,
     `yo`,
-    `nexus vpn » nord vpn (vpn coming soon!)`,
-    `blocked, but never forgotten`,
-    `{ip}`,
-    `77.1% html, 22.4% javascript`,
-    `follow my tiktok: nexus.website`,
-    `coded in html`,
-    `who actually still does quickadd`,
-    `north london forever`,
-    `for those who don't know this is actually my 4th redesign`,
-    `cache error: sdk not initialised yet!!!`,
-    `nexus 1 – iframe 0`,
-    `support me: ko-fi.com/nexus2`,
-    `my homework ate my dog`,
-    `btw im making a vpn for iphone & android`,
-    `click {here} for patch notes + updates`,
+    `nexus is reaching it's 2nd peak`,
+    `psalm 23:1 - the Lord is my shepherd, i lack nothing.`,
+    `man said nexus`,
+    `most apps and games actually work now`
 ];
 
 const paragraph = document.getElementById('randomText');
@@ -57,13 +44,38 @@ function getRandomPhrase() {
     return phrase;
 }
 
+// the ip is only looked up when the ip message is picked, and gives up after 3 seconds
+async function getIP() {
+    if (userIP) return userIP;
+
+    const controller = window.AbortController ? new AbortController() : null;
+    const timer = setTimeout(function () {
+        if (controller) controller.abort();
+    }, 3000);
+
+    try {
+        const res = await fetch('https://api.ipify.org?format=json', controller ? { signal: controller.signal } : {});
+        const data = await res.json();
+        userIP = data.ip;
+        console.log("internet protocol fetched:", userIP);
+    }
+    catch (e) {
+        console.error("Failed to get IP", e);
+    }
+    finally {
+        clearTimeout(timer);
+    }
+
+    return userIP;
+}
+
 async function changeText() {
     let randomPhrase = getRandomPhrase();
     currentPhrase = randomPhrase;
 
     if (typeof randomPhrase === "string") {
         if (randomPhrase.includes("{ip}")) {
-            randomPhrase = randomPhrase.replaceAll("{ip}", userIP || "fetch error");
+            randomPhrase = randomPhrase.replaceAll("{ip}", (await getIP()) || "fetch error");
         }
 
         if (randomPhrase.includes("{hostname}")) {
@@ -119,16 +131,6 @@ async function changeText() {
     }
 }
 
-window.onload = async () => {
-    try {
-        const res = await fetch('https://api.ipify.org?format=json');
-        const data = await res.json();
-        userIP = data.ip;
-        console.log("internet protocol fetched:", userIP);
-    }
-    catch (e) {
-        console.error("Failed to get IP", e);
-    }
-
-    await changeText();
-};
+// show a message straight away - this script loads after #randomText, so it's already there.
+// (it used to wait for the whole page, ads included, plus the ip lookup before showing anything)
+changeText();

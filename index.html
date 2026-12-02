@@ -2,11 +2,57 @@
 <html lang="en">
 
 <head>
-   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2041198418344250"
-     crossorigin="anonymous"></script>
+   <meta name="google-adsense-account" content="ca-pub-2041198418344250">
+   <script>
+      // settings > ads > disable ads: don't load adsense at all, and hide any ad that's already up
+      (function () {
+         const ADSENSE = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2041198418344250";
+
+         function adsOff() {
+            try {
+               return localStorage.getItem("nexusDisableAds") === "true";
+            } catch (error) {
+               return false;
+            }
+         }
+
+         function update() {
+            document.documentElement.classList.toggle("nexus-no-ads", adsOff());
+         }
+
+         update();
+
+         if (!adsOff()) {
+            const script = document.createElement("script");
+            script.async = true;
+            script.src = ADSENSE;
+            script.crossOrigin = "anonymous";
+            document.head.appendChild(script);
+         }
+
+         // switched in settings while nexus is open
+         window.addEventListener("storage", function (event) {
+            if (event.key === "nexusDisableAds") {
+               update();
+            }
+         });
+      }());
+   </script>
+   <style>
+      html.nexus-no-ads ins.adsbygoogle,
+      html.nexus-no-ads .google-auto-placed,
+      html.nexus-no-ads iframe[id^="google_ads"],
+      html.nexus-no-ads iframe[id^="aswift"],
+      html.nexus-no-ads div[id^="google_ads"],
+      html.nexus-no-ads .adsbygoogle-noablate {
+         display: none !important;
+      }
+   </style>
 
    <link rel="stylesheet" href="/storage/css/cursor.css">
    <script src="/storage/js/cursor.js"></script>
+   <script src="/storage/themes/particles/theme.js?v=9"></script>
+   <script src="/storage/js/translate.js?v=2"></script>
 
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,10 +62,33 @@
    <link rel="icon" href="../storage/images/googleclassroom.png" type="image/png">
    <link rel="stylesheet" href="./storage/css/seo.css">
    <link rel="stylesheet" href="./storage/css/evenmorestyles.css">
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-   <link rel="stylesheet" href="./storage/css/static.css">
-   <link rel="stylesheet" href="./storage/css/background.css">
-   <link rel="stylesheet" href="./storage/css/navigation.css">
+   <link rel="stylesheet" href="/storage/vendor/fontawesome/css/all.min.css" media="print" onload="this.media='all'">
+   <!-- the NEXUS title font: download it straight away so slow wifi / hotspots don't fall back to another font -->
+   <link rel="preload" href="/storage/fonts/honfleur.woff2" as="font" type="font/woff2" crossorigin>
+   <link rel="stylesheet" href="/storage/css/fonts.css">
+   <link rel="stylesheet" href="./storage/css/static.css?v=2">
+   <link rel="stylesheet" href="./storage/css/background.css?v=2">
+   <link rel="stylesheet" href="./storage/css/navigation.css?v=3">
+
+   <style>
+      html.theme-christmas #home-screen h {
+         position: relative;
+         display: inline-block;
+      }
+
+      html.theme-christmas:not(.season-winter) #home-screen h::before {
+         content: "";
+         position: absolute;
+         left: -0.64em;
+         top: -0.25em;
+         width: 1.2em;
+         height: 1em;
+         background: url("/storage/images/christmas/hat.png") center / contain no-repeat;
+         transform: rotate(-14deg);
+         pointer-events: none;
+         z-index: 1;
+      }
+   </style>
 
    <style>
       @keyframes shake {
@@ -120,7 +189,7 @@
    <script src="/storage/js/particles-toggle.js" defer></script> -->
 
    <div id="home-screen">
-      <h>NEXUS</h>
+      <h translate="no">NEXUS</h>
 
       <div id="search-container">
 
@@ -128,9 +197,8 @@
 
             <input id="uv-search-engine" value="https://duckduckgo.com/?q=%s&kp=1&ia=web" type="hidden">
 
-            <img id="search-icon" src="/storage/icons/logos/duckduckgo.png">
 
-            <input id="uv-address" type="text" autocomplete="off" class="search-bar-home" placeholder="Search DuckDuckGo or type a URL">
+            <input id="uv-address" type="text" autocomplete="off" class="search-bar-home" placeholder="search anything...">
 
          </form>
 
@@ -163,13 +231,10 @@
          <i class="fa-solid fa-video"></i>
       </a>
 
-      <a href="./pages/extra.html" class="nav-item frame-link" data-frame="./pages/extra.html">
-         <i class="fa-solid fa-screwdriver-wrench"></i>
+      <a href="./pages/music.html" class="nav-item frame-link" data-frame="./pages/music.html">
+         <i class="fa-solid fa-music"></i>
       </a>
 
-      <a href="https://discord.gg/x5rdRMm48k" class="nav-item" title="Discord" target="_blank" rel="noopener noreferrer">
-         <i class="fa-brands fa-discord"></i>
-      </a>
 
       <a href="./pages/settings.html" class="nav-item frame-link" data-frame="./pages/settings.html">
          <i class="fa-solid fa-gear"></i>
@@ -177,8 +242,17 @@
    </nav>
 
    <audio id="errorSound" src="/storage/mp3/error.mp3" preload="auto"></audio>
-   <script src="./storage/js/splash-messages.js"></script>
+   <script src="/storage/js/search-engine.js"></script>
+   <script src="/storage/js/announcement.js?v=2"></script>
+   <script src="./storage/js/splash-messages.js?v=3"></script>
    <script src="./storage/js/search-terms.js"></script>
+   <script src="./storage/js/continue-playing.js?v=6"></script>
+   <script src="./storage/js/credits.js?v=23"></script>
+   <script src="/storage/js/wisp-servers.js?v=3"></script>
+   <script src="/storage/js/music-proxy.js?v=5"></script>
+   <script src="/storage/js/music-player.js?v=21"></script>
+   <script src="/storage/js/nav-autohide.js?v=2"></script>
+   <script src="/storage/js/kofi-goal.js?v=4"></script>
 
    <script>
    const pageFrame = document.getElementById("page-frame");
@@ -188,9 +262,6 @@
    const proxyAddress = document.getElementById("uv-address");
 
    function openScramjet(url) {
-      // reload the frame fresh on every search - a unique marker outside the
-      // hash forces a real navigation each time, not just an in-page hash
-      // change (which wouldn't re-run scramjet's own init/hash-handling code).
       pageFrame.src = `./scramjet/index.html?_=${Date.now()}#${encodeURIComponent(url)}`;
       document.body.classList.add("frame-open");
       document.body.classList.add("proxy-open");
@@ -213,7 +284,10 @@
       } else if (input.includes(".") && !input.includes(" ")) {
          target = `https://${input}`;
       } else {
-         target = `https://duckduckgo.com/?q=${encodeURIComponent(input)}&kp=1&ia=web`;
+         // the engine picked in settings (shared with phosphur)
+         target = window.nexusSearch
+            ? window.nexusSearch.url(input)
+            : `https://duckduckgo.com/?q=${encodeURIComponent(input)}&kp=1&ia=web`;
       }
 
       openScramjet(target);
@@ -384,7 +458,9 @@
    });
 </script>
 
-<script type="module" src="./storage/themes/minecraft/theme.js"></script>
+<script type="module" src="./storage/themes/minecraft/theme.js?v=4"></script>
+<script src="./storage/js/performance.js"></script>
+<script src="./storage/js/low-wifi.js"></script>
 
 </body>
 

@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="A tabbed browser in your browser, powered by Scramjet and Wisp."><meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark light"><title>Not found · Phosphur</title><link rel="icon" href="/scramjet/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/scramjet/icons/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/scramjet/icons/apple-touch-icon.png"><link rel="manifest" href="/scramjet/manifest.webmanifest"><script>
+      // Apply the saved theme before first paint to avoid a flash.
+      (() => {
+        const root = document.documentElement;
+        try {
+          const saved = JSON.parse(localStorage.getItem("phosphur:settings") || "null") || {};
+          const legacy = localStorage.getItem("theme");
+          let theme = saved.theme || (legacy === "light" || legacy === "dark" ? legacy : "dark");
+          if (theme === "system") {
+            theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          }
+          root.dataset.theme = theme === "light" ? "light" : "dark";
+        } catch {
+          root.dataset.theme = "dark";
+        }
+      })();
+    </script><link rel="stylesheet" href="/scramjet/_astro/Base.DQLyQgUp.css"><style>main[data-astro-cid-ibpinaeu]{justify-content:center;align-items:center;gap:var(--space-2);height:100dvh;padding:var(--space-4);text-align:center;flex-direction:column;display:flex}h1[data-astro-cid-ibpinaeu]{margin:var(--space-3) 0 0;font-family:var(--font-mono);letter-spacing:-.04em;font-size:4rem;line-height:1}p[data-astro-cid-ibpinaeu]{color:var(--text-muted);margin:0}a[data-astro-cid-ibpinaeu]{margin-top:var(--space-4);padding:var(--space-2) var(--space-5);border:1px solid var(--accent-edge);border-radius:var(--radius-md);background:var(--accent-fill);color:var(--on-accent);font-weight:600;text-decoration:none}
+</style></head><body><main data-astro-cid-ibpinaeu><!--[--><img class="logo svelte-tssf2h" src="/scramjet/icons/logo-64.png" srcset="/scramjet/icons/logo-32.png 32w, /scramjet/icons/logo-64.png 64w, /scramjet/icons/logo-128.png 128w, /scramjet/icons/icon-192.png 192w, /scramjet/icons/logo-256.png 256w" sizes="48px" width="48" height="48" alt="" decoding="async" draggable="false"/><!--]--><h1 data-astro-cid-ibpinaeu>404</h1><p data-astro-cid-ibpinaeu>There's nothing at this address.</p><a href="/" data-astro-cid-ibpinaeu>Back to Phosphur</a></main></body></html>

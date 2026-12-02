@@ -56,7 +56,8 @@ a:focus {
 .game-title {
     text-align: center;
     color: white;
-    font-weight: bold;
+    font-family: "Poppins", Arial, sans-serif;
+    font-weight: 600;
     font-size: 36px;
     line-height: 1;
     margin: 0 0 24px;
@@ -66,6 +67,8 @@ a:focus {
 .games-title {
     text-align: center;
     color: white;
+    font-family: "Poppins", Arial, sans-serif;
+    font-weight: 500;
     font-size: 24px;
     margin: 0 0 24px;
     text-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
@@ -320,5 +323,115 @@ a:focus {
         width: 120px;
         height: 120px;
         flex-basis: 120px;
+    }
+}
+/* ---------- responsive game grid (games + apps pages) ----------
+   fills the screen width instead of a fixed 1510px block, tiles grow a little on big
+   screens (155px up to 250px), and every row - including the last - stays centred */
+.game-grid {
+    --tile: clamp(155px, 10vw, 250px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(16px, 1.3vw, 26px);
+    width: min(2400px, calc(100vw - 88px));
+}
+
+/* settings > tile size (phones keep 3 per row) */
+@media (min-width: 701px) {
+    html.tiles-small .game-grid {
+        --tile: clamp(120px, 7.5vw, 190px);
+    }
+
+    html.tiles-large .game-grid {
+        --tile: clamp(190px, 13vw, 300px);
+    }
+}
+
+#gameGrid .game-button {
+    width: var(--tile);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    flex: 0 0 var(--tile);
+}
+
+@media (max-width: 700px) {
+    .game-grid {
+        /* exactly 3 per row on phones */
+        --tile: calc((100vw - 36px - 24px) / 3);
+        gap: 12px;
+        width: calc(100vw - 36px);
+    }
+}
+
+/* ---------- loading placeholders (games page) ----------
+   dark grey tiles with a black shine sweeping across, shown while the games list
+   and each game's picture are loading */
+@keyframes nx-shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+}
+
+.game-skeleton,
+#gameGrid .game-button.is-loading > a {
+    background-color: #1b1b1e;
+    background-image: linear-gradient(100deg, transparent 25%, rgba(0, 0, 0, 0.55) 50%, transparent 75%);
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: nx-shimmer 1.3s ease-in-out infinite;
+}
+
+.game-skeleton {
+    flex: 0 0 var(--tile, 150px);
+    width: var(--tile, 150px);
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+}
+
+#gameGrid .game-button.is-loading img {
+    opacity: 0;
+}
+
+#gameGrid .game-button img {
+    transition: opacity 0.25s ease;
+}
+
+/* ---------- search bars on the games / apps / tools pages ----------
+   same colours and font as the home page search bar */
+.search-bar-container {
+    border: 3px solid #141414;
+    background: #080808;
+}
+
+.search-bar {
+    font-family: "Quicksand", Arial, sans-serif;
+    font-weight: 600;
+}
+
+.search-bar::placeholder {
+    color: #757575;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.search-bar-container:hover .search-bar::placeholder,
+.search-bar-container:focus-within .search-bar::placeholder {
+    color: #9a9a9a;
+}
+
+/* ---------- bottom spacing (games / apps / tools pages) ----------
+   the page and the grid both added 150px at the bottom (300px of empty space);
+   keep just enough for the last row to clear the nav bar */
+body {
+    padding-bottom: 110px;
+}
+
+.game-grid {
+    padding-bottom: 0;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding-bottom: 100px;
     }
 }

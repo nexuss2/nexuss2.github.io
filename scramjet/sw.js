@@ -1,305 +1,180 @@
-/************************
- * swium dev
- * (literally first dev realize, most of the features arent here)
- * | by VAPOR/created by s16dih
- ***********************/
+// Phosphur service worker: routes proxied requests to the Scramjet controller.
+importScripts("/scramjet/vendor/controller/controller.sw.js");
 
-/*
-Examples:
-const CONFIG = {
-	blocked: [
-		block a domain
-		"example.com",
-    subdomains
-		"*.example.com",           blocks any subdomain (a.example.com, foo.bar.example.com, etc.)
-		"tracker.*.example.com",   blocks tracker.us.example.com, tracker.eu.example.com, etc.
-    paths
-		"example.com/ads",         blocks only https://example.com/ads
-		"example.com/ads/*",       blocks any path under /ads
-		"example.com/*.js",        blocks all JS files at root (e.g., /app.js)
-		"example.com/assets/*.png",  blocks only PNG files inside /assets
-    double wildcards
-		"example.com/**",          blocks *all* paths on example.com
-    weird cases
-		"*.example.com/**.gif",    blocks all .gif files on any subdomain
-		"example.com/",            blocks only the main page
-		"example.com/*",           blocks one level deep paths
-	],
-};
-when ur done doing it you have to base64d it before putting it there this is for fi*ters
-*/
-/************************
- * swium dev
- * (literally first dev realize, most of the features arent here)
- * | by VAPOR/created by s16dih
- ***********************/
+// Stopgap for scramjet-controller 0.0.14, until MercuryWorkshop/scramjet#211 is released.
+// Browsers stop an idle worker, and the fresh one doesn't know the shell's controller until
+// the shell registers again, ~100 ms after the worker starts. The request that woke the
+// worker would reach the server and 404, so hold proxied requests until it registers.
+// Delete this once the controller handles it itself; the e2e test "survives the service
+// worker restarting" must still pass without it.
 
-if (navigator.userAgent.includes("Firefox")) {
-	Object.defineProperty(globalThis, "crossOriginIsolated", {
-		value: true,
-		writable: false,
-	});
-}
+/** Frame prefixes: the normal browser uses /sj/, embed mode (proxify games, movies) uses /sje/. */
+const PREFIX = "/scramjet/~/sj/";
+const EMBED_PREFIX = "/scramjet/~/sje/";
+const REGISTER_TIMEOUT = 5000;
+const POLL_INTERVAL = 25;
 
-importScripts("./scram/scramjet.all.js");
-
-self.addEventListener("install", () => {
-	self.skipWaiting();
+addEventListener("fetch", (event) => {
+  // nexus: the proxy page for a thread game (pframe adds coi=1) is isolated too, so the game
+  // inside it and phosphur's code can still reach each other
+  const url = new URL(event.request.url);
+  if (event.request.mode === "navigate" && url.pathname === "/scramjet/index.html" && url.searchParams.get("coi") === "1") {
+    event.respondWith(isolateThreadGame(event.request, fetch(event.request), true));
+    return;
+  }
+  if (isProxied(event.request)) {
+    const splitName = mcsmSplitAsset(event.request);
+    if (splitName) {
+      event.respondWith(mcsmAsset(event.request, splitName));
+      return;
+    }
+  }
+  if ($scramjetController.shouldRoute(event)) {
+    event.respondWith(isolateThreadGame(event.request, $scramjetController.route(event)));
+  } else if (isProxied(event.request)) {
+    event.respondWith(isolateThreadGame(event.request, routeOnceRegistered(event)));
+  }
 });
 
-self.addEventListener("activate", (event) => {
-	event.waitUntil(self.clients.claim());
-});
+// nexus: the thread games (TTYD, Mario Kart Wii, Minecraft Story Mode) need cross-origin
+// isolation for SharedArrayBuffer. Their own coi worker can't run inside the proxy, so this
+// worker gives their pages the isolation header instead (Document-Isolation-Policy isolates
+// just that page, even inside nexus's frames; Chrome/Edge 137+).
+const THREAD_GAMES = /pub-e23e933511954d6b800894eb915b67c3\.r2\.dev\/(ttyd|mkwii|mcsm)\//i;
 
-const { ScramjetServiceWorker } = $scramjetLoadWorker();
-const scramjet = new ScramjetServiceWorker();
-
-const CONFIG = {
-	blocked: [
-		"youtube.com/get_video_info?*adformat=*",
-		"youtube.com/api/stats/ads/*",
-		"youtube.com/pagead/*",
-		".facebook.com/ads/*",
-		".facebook.com/tr/*",
-		".fbcdn.net/ads/*",
-		"graph.facebook.com/ads/*",
-		"ads-api.twitter.com/*",
-		"analytics.twitter.com/*",
-		".twitter.com/i/ads/*",
-		".ads.yahoo.com",
-		".advertising.com",
-		".adtechus.com",
-		".oath.com",
-		".verizonmedia.com",
-		".amazon-adsystem.com",
-		"aax.amazon-adsystem.com/*",
-		"c.amazon-adsystem.com/*",
-		".adnxs.com",
-		".adnxs-simple.com",
-		"ab.adnxs.com/*",
-		".rubiconproject.com",
-		".magnite.com",
-		".pubmatic.com",
-		"ads.pubmatic.com/*",
-		".criteo.com",
-		"bidder.criteo.com/*",
-		"static.criteo.net/*",
-		".openx.net",
-		".openx.com",
-		".indexexchange.com",
-		".casalemedia.com",
-		".adcolony.com",
-		".chartboost.com",
-		".unityads.unity3d.com",
-		".inmobiweb.com",
-		".tapjoy.com",
-		".applovin.com",
-		".vungle.com",
-		".ironsrc.com",
-		".fyber.com",
-		".smaato.net",
-		".supersoniads.com",
-		".startappservice.com",
-		".airpush.com",
-		".outbrain.com",
-		".taboola.com",
-		".revcontent.com",
-		".zedo.com",
-		".mgid.com",
-		"*/ads/*",
-		"*/adserver/*",
-		"*/adclick/*",
-		"*/banner_ads/*",
-		"*/sponsored/*",
-		"*/promotions/*",
-		"*/tracking/ads/*",
-		"*/promo/*",
-		"*/affiliates/*",
-		"*/partnerads/*",
-	],
-	inject: {
-		html: "\x3c!-- pr0x1ed by vapor's static sj --\x3e",
-	},
-};
-
-/** @type {{ origin: string, html: string, css: string, js: string } | undefined} */
-let playgroundData;
-
-/**
- * @param {string} pattern
- * @returns {RegExp}
- */
-function toRegex(pattern) {
-	const escaped = pattern
-		.replace(/[.+?^${}()|[\]\\]/g, "\\$&")
-		.replace(/\*\*/g, "{{DOUBLE_STAR}}")
-		.replace(/\*/g, "[^/]*")
-		.replace(/{{DOUBLE_STAR}}/g, ".*");
-	return new RegExp(`^${escaped}$`);
+async function isolateThreadGame(request, responsePromise, always) {
+  const response = await responsePromise;
+  if (!always && (request.mode !== "navigate" || !THREAD_GAMES.test(decodeURIComponent(request.url)))) {
+    return response;
+  }
+  const headers = new Headers(response.headers);
+  headers.set("Document-Isolation-Policy", "isolate-and-credentialless");
+  headers.set("Cross-Origin-Embedder-Policy", "credentialless");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
-/**
- * @param {string} hostname
- * @param {string} pathname
- * @returns {boolean}
- */
-function isBlocked(hostname, pathname) {
-	return CONFIG.blocked.some((pattern) => {
-		if (pattern.startsWith("#")) {
-			pattern = pattern.substring(1);
-		}
-		if (pattern.startsWith("*")) {
-			pattern = pattern.substring(1);
-		}
-
-		if (pattern.includes("/")) {
-			const [hostPattern, ...pathParts] = pattern.split("/");
-			const pathPattern = pathParts.join("/");
-			const hostRegex = toRegex(hostPattern);
-			const pathRegex = toRegex(`/${pathPattern}`);
-			return hostRegex.test(hostname) && pathRegex.test(pathname);
-		}
-		const hostRegex = toRegex(pattern);
-		return hostRegex.test(hostname);
-	});
+// request.url is always absolute and normalized, so a prefix check is enough.
+function isProxied(request) {
+  return request.url.startsWith(location.origin + PREFIX) || request.url.startsWith(location.origin + EMBED_PREFIX);
 }
 
-/**
- * @param {string} html
- * @returns {string}
- */
-function inject(html) {
-	return html.replace(/<head[^>]*>/i, (match) => `${match}${CONFIG.inject.html}`);
+// nexus: if the worker restarts within phosphur's first 5 seconds, phosphur ignores the normal
+// "revive" broadcast (that guard stops a double registration on first install), so the worker
+// never learns about the page again and every request falls through to the real server.
+// When we're holding a request for a page we don't know, we really have forgotten it, so ask
+// that page to re-register with a forced revive, which the patched controller obeys even during
+// the guard. The revive names the page's prefix, so only that page re-registers - other open
+// pages ignore it and keep their in-flight requests. Throttled per page.
+const FORCED_REVIVE_AFTER = 300;
+const FORCED_REVIVE_GAP = 1000;
+const lastForcedRevive = new Map();
+
+// /scramjet/~/sje/<controller id>/<frame id>/<url>  ->  /scramjet/~/sje/<controller id>/
+function controllerPrefixOf(request) {
+  const match = new URL(request.url).pathname.match(/^\/scramjet\/~\/sje?\/[^/]+\//);
+  return match ? match[0] : null;
 }
 
-// this app's own runtime lives under the same path Scramjet uses as its
-// proxy prefix (both are "/scramjet/" by design), so Scramjet's router has
-// to be kept from swallowing requests for the app's own files - otherwise
-// it tries to decode e.g. "baremux/worker.js" as an encoded proxy target
-// and fails. these are the local, non-proxied paths this app actually ships.
-const LOCAL_ASSET_PATHS = new Set(["", "index.html", "newtab.html", "embed.html", "config.js", "sw.js", "favicon.ico"]);
-const LOCAL_ASSET_DIRS = ["styles/", "scripts/", "scram/", "baremux/", "epoxy/"];
+async function forceRevive(request) {
+  const prefix = controllerPrefixOf(request);
+  if (!prefix) return;
 
-/**
- * @param {URL} url
- * @returns {boolean}
- */
-function isLocalAsset(url) {
-	const scopePath = new URL(self.registration.scope).pathname;
-	if (!url.pathname.startsWith(scopePath)) return false;
-	const rel = url.pathname.slice(scopePath.length);
-	return LOCAL_ASSET_PATHS.has(rel) || LOCAL_ASSET_DIRS.some((dir) => rel.startsWith(dir));
+  const now = Date.now();
+  if (now - (lastForcedRevive.get(prefix) || 0) < FORCED_REVIVE_GAP) return;
+  lastForcedRevive.set(prefix, now);
+
+  for (const client of await clients.matchAll({ type: "window", includeUncontrolled: true })) {
+    client.postMessage({ $controller$swrevive: { force: prefix } });
+  }
 }
 
-/**
- * fetch() rejects reconstructing a request with mode "navigate" (only the
- * browser's own navigation algorithm may use it), but otherwise dropping the
- * original mode breaks legitimately no-cors cross-origin loads (e.g. an
- * <img> tag pointing at an external favicon service) by forcing them into
- * strict cors mode instead of the opaque load they're supposed to get.
- * @param {URL} url
- * @param {Request} request
- * @returns {Promise<Response>}
- */
-function refetch(url, request) {
-	const mode = request.mode === "navigate" ? "same-origin" : request.mode;
-	return fetch(url.href, { mode, credentials: request.credentials });
+// Polls rather than asking the shell to register: the controller re-registers on every revive
+// message, and a second registration drops a request already sent over the first.
+async function routeOnceRegistered(event) {
+  const start = Date.now();
+  const deadline = start + REGISTER_TIMEOUT;
+  while (Date.now() < deadline) {
+    await new Promise((resolve) => setTimeout(resolve, POLL_INTERVAL));
+    if ($scramjetController.shouldRoute(event)) return $scramjetController.route(event);
+    // normally the page re-registers on its own within ~100 ms; only force it if it hasn't
+    if (Date.now() - start > FORCED_REVIVE_AFTER) forceRevive(event.request);
+  }
+  // Nothing claimed it, so let it through as if it had never been held.
+  return fetch(event.request);
 }
 
-/**
- * @param {FetchEvent} event
- * @returns {Promise<Response>}
- */
-async function handleRequest(event) {
-	const url = new URL(event.request.url);
-	if (isLocalAsset(url)) {
-		return refetch(url, event.request);
-	}
+// nexus: Minecraft Story Mode's big files (game.data is 6.8 GB) are stored in parts, and the
+// game's own worker joins them back together - but that worker can't run inside the proxy, so
+// this one does the same job for it, reading the parts from r2.
+const MCSM_SPLIT = "https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/mcsm/mcsm-split/";
+const MCSM_ASSET = /pub-e23e933511954d6b800894eb915b67c3\.r2\.dev\/mcsm\/(game\.data|mcsm_r4\.wasm|mcsm_mt\.wasm)(?:[?#]|$)/;
+let mcsmManifest;
 
-	await scramjet.loadConfig();
-
-	if (scramjet.route(event)) {
-		let response;
-		try {
-			response = await scramjet.fetch(event);
-		} catch (err) {
-			// this is a real cross-origin proxy target, so falling back to a
-			// plain fetch() can never work here (it would just fail again on
-			// CORS) - report the actual failure instead of masking it.
-			console.error("scramjet: failed to proxy request:", event.request.url, err);
-			return new Response(`Scramjet failed to proxy this request: ${err.message}`, {
-				status: 502,
-				headers: { "content-type": "text/plain" },
-			});
-		}
-
-		const contentType = response.headers.get("content-type") || "";
-
-		if (contentType.includes("text/html")) {
-			const originalText = await response.text();
-			const modifiedHtml = inject(originalText);
-			const encoder = new TextEncoder();
-			const byteLength = encoder.encode(modifiedHtml).length;
-			const newHeaders = new Headers(response.headers);
-			newHeaders.set("content-length", byteLength.toString());
-
-			return new Response(modifiedHtml, {
-				status: response.status,
-				statusText: response.statusText,
-				headers: newHeaders,
-			});
-		}
-
-		return response;
-	}
-
-	return refetch(url, event.request);
+function mcsmSplitAsset(request) {
+  if (!["GET", "HEAD"].includes(request.method)) return null;
+  let url = request.url;
+  try { url = decodeURIComponent(url); } catch (error) {}
+  const match = url.match(MCSM_ASSET);
+  return match ? match[1] : null;
 }
 
-self.addEventListener("fetch", (event) => {
-	event.respondWith(handleRequest(event));
-});
+function mcsmIndex() {
+  return mcsmManifest ??= fetch(MCSM_SPLIT + "manifest.json", { cache: "no-store" })
+    .then((response) => {
+      if (!response.ok) throw new Error("Could not read mcsm-split/manifest.json.");
+      return response.json();
+    })
+    .catch((error) => { mcsmManifest = undefined; throw error; });
+}
 
-self.addEventListener("message", ({ data }) => {
-	if (data.type === "playgroundData") {
-		playgroundData = data;
-	}
-});
+async function mcsmAsset(request, name) {
+  const entry = (await mcsmIndex()).find((item) => item.original === name);
+  if (!entry) return new Response("Missing asset in split manifest.", { status: 404 });
+  const size = entry.bytes;
+  const range = request.headers.get("Range");
+  const match = range && /^bytes=(\d+)-(\d*)$/.exec(range);
+  const start = match ? Number(match[1]) : 0;
+  const end = match && match[2] ? Math.min(size - 1, Number(match[2])) : size - 1;
+  if ((range && !match) || start > end) {
+    return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${size}` } });
+  }
+  const headers = {
+    "Accept-Ranges": "bytes",
+    "Content-Length": String(end - start + 1),
+    "Content-Type": name.endsWith(".wasm") ? "application/wasm" : "application/octet-stream",
+    "Cross-Origin-Resource-Policy": "cross-origin",
+  };
+  if (range) headers["Content-Range"] = `bytes ${start}-${end}/${size}`;
+  if (request.method === "HEAD") return new Response(null, { status: range ? 206 : 200, headers });
 
-scramjet.addEventListener("request", (e) => {
-	if (isBlocked(e.url.hostname, e.url.pathname)) {
-		e.response = new Response("Site Blocked", { status: 403 });
-		return;
-	}
-
-	if (playgroundData && e.url.href.startsWith(playgroundData.origin)) {
-		const routes = {
-			"/": { content: playgroundData.html, type: "text/html" },
-			"/style.css": { content: playgroundData.css, type: "text/css" },
-			"/script.js": { content: playgroundData.js, type: "application/javascript" },
-		};
-
-		const route = routes[e.url.pathname];
-
-		if (route) {
-			let content = route.content;
-
-			if (route.type === "text/html") {
-				content = inject(content);
-			}
-
-			const headers = { "content-type": route.type };
-			e.response = new Response(content, { headers });
-			e.response.rawHeaders = headers;
-			e.response.rawResponse = {
-				body: e.response.body,
-				headers: headers,
-				status: e.response.status,
-				statusText: e.response.statusText,
-			};
-			e.response.finalURL = e.url.toString();
-		} else {
-			e.response = new Response("empty response", { headers: {} });
-		}
-	}
-});
+  async function* chunks() {
+    let offset = 0;
+    for (const part of entry.parts) {
+      const next = offset + part.bytes;
+      if (offset > end) break;
+      if (next > start) {
+        const first = Math.max(start - offset, 0);
+        const last = Math.min(end - offset, part.bytes - 1);
+        const response = await fetch(MCSM_SPLIT + encodeURIComponent(part.file), {
+          headers: { Range: `bytes=${first}-${last}` },
+        });
+        if (!response.ok) throw new Error(`Could not load ${part.file}: ${response.status}`);
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        const chunk = response.status === 206 ? bytes : bytes.subarray(first, last + 1);
+        if (chunk.byteLength !== last - first + 1) throw new Error(`Incomplete part: ${part.file}`);
+        yield chunk;
+      }
+      offset = next;
+    }
+  }
+  const parts = chunks();
+  const body = new ReadableStream({
+    async pull(controller) {
+      const { value, done } = await parts.next();
+      if (done) controller.close();
+      else controller.enqueue(value);
+    },
+    cancel() { return parts.return(); },
+  });
+  return new Response(body, { status: range ? 206 : 200, headers });
+}

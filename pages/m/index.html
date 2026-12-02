@@ -1,5 +1,5 @@
    <!DOCTYPE html>
-   <html lang="en">
+   <html lang="en" data-nexus-no-theme>
 
    <head>
       <meta charset="UTF-8">
@@ -17,7 +17,7 @@
             width: 100%;
             height: 100%;
             margin: 0;
-            background: url("/storage/icons/404/background.png") center center / cover no-repeat;
+            background: url("") center center / cover no-repeat;
          }
 
          body {
@@ -109,7 +109,7 @@
          const continueBtn = document.getElementById("continue-btn");
 
          function loadFrame() {
-            gameFrame.src = "/scramjet/embed.html#" + targetUrl;
+            gameFrame.src = "/scramjet/index.html?embed=1#" + targetUrl;
          }
 
          continueBtn.addEventListener("click", function () {
