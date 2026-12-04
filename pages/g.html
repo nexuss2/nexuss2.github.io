@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
    <script src="/storage/js/auto-update.js"></script>
+   <script src="/storage/js/panic-key.js?v=1"></script>
 <script>
   const theme = localStorage.getItem("nexusTheme") || "default";
 
@@ -27,7 +28,7 @@
   <link href="/storage/css/cursor.css" rel="stylesheet">
 
   <script src="/storage/js/cursor.js"></script>
-  <script src="/storage/themes/particles/theme.js?v=9"></script>
+  <script src="/storage/themes/particles/theme.js?v=12"></script>
   <script src="/storage/js/translate.js?v=2"></script>
 </head>
 <body>
@@ -51,12 +52,12 @@
       autocomplete="off"
       class="search-bar"
       placeholder="search games..."
-      oninput="filterGames()"
     />
   </div>
 
   <div class="game-grid" id="gameGrid"></div>
   <script src="/storage/js/tile-loading.js"></script>
+  <script src="/storage/js/search-suggest.js?v=6"></script>
 
   <div class="tooltip"></div>
 

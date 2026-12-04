@@ -64,12 +64,19 @@
       .then((response) => (response.ok ? response.headers.get("Last-Modified") || response.headers.get("ETag") : null))
       .then(async (text) => {
          const latest = text && text.trim();
-         if (!latest || latest === stored()) return;
+         if (!latest || latest === stored()) return true;
 
          await clearAll();
          // only reload if the new version could be saved, otherwise it would loop forever
-         try { localStorage.setItem(KEY, latest); } catch (error) { return; }
+         try { localStorage.setItem(KEY, latest); } catch (error) { return true; }
          if (stored() === latest) location.reload();
+         return false;
       })
-      .catch(() => {});
+      .catch(() => true)
+      .then((upToDate) => {
+         // the offline page helper (/offline-sw.js) - installed once the site is up to date
+         if (upToDate && navigator.serviceWorker) {
+            navigator.serviceWorker.register("/offline-sw.js", { scope: "/" }).catch(() => {});
+         }
+      });
 }());

@@ -4,7 +4,7 @@
 // box shows straight away, then updates when links & socials is opened.
 (function () {
    const GOAL_URL = "https://ko-fi.com/nexus2/goal?g=5";
-   const CACHE_KEY = "nexusKofiGoal";
+   const CACHE_KEY = "nexusKofiGoalV2";
    const HEADERS = {
       "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
       "Accept": "text/html"
@@ -30,38 +30,51 @@
    }
 
    // pull the title, percent and "of £300 goal" out of the ko-fi page
-   function parse(html) {
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      const title = doc.getElementById("profileGoalTitle");
-      const total = doc.getElementById("profileGoalTotal");
+function parse(html) {
+   const doc = new DOMParser().parseFromString(html, "text/html");
+   const title = doc.getElementById("profileGoalTitle");
+   const total = doc.getElementById("profileGoalTotal");
 
-      if (!title || !total) {
-         return null;
-      }
+   const EXTRA_DONATIONS = 123;
 
-      // "5% " sits just before the total; ko-fi's own script sets the bar to the same number
-      let percent = NaN;
-      const before = total.previousElementSibling;
-      if (before) {
-         percent = parseFloat(before.textContent);
-      }
-
-      if (isNaN(percent)) {
-         const match = html.match(/\.progress-bar'\)\.css\('width',\s*([\d.]+)/);
-         percent = match ? parseFloat(match[1]) : NaN;
-      }
-
-      if (isNaN(percent)) {
-         return null;
-      }
-
-      return {
-         title: title.textContent.trim(),
-         percent: Math.round(percent),
-         total: total.textContent.trim(),
-         time: Date.now()
-      };
+   if (!title || !total) {
+      return null;
    }
+
+   let percent = NaN;
+   const before = total.previousElementSibling;
+
+   if (before) {
+      percent = parseFloat(before.textContent);
+   }
+
+   if (isNaN(percent)) {
+      const match = html.match(/\.progress-bar'\)\.css\('width',\s*([\d.]+)/);
+      percent = match ? parseFloat(match[1]) : NaN;
+   }
+
+   if (isNaN(percent)) {
+      return null;
+   }
+
+   // Add external contributions to the live Ko-fi progress
+   const goalMatch = total.textContent.match(/£([\d,.]+)/);
+   const goalAmount = goalMatch
+      ? parseFloat(goalMatch[1].replace(/,/g, ""))
+      : 0;
+
+   if (goalAmount > 0) {
+      percent += (EXTRA_DONATIONS / goalAmount) * 100;
+   }
+
+   return {
+      title: title.textContent.trim(),
+      percent: Math.round(percent),
+      total: total.textContent.trim(),
+      time: Date.now()
+   };
+}
+   
 
    function readCache() {
       try {

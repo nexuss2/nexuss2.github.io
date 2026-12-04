@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Home - Classroom</title>
+   <style>
+      @font-face { font-family: "Poppins"; font-weight: 400; src: url(/storage/fonts/google/poppins-latin-400.woff2) format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 600; src: url(/storage/fonts/google/poppins-latin-600.woff2) format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 700; src: url(/storage/fonts/google/poppins-latin-700.woff2) format("woff2"); }
+      :root {
+         --bg: #080808;
+         --card: rgba(255, 255, 255, 0.035);
+         --edge: rgba(255, 255, 255, 0.055);
+         --button: #141414;
+         --button-edge: #2a2a2a;
+         --muted: rgba(255, 255, 255, 0.55);
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+         margin: 0;
+         min-height: 100%;
+         background: linear-gradient(#0e0e0e, #070707) fixed;
+         color: #fff;
+         font-family: "Poppins", Arial, sans-serif;
+      }
+
+      main {
+         width: min(560px, calc(100vw - 32px));
+         margin: 0 auto;
+         padding: 56px 0 40px;
+         display: grid;
+         gap: 18px;
+      }
+
+      h1 {
+         margin: 0;
+         font-size: 34px;
+         text-transform: lowercase;
+      }
+
+      p {
+         margin: 0;
+         color: var(--muted);
+      }
+
+      .top {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         gap: 16px;
+         flex-wrap: wrap;
+      }
+
+      button {
+         font: inherit;
+         color: #fff;
+         background: var(--button);
+         border: 1px solid var(--button-edge);
+         border-radius: 8px;
+         padding: 8px 14px;
+         cursor: pointer;
+         transition: background-color 0.15s ease;
+      }
+
+      button:hover { background: #1c1c1c; }
+
+      .card {
+         background: var(--card);
+         border: 1px solid var(--edge);
+         border-radius: 8px;
+         padding: 18px;
+         box-shadow: 0 18px 38px rgba(0, 0, 0, 0.18);
+         display: grid;
+         gap: 14px;
+      }
+
+      .tabs { display: flex; gap: 8px; }
+      .tabs button[aria-selected="true"] { background: #fff; color: #000; border-color: #fff; }
+
+      .bar {
+         display: flex;
+         justify-content: space-between;
+         color: var(--muted);
+         font-size: 14px;
+      }
+
+      canvas {
+         display: block;
+         width: 100%;
+         aspect-ratio: 1;
+         border-radius: 8px;
+         background: #050505;
+         border: 1px solid var(--edge);
+         touch-action: none;
+      }
+
+      .grid {
+         display: grid;
+         grid-template-columns: repeat(4, 1fr);
+         gap: 8px;
+         padding: 8px;
+         aspect-ratio: 1;
+         border-radius: 8px;
+         background: #050505;
+         border: 1px solid var(--edge);
+         touch-action: none;
+      }
+
+      .cell {
+         display: grid;
+         place-items: center;
+         border-radius: 6px;
+         background: rgba(255, 255, 255, 0.04);
+         font-weight: 700;
+         font-size: clamp(18px, 6vw, 30px);
+         transition: background-color 0.12s ease;
+      }
+
+      [hidden] { display: none !important; }
+
+      .hint { font-size: 13px; }
+   </style>
+</head>
+<body>
+   <main>
+      <div class="top">
+         <div>
+            <h1>you're offline</h1>
+            <p>nexus will come back as soon as your wifi does.</p>
+         </div>
+         <button id="retry" type="button">try again</button>
+      </div>
+
+      <section class="card">
+         <div class="tabs" role="tablist">
+            <button type="button" role="tab" aria-selected="true" data-game="snake">snake</button>
+            <button type="button" role="tab" aria-selected="false" data-game="merge">merge</button>
+         </div>
+
+         <div id="snake">
+            <div class="bar"><span>score <b id="snakeScore">0</b></span><span>best <b id="snakeBest">0</b></span></div>
+            <canvas id="snakeBoard" width="400" height="400" aria-label="snake game"></canvas>
+            <p class="hint">arrow keys / wasd or swipe. eat the white squares, don't hit yourself.</p>
+         </div>
+
+         <div id="merge" hidden>
+            <div class="bar"><span>score <b id="mergeScore">0</b></span><button id="mergeNew" type="button">new game</button></div>
+            <div class="grid" id="mergeGrid" aria-label="merge game"></div>
+            <p class="hint">arrow keys / wasd or swipe. slide the tiles - matching numbers join up.</p>
+         </div>
+      </section>
+   </main>
+
+   <script>
+      // back online: go back to where you were
+      document.getElementById("retry").addEventListener("click", () => location.reload());
+      window.addEventListener("online", () => location.reload());
+
+      function best(key, value) {
+         try {
+            if (value !== undefined) localStorage.setItem(key, value);
+            return Number(localStorage.getItem(key)) || 0;
+         } catch (error) {
+            return value || 0;
+         }
+      }
+
+      // ---------- switching games ----------
+      let current = "snake";
+      document.querySelectorAll("[data-game]").forEach((tab) => {
+         tab.addEventListener("click", () => {
+            current = tab.dataset.game;
+            document.querySelectorAll("[data-game]").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+            document.getElementById("snake").hidden = current !== "snake";
+            document.getElementById("merge").hidden = current !== "merge";
+            if (current !== "snake") snake.pause();
+         });
+      });
+
+      // one place that turns keys and swipes into directions
+      const DIRS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
+      function onDirection(dir) {
+         if (current === "snake") snake.turn(dir); else merge.move(dir);
+      }
+      window.addEventListener("keydown", (event) => {
+         const dir = DIRS[event.key] || DIRS[event.key.toLowerCase()];
+         if (!dir) return;
+         event.preventDefault();
+         onDirection(dir);
+      });
+      let touchStart = null;
+      window.addEventListener("touchstart", (e) => { touchStart = e.touches[0]; }, { passive: true });
+      window.addEventListener("touchend", (e) => {
+         if (!touchStart) return;
+         const t = e.changedTouches[0];
+         const dx = t.clientX - touchStart.clientX, dy = t.clientY - touchStart.clientY;
+         touchStart = null;
+         if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+         onDirection(Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]);
+      });
+
+      // ---------- snake ----------
+      const snake = (() => {
+         const board = document.getElementById("snakeBoard");
+         const ctx = board.getContext("2d");
+         const scoreEl = document.getElementById("snakeScore");
+         const bestEl = document.getElementById("snakeBest");
+         const N = 20, S = board.width / N;
+         let body, dir, queue, food, score, timer, over;
+
+         function place() {
+            do {
+               food = [Math.floor(Math.random() * N), Math.floor(Math.random() * N)];
+            } while (body.some((p) => p[0] === food[0] && p[1] === food[1]));
+         }
+
+         function reset() {
+            body = [[9, 10], [8, 10], [7, 10]];
+            dir = [1, 0];
+            queue = [];
+            score = 0;
+            over = false;
+            scoreEl.textContent = 0;
+            place();
+            draw("press a direction to start");
+         }
+
+         function draw(message) {
+            ctx.fillStyle = "#050505";
+            ctx.fillRect(0, 0, board.width, board.height);
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(food[0] * S + 5, food[1] * S + 5, S - 10, S - 10);
+            body.forEach((p, i) => {
+               ctx.fillStyle = i === 0 ? "#ffffff" : "rgba(255,255,255," + Math.max(0.25, 0.8 - i * 0.02) + ")";
+               ctx.fillRect(p[0] * S + 1, p[1] * S + 1, S - 2, S - 2);
+            });
+            if (message) {
+               ctx.fillStyle = "rgba(0,0,0,0.6)";
+               ctx.fillRect(0, 0, board.width, board.height);
+               ctx.fillStyle = "#fff";
+               ctx.font = "600 18px Poppins, Arial, sans-serif";
+               ctx.textAlign = "center";
+               ctx.fillText(message, board.width / 2, board.height / 2);
+            }
+         }
+
+         function step() {
+            if (queue.length) dir = queue.shift();
+            const head = [body[0][0] + dir[0], body[0][1] + dir[1]];
+            const hitWall = head[0] < 0 || head[1] < 0 || head[0] >= N || head[1] >= N;
+            const hitSelf = body.some((p) => p[0] === head[0] && p[1] === head[1]);
+            if (hitWall || hitSelf) {
+               clearInterval(timer);
+               timer = null;
+               over = true;
+               bestEl.textContent = best("nexusOfflineSnake", Math.max(score, best("nexusOfflineSnake")));
+               draw("game over - " + score + ". press a direction");
+               return;
+            }
+            body.unshift(head);
+            if (head[0] === food[0] && head[1] === food[1]) {
+               score++;
+               scoreEl.textContent = score;
+               place();
+            } else {
+               body.pop();
+            }
+            draw();
+         }
+
+         function turn(next) {
+            if (over) reset();
+            const last = queue.length ? queue[queue.length - 1] : dir;
+            if (next[0] === -last[0] && next[1] === -last[1]) return;
+            if (queue.length < 3) queue.push(next);
+            if (!timer) timer = setInterval(step, 110);
+         }
+
+         function pause() {
+            if (timer && !over) {
+               clearInterval(timer);
+               timer = null;
+               draw("paused - press a direction");
+            }
+         }
+
+         bestEl.textContent = best("nexusOfflineSnake");
+         reset();
+         return { turn, pause };
+      })();
+
+      // ---------- merge (slide-and-combine numbers) ----------
+      const merge = (() => {
+         const gridEl = document.getElementById("mergeGrid");
+         const scoreEl = document.getElementById("mergeScore");
+         let cells, score;
+
+         function shade(v) {
+            if (!v) return "rgba(255,255,255,0.04)";
+            const level = Math.min(Math.log2(v), 11);
+            return "rgba(255,255,255," + (0.06 + level * 0.07).toFixed(2) + ")";
+         }
+
+         function render() {
+            gridEl.innerHTML = "";
+            cells.forEach((v) => {
+               const cell = document.createElement("div");
+               cell.className = "cell";
+               cell.textContent = v || "";
+               cell.style.background = shade(v);
+               cell.style.color = v >= 64 ? "#000" : "#fff";
+               gridEl.appendChild(cell);
+            });
+            scoreEl.textContent = score;
+         }
+
+         function add() {
+            const empty = cells.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0);
+            if (!empty.length) return;
+            cells[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < 0.9 ? 2 : 4;
+         }
+
+         function reset() {
+            cells = new Array(16).fill(0);
+            score = 0;
+            add();
+            add();
+            render();
+         }
+
+         // slide one line of 4 towards its start, joining equal neighbours once
+         function slide(line) {
+            const nums = line.filter(Boolean);
+            for (let i = 0; i < nums.length - 1; i++) {
+               if (nums[i] === nums[i + 1]) {
+                  nums[i] *= 2;
+                  score += nums[i];
+                  nums.splice(i + 1, 1);
+               }
+            }
+            while (nums.length < 4) nums.push(0);
+            return nums;
+         }
+
+         function move(dir) {
+            const before = cells.join();
+            for (let k = 0; k < 4; k++) {
+               // the 4 cell indexes of this row/column, ordered in the direction of travel
+               const idx = [0, 1, 2, 3].map((j) => {
+                  if (dir[0] === -1) return k * 4 + j;
+                  if (dir[0] === 1) return k * 4 + (3 - j);
+                  if (dir[1] === -1) return j * 4 + k;
+                  return (3 - j) * 4 + k;
+               });
+               slide(idx.map((i) => cells[i])).forEach((v, j) => { cells[idx[j]] = v; });
+            }
+            if (cells.join() !== before) add();
+            render();
+         }
+
+         document.getElementById("mergeNew").addEventListener("click", reset);
+         reset();
+         return { move };
+      })();
+   </script>
+</body>
+</html>

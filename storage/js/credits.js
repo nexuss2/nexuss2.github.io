@@ -111,7 +111,7 @@
             '<span class="kg-bar"><span class="kg-fill"></span></span>' +
             '<span class="kg-text"><b class="kg-percent"></b> <span class="kg-goal"></span></span>' +
          '</a>' +
-         '<p class="nx-goal-note">*crypto doesn\'t count towards the goal as it\'s not linked to ko-fi.</p>' +
+         '<p class="nx-goal-note">*£123 from external contributions (google ads)</p>' +
       '</div>' +
       '</div>' +
       '</div>';

@@ -480,6 +480,12 @@
     "title": "Minecraft Legacy Mode"
   },
   {
+    "url": "/pages/iframe.html?url=/pages/games/raymanlegends/",
+    "img": "/pages/images/raymanlegends.png",
+    "alt": "Rayman Legends (Demo)",
+    "title": "Rayman Legends (Demo)"
+  },
+  {
     "url": "/pages/iframe.html?url=/pages/games/monkey-mart/",
     "img": "/pages/images/monkeymart.png",
     "alt": "Monkey Mart",
@@ -550,6 +556,12 @@
     "img": "/pages/images/ttyd.webp",
     "alt": "Paper Mario: TTYD",
     "title": "Paper Mario: The Thousand Year Door"
+  },
+  {
+    "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/sunshine/index.html",
+    "img": "/pages/images/sunshine.webp",
+    "alt": "Super Mario Sunshine",
+    "title": "Super Mario Sunshine"
   },
   {
     "url": "/pages/iframe.html?url=/pages/roms/pm64/",

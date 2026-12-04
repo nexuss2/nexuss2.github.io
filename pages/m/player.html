@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+   <script>
+      const theme = localStorage.getItem("nexusTheme") || "default";
+
+      document.documentElement.classList.add("theme-" + theme);
+
+      if (theme === "minecraft") {
+         document.documentElement.classList.add("minecraft-theme");
+      }
+
+      if (window.self !== window.top) {
+         document.documentElement.classList.add("in-frame");
+      }
+   </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>movie player</title>
+    <link rel="stylesheet" href="/storage/css/fonts.css">
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+      <link href="/storage/css/cursor.css" rel="stylesheet">
+
+  <script src="/storage/js/cursor.js"></script>
+  </head>
+  <body class="movies-ui">
+    <nav>
+      <h1>close all the tabs made by the movie player ⚠️</h1>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+      </div>
+    </nav>
+    <main>
+      <div>
+        <label for="player-source">choose a movie source:</label>
+        <select id="player-source">
+          <option value="streamlink">streamlink (default)</option>
+          <option value="embed.su">embed.su</option>
+          <option value="moviesapi.club">moviesapi.club</option>
+          <option value="vidbinge">vidbinge</option>
+          <option value="vidsrc">vidsrc</option>
+          <option value="2embed">2embed</option>
+        </select>
+      </div>
+      <div id="player-container">
+        <h1>Loading...</h1>
+      </div>
+    </main>
+    <script>
+      const urlParams = new URLSearchParams(window.location.search);
+      const tmdbId = urlParams.get("tmdbid");
+
+      const playerContainer = document.getElementById("player-container");
+      const playerSource = document.getElementById("player-source");
+      const sources = new Map([
+        ["streamlink", id => `https://www.vidlink.pro/movie/${id}?autoplay=false`],
+        ["embed.su", id => `https://embed.su/embed/movie/${id}`],
+        ["moviesapi.club", id => `https://moviesapi.club/movie/${id}`],
+        ["vidbinge", id => `https://vidbinge.dev/embed/movie/${id}`],
+        ["vidsrc", id => `https://vidsrc.net/embed/${id}`],
+        ["2embed", id => `https://www.2embed.skin/embed/${id}`],
+      ]);
+
+      function loadPlayer(source) {
+        const movieUrl = sources.get(source);
+        if (/^\d+$/.test(tmdbId ?? "") && movieUrl) {
+          const iframe = document.createElement("iframe");
+          iframe.title = "Movie player";
+          iframe.allow = "autoplay; fullscreen";
+          iframe.allowFullscreen = true;
+          iframe.src = "/scramjet/index.html?embed=1#" + encodeURIComponent(movieUrl(tmdbId));
+
+          playerContainer.innerHTML = "";
+          playerContainer.appendChild(iframe);
+        } else {
+          playerContainer.innerHTML = "<h1>error: no movie found :c</h1>";
+        }
+      }
+
+      loadPlayer("streamlink");
+
+      playerSource.addEventListener("change", (e) => {
+        loadPlayer(e.target.value);
+      });
+    </script>
+       <script>
+      if (
+         localStorage.getItem("nexusTheme") === "minecraft" &&
+         window.self === window.top
+      ) {
+         const script = document.createElement("script");
+         script.type = "module";
+         script.src = "/storage/themes/minecraft/theme.js";
+         document.body.appendChild(script);
+      }
+   </script>
+  </body>
+</html>

@@ -36,11 +36,11 @@ addEventListener("fetch", (event) => {
   }
 });
 
-// nexus: the thread games (TTYD, Mario Kart Wii, Minecraft Story Mode) need cross-origin
+// nexus: the thread games (TTYD, Mario Kart Wii, Minecraft Story Mode, Mario Sunshine, Rocket League) need cross-origin
 // isolation for SharedArrayBuffer. Their own coi worker can't run inside the proxy, so this
 // worker gives their pages the isolation header instead (Document-Isolation-Policy isolates
 // just that page, even inside nexus's frames; Chrome/Edge 137+).
-const THREAD_GAMES = /pub-e23e933511954d6b800894eb915b67c3\.r2\.dev\/(ttyd|mkwii|mcsm)\//i;
+const THREAD_GAMES = /(pub-e23e933511954d6b800894eb915b67c3\.r2\.dev\/(ttyd|mkwii|mcsm|sunshine)|\/pages\/games\/rocketleague)\//i;
 
 async function isolateThreadGame(request, responsePromise, always) {
   const response = await responsePromise;

@@ -31,15 +31,21 @@
 },
 {
   "url": "/pages/pframe.html?url=https://claude.ai/",
-  "img": "/pages/apps/images/claude.svg",
+  "img": "/pages/apps/images/claude.png",
   "alt": "Claude",
   "title": "Claude"
 },
   {
     "url": "/pages/pframe.html?url=https://snapchat.com/",
-    "img": "/pages/apps/images/snapchat.png",
+    "img": "/pages/apps/images/snapchat.jpg",
     "alt": "Snapchat",
     "title": "Snapchat"
+  },
+  {
+    "url": "/pages/pframe.html?url=https://www.duolingo.com/",
+    "img": "/pages/apps/images/duo/1.webp",
+    "alt": "Duolingo",
+    "title": "Duolingo"
   },
   {
     "url": "/pages/pframe.html?url=https://soundcloud.com/",
@@ -86,8 +92,8 @@
   {
     "url": "/pages/pframe.html?url=https://play.geforcenow.com/mall/#/loginwall",
     "img": "/pages/apps/images/geforce.png",
-    "alt": "Geforce Now",
-    "title": "Geforce NOW"
+    "alt": "GeForce Now",
+    "title": "GeForce NOW"
   },  
   {
     "url": "/pages/pframe.html?url=https://gauthmath.com/",
@@ -106,12 +112,6 @@
     "img": "/pages/apps/images/netflix.png",
     "alt": "Netflix",
     "title": "Netflix"
-  },
-  {
-    "url": "/pages/pframe.html?url=https://google.com/",
-    "img": "/pages/apps/images/google.jpg",
-    "alt": "Google",
-    "title": "Google"
   },
   {
     "url": "/pages/pframe.html?url=https://start.duckduckgo.com/",

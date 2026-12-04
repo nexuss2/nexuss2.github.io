@@ -151,6 +151,60 @@
       }
    });
 
+   // games that need every bit of memory: performance mode goes on by itself while one is open
+   // in the frame, and back off when you leave it (only if it was off before)
+   const HEAVY_GAMES = /(\/games\/(raymanlegends|rocketleague)\/|r2\.dev\/sunshine\/)/i;
+   const GAME_PERF_KEY = "nexusPerfForGame";
+
+   function setPerf(on) {
+      try {
+         localStorage.setItem(PERF_KEY, on ? "true" : "false");
+      } catch (error) {
+         return;
+      }
+
+      applyPerf(document);
+      applyPerfToFrame();
+
+      if (window.nexusParticlesRefresh) {
+         window.nexusParticlesRefresh();
+      }
+   }
+
+   function checkHeavyGame() {
+      const frame = document.getElementById("page-frame");
+      let url = "";
+
+      if (frame && document.body && document.body.classList.contains("frame-open")) {
+         try {
+            url = decodeURIComponent(frame.contentWindow.location.href);
+         } catch (error) {
+            url = frame.src || "";
+         }
+      }
+
+      const heavy = HEAVY_GAMES.test(url);
+
+      if (heavy && !isPerfOn()) {
+         try {
+            localStorage.setItem(GAME_PERF_KEY, "true");
+         } catch (error) {}
+         setPerf(true);
+      } else if (!heavy && read(GAME_PERF_KEY) === "true") {
+         try {
+            localStorage.removeItem(GAME_PERF_KEY);
+         } catch (error) {}
+         setPerf(false);
+      }
+   }
+
+   if (window.top === window && frame) {
+      frame.addEventListener("load", checkHeavyGame);
+      // going home doesn't load the frame, so check every second too
+      setInterval(checkHeavyGame, 1000);
+      checkHeavyGame();
+   }
+
    window.nexusUpdateCloak = updateCloak;
    window.nexusRestoreCloak = restoreCloak;
 

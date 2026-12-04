@@ -1,3 +1,9 @@
+
+
+
+
+
+
 // particle themes - pure black background with rain, snow (christmas), confetti or fireworks
 // loaded in the <head> of each main page (next to cursor.js); index.html also injects it into
 // any other same-origin page opened in its frame as a fallback
@@ -361,6 +367,8 @@
          z-index: -1;
          pointer-events: none;
          display: block;
+         opacity: 0;
+         transition: opacity 350ms ease;
       }
 
       html.nexus-perf #${CANVAS_ID} {
@@ -374,6 +382,48 @@
    let particles = [];
    let frameId = null;
    let lastTime = 0;
+   const FRAME_PAGES = /\/(?:iframe|pframe)\.html$/i;
+   const FRAME_FADE_MS = 350;
+   let fadeTimer = null;
+
+   function framePage(url) {
+      try {
+         return FRAME_PAGES.test(new URL(url, location.href).pathname);
+      } catch (error) {
+         return false;
+      }
+   }
+
+   function suppressParticles() {
+      if (framePage(location.href)) return true;
+      const frame = document.getElementById("page-frame");
+      if (!frame || !document.body || !document.body.classList.contains("frame-open")) return false;
+      if (framePage(frame.src)) return true;
+      try {
+         return framePage(frame.contentWindow.location.href);
+      } catch (error) {
+         return false;
+      }
+   }
+
+   function syncParticleVisibility() {
+      clearTimeout(fadeTimer);
+      fadeTimer = null;
+      if (!canvas) return;
+      if (isPerf()) {
+         canvas.style.opacity = "0";
+         pause();
+      } else if (suppressParticles()) {
+         canvas.style.opacity = "0";
+         fadeTimer = setTimeout(function () {
+            fadeTimer = null;
+            if (suppressParticles() || isPerf()) pause();
+         }, FRAME_FADE_MS + 30);
+      } else {
+         play();
+         canvas.style.opacity = "1";
+      }
+   }
 
    function read(key) {
       try {
@@ -690,6 +740,8 @@
    }
 
    function stop() {
+      clearTimeout(fadeTimer);
+      fadeTimer = null;
       pause();
       window.removeEventListener("resize", resize);
 
@@ -722,13 +774,13 @@
          document.body.prepend(canvas);
          window.addEventListener("resize", resize);
          resize();
+         void canvas.offsetWidth;
       }
 
-      if (isPerf()) {
-         pause();
-      } else {
-         play();
+      if (suppressParticles() && !frameId) {
+         canvas.style.opacity = "0";
       }
+      syncParticleVisibility();
    }
 
    function apply() {
@@ -787,8 +839,15 @@
 
       const frame = document.getElementById("page-frame");
       if (frame) {
-         frame.addEventListener("load", injectIntoFrame);
+         frame.addEventListener("load", function () {
+            injectIntoFrame();
+            syncParticleVisibility();
+         });
+         const observer = new MutationObserver(syncParticleVisibility);
+         observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+         observer.observe(frame, { attributes: true, attributeFilter: ["src"] });
          injectIntoFrame();
+         syncParticleVisibility();
       }
    }
 

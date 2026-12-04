@@ -1,8 +1,9 @@
-﻿   <!DOCTYPE html>
+   <!DOCTYPE html>
    <html lang="en">
 
    <head>
    <script src="/storage/js/auto-update.js"></script>
+   <script src="/storage/js/panic-key.js?v=1"></script>
    <script>
    const theme = localStorage.getItem("nexusTheme") || "default";
 
@@ -30,7 +31,7 @@
    <script src="/storage/js/tile-size.js"></script>
    <link href="/storage/css/cursor.css" rel="stylesheet">
    <script src="/storage/js/cursor.js"></script>
-   <script src="/storage/themes/particles/theme.js?v=9"></script>
+   <script src="/storage/themes/particles/theme.js?v=12"></script>
    <script src="/storage/js/translate.js?v=2"></script>
    </head>
 
@@ -55,12 +56,12 @@
          class="search-bar"
          placeholder="search apps..."
          autocomplete="off"
-         oninput="filterApps()"
       >
    </div>
 
    <div class="game-grid" id="gameGrid"></div>
    <script src="/storage/js/tile-loading.js"></script>
+   <script src="/storage/js/search-suggest.js?v=6"></script>
 
    <div class="tooltip"></div>
 
@@ -68,6 +69,13 @@
       const CACHE_KEY = "apps-cache";
       const CACHE_TIME_KEY = "apps-cache-time";
       const JSON_PATH = "/storage/json/apps.json";
+      const lastDuo = Number(localStorage.getItem("nexusLastDuoImage"));
+      const previousDuo = Number(localStorage.getItem("nexusPreviousDuoImage"));
+      const duoImages = Array.from({ length: 12 }, (_, i) => i + 1)
+         .filter(number => number !== lastDuo && number !== previousDuo);
+      const randomDuo = duoImages[Math.floor(Math.random() * duoImages.length)];
+      localStorage.setItem("nexusPreviousDuoImage", String(lastDuo));
+      localStorage.setItem("nexusLastDuoImage", String(randomDuo));
 
       async function loadApps() {
          const cached = localStorage.getItem(CACHE_KEY);
@@ -107,12 +115,15 @@
          gameGrid.innerHTML = "";
 
          for (const app of apps) {
+         const image = app.title === "Duolingo"
+            ? `/pages/apps/images/duo/${randomDuo}.webp`
+            : app.img;
          const div = document.createElement("div");
          div.className = "game-button";
 
          div.innerHTML = `
             <a href="${app.url}">
-               <img src="${app.img}"${localStorage.getItem("nexusLowWifiMode") === "true" ? ' loading="lazy"' : ""} alt="${app.alt || app.title}" onerror="this.onerror=null;this.src='/storage/images/404.png';">
+               <img src="${image}"${localStorage.getItem("nexusLowWifiMode") === "true" ? ' loading="lazy"' : ""} alt="${app.alt || app.title}" onerror="this.onerror=null;this.src='/storage/images/404.png';">
             </a>
          `;
 

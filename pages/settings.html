@@ -3,6 +3,7 @@
 
 <head>
    <script src="/storage/js/auto-update.js"></script>
+   <script src="/storage/js/panic-key.js?v=1"></script>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -21,7 +22,7 @@
    <link href="/storage/css/settings.css?v=4" rel="stylesheet">
 
    <script src="/storage/js/cursor.js"></script>
-   <script src="/storage/themes/particles/theme.js?v=9"></script>
+   <script src="/storage/themes/particles/theme.js?v=12"></script>
    <script src="/storage/js/translate.js?v=2"></script>
    <style>
       /* ---------- page + grid ---------- */
@@ -516,7 +517,7 @@
 
             <div class="settings-card wisp-card">
                <h2>proxy</h2>
-               <p>choose which proxy nexus uses, and the server it goes through. if a server stops working, nexus switches to the next one by itself</p>
+               <p>select a proxy server. automatic fallback keeps you connected if the current one goes down</p>
 
                <select id="proxySelect">
                   <option value="scramjet">scramjet (default)</option>
@@ -643,7 +644,7 @@
             <h2>panic key</h2>
 
             <p class="setting-status">your key: <span id="panicKeyDisplay">none</span></p>
-            <p>click any key to change</p>
+            <p>works anywhere, even in games: goes blank, goes quiet, closes the tab (or jumps to your url)</p>
 
             <button id="changePanicKey" type="button">change panic key</button>
 
@@ -1064,6 +1065,8 @@
 
       changePanicKey.addEventListener("click", function () {
          panicKeyDisplay.textContent = "press any key...";
+         // don't panic on the key you're choosing
+         window.nexusPanicPaused = true;
 
          const setKey = function (event) {
             event.preventDefault();
@@ -1072,6 +1075,9 @@
             panicKeyDisplay.textContent = event.key;
 
             window.removeEventListener("keydown", setKey);
+            setTimeout(function () {
+               window.nexusPanicPaused = false;
+            }, 300);
          };
 
          window.addEventListener("keydown", setKey);
@@ -1082,15 +1088,6 @@
 
          localStorage.setItem("panicUrl", url);
          panicUrlDisplay.textContent = url;
-      });
-
-      window.addEventListener("keydown", function (event) {
-         const panicKey = localStorage.getItem("panicKey");
-         const url = localStorage.getItem("panicUrl");
-
-         if (panicKey && url && event.key === panicKey) {
-            window.location.href = url;
-         }
       });
 
       exportData.addEventListener("click", function () {
@@ -1292,7 +1289,8 @@
    <script id="cursor-state-fix-js" src="/storage/js/cursor-state-fix.js"></script>
    <script src="/storage/js/performance.js"></script>
    <script src="/storage/js/low-wifi.js"></script>
-   <script src="/storage/js/nexus-update.js?v=2"></script>
+   <script src="/storage/js/storage-usage.js?v=2"></script>
+   <script src="/storage/js/update-button.js?v=2"></script>
    <script src="/storage/js/wisp-servers.js?v=3"></script>
    <script src="/storage/js/search-engine.js"></script>
    <script id="nexus-extra-settings">
@@ -1455,7 +1453,7 @@
          }
       }());
    </script>
-   <script src="/storage/js/nexus-select.js"></script>
+   <script src="/storage/js/custom-select.js"></script>
    <script id="nexus-continue-playing">
       // continue playing row on the home page - off by default; the home page updates
       // straight away through the storage event (no reload)
