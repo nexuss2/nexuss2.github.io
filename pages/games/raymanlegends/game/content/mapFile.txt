@@ -1,0 +1,4 @@
+world/challenge/musical/castlesiege/musical_2_blackbetilla.isc
+world/jungle/level/ju_rl_1_castle/ju_rl_1_castle.isc
+world/music/level/mu_rl_1_upright/mu_rl_1_upright.isc
+world/home/brick/costumes/costumeroom_demo.isc
