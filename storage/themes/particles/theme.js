@@ -216,8 +216,135 @@
          }
       },
 
+      // popcorn = puffy kernels tumbling down. unlocked by finishing nexus's story on the movies page
+      popcorn: {
+         area: 16000,
+         make: function (randomY) {
+            const depth = Math.random();
+
+            return {
+               x: Math.random() * window.innerWidth,
+               y: randomY ? Math.random() * window.innerHeight : -20 - Math.random() * 60,
+               size: 9 + depth * 13,
+               speed: 50 + depth * 110,
+               sway: 6 + Math.random() * 14,
+               swaySpeed: 0.6 + Math.random() * 1.2,
+               phase: Math.random() * Math.PI * 2,
+               angle: Math.random() * Math.PI * 2,
+               spin: (Math.random() - 0.5) * 2.5,
+               kind: Math.floor(Math.random() * 3),
+               alpha: 0.75 + depth * 0.25
+            };
+         },
+         step: function (p, dt) {
+            p.y += p.speed * dt;
+            p.phase += p.swaySpeed * dt;
+            p.angle += p.spin * dt;
+            p.drawX = p.x + Math.sin(p.phase) * p.sway;
+            return p.y - p.size <= window.innerHeight;
+         },
+         // three kernel shapes, each drawn once onto a small canvas and stamped
+         sprites: null,
+         makeSprites: function () {
+            // [x, y, radius] puffs for each shape, on a 64px square
+            const shapes = [
+               [[32, 24, 14], [20, 36, 12], [43, 37, 13], [31, 44, 10]],
+               [[26, 27, 13], [40, 25, 12], [34, 40, 14], [21, 41, 9]],
+               [[32, 30, 15], [19, 25, 9], [45, 28, 10], [27, 44, 11], [41, 43, 9]]
+            ];
+
+            return shapes.map(function (puffs) {
+               const sprite = document.createElement("canvas");
+               sprite.width = 64;
+               sprite.height = 64;
+               const g = sprite.getContext("2d");
+
+               // soft shadow edge, then the fluffy white, then a lighter top on each puff
+               puffs.forEach(function (puff) {
+                  g.fillStyle = "#e8d4a8";
+                  g.beginPath();
+                  g.arc(puff[0], puff[1] + 1.5, puff[2], 0, Math.PI * 2);
+                  g.fill();
+               });
+               puffs.forEach(function (puff) {
+                  g.fillStyle = "#fff6e0";
+                  g.beginPath();
+                  g.arc(puff[0], puff[1], puff[2] - 1.5, 0, Math.PI * 2);
+                  g.fill();
+               });
+               puffs.forEach(function (puff) {
+                  g.fillStyle = "rgba(255, 255, 255, 0.9)";
+                  g.beginPath();
+                  g.arc(puff[0] - puff[2] * 0.3, puff[1] - puff[2] * 0.3, puff[2] * 0.4, 0, Math.PI * 2);
+                  g.fill();
+               });
+
+               // the golden bit of husk in the middle
+               g.fillStyle = "#e0a63a";
+               g.beginPath();
+               g.ellipse(puffs[0][0] + 2, puffs[0][1] + puffs[0][2] * 0.55, 4.5, 3, 0.4, 0, Math.PI * 2);
+               g.fill();
+
+               return sprite;
+            });
+         },
+         draw: function (ctx, p) {
+            const theme = THEMES.popcorn;
+            if (!theme.sprites) {
+               theme.sprites = theme.makeSprites();
+            }
+
+            const size = p.size * 1.6;
+
+            ctx.save();
+            ctx.translate(p.drawX, p.y);
+            ctx.rotate(p.angle);
+            ctx.globalAlpha = p.alpha;
+            ctx.drawImage(theme.sprites[p.kind], -size / 2, -size / 2, size, size);
+            ctx.restore();
+         }
+      },
+
       // fireworks = each "particle" is one firework: a rocket that rises, bursts into sparks,
       // and is replaced by a new one once every spark has faded
+      // ocean = bubbles rising up through a deep blue-to-teal gradient (the gradient is in THEME_CSS)
+      ocean: {
+         area: 14000,
+         make: function (randomY) {
+            const depth = Math.random();
+            return {
+               x: Math.random() * window.innerWidth,
+               y: randomY ? Math.random() * window.innerHeight : window.innerHeight + 10 + Math.random() * 60,
+               radius: 2 + depth * 7,
+               speed: 25 + depth * 60,
+               sway: 4 + Math.random() * 10,
+               swaySpeed: 0.8 + Math.random() * 1.4,
+               phase: Math.random() * Math.PI * 2,
+               alpha: 0.25 + depth * 0.45
+            };
+         },
+         step: function (p, dt) {
+            p.y -= p.speed * dt;
+            p.phase += p.swaySpeed * dt;
+            p.drawX = p.x + Math.sin(p.phase) * p.sway;
+            return p.y + p.radius >= -10;
+         },
+         draw: function (ctx, p) {
+            ctx.globalAlpha = p.alpha;
+            ctx.strokeStyle = "#bfefff";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.arc(p.drawX, p.y, p.radius, 0, Math.PI * 2);
+            ctx.stroke();
+            // the little shine on each bubble
+            ctx.fillStyle = "#e8fbff";
+            ctx.beginPath();
+            ctx.arc(p.drawX - p.radius * 0.35, p.y - p.radius * 0.35, Math.max(0.8, p.radius * 0.22), 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+         }
+      },
+
       fireworks: {
          area: 220000,
          min: 3,
@@ -352,6 +479,33 @@
       /* very dark grey at the top fading to near-black at the bottom, fixed to the screen */
       html.particle-theme {
          background: #070707 linear-gradient(to bottom, #0e0e0e 0%, #070707 100%) fixed !important;
+      }
+
+      html.particle-theme.theme-ocean {
+         background: #03162b linear-gradient(to bottom, #04213d 0%, #052f4a 55%, #06464f 100%) fixed !important;
+      }
+
+      /* ocean: the black boxes go see-through so the water shows. the search bars' outer box
+         changes and the box inside them goes clear, so there's only one layer */
+      html.theme-ocean :is(#uv-form, .search-bar-container, #nexus-announcement, .nx-select-button,
+         .settings-card input[type="text"], .settings-card > button, .settings-card .button-row button,
+         .frame-controls button, .player-bar) {
+         background: rgba(255, 255, 255, 0.09) !important;
+         border-color: rgba(255, 255, 255, 0.18) !important;
+      }
+
+      html.theme-ocean :is(#uv-form, .search-bar-container) :is(input, .search-bar, .search-bar-home),
+      html.theme-ocean .search-bar-container::before,
+      html.theme-ocean .search-bar-container::after {
+         background: transparent !important;
+         box-shadow: none !important;
+      }
+
+      /* the nav bar and open dropdown lists stay solid (deep blue) so they're easy to read */
+      html.theme-ocean :is(.nexus-nav, .nx-select-panel, .suggest-list) {
+         background: #062a44 !important;
+         border-color: rgba(255, 255, 255, 0.16) !important;
+         backdrop-filter: none !important;
       }
 
       html.particle-theme body {
@@ -564,6 +718,11 @@
          name = "christmas";
       }
 
+      // popcorn only works once it's been unlocked
+      if (name === "popcorn" && read("moviesEndUnlocked") !== "true") {
+         name = DEFAULT_THEME;
+      }
+
       const season = seasonalTheme();
       if (season && name !== "minecraft") {
          name = season;
@@ -575,7 +734,8 @@
    // settings > themes > particle amount: 0.25 (25%) to 2 (200%), default 1
    function amount() {
       const value = parseFloat(read("nexusParticleAmount"));
-      return value >= 0.25 && value <= 2 ? value : 1;
+      // the slider shows 100% but the real default is 60% of the old amount
+      return (value >= 0.25 && value <= 2 ? value : 1) * 0.6;
    }
 
    function isPerf() {

@@ -17,12 +17,32 @@
    // ---------- which game is this ----------
 
    function guessName() {
+      // a site through the proxy: its address without the www
+      if (proxied) {
+         try {
+            return new URL(/^https?:\/\//i.test(target) ? target : "https://" + target).hostname.replace(/^www\./, "");
+         } catch (error) {}
+      }
       const path = target.split(/[?#]/)[0].replace(/\/index\.html$/i, "").replace(/\/+$/, "");
       const last = decodeURIComponent(path.split("/").pop() || "game");
       return last.replace(/\.html?$/i, "").replace(/[-_]+/g, " ");
    }
 
    let gameName = guessName();
+
+   // the name and icon in the bar above the game
+   const nameText = document.querySelector(".player-name");
+   const iconImage = document.querySelector(".player-icon");
+
+   function showTitle(icon) {
+      if (nameText) nameText.textContent = gameName;
+      if (iconImage && icon) {
+         iconImage.src = icon;
+         iconImage.hidden = false;
+         iconImage.onerror = function () { iconImage.hidden = true; };
+      }
+   }
+   showTitle();
 
    function findName(list) {
       if (!Array.isArray(list)) {
@@ -33,6 +53,7 @@
       });
       if (match) {
          gameName = match.title || match.alt || gameName;
+         showTitle(match.img);
       }
    }
 
@@ -83,6 +104,12 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 6000);
    }
+
+   // other player buttons (like the screenshot one) use the same toast and game name
+   window.nexusPlayer = {
+      toast: showToast,
+      name: function () { return gameName; },
+   };
 
    function browserName() {
       const ua = navigator.userAgent;

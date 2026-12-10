@@ -7,6 +7,9 @@
 //   every 5 minutes, so it never slows anything down
 // - phosphur and the music proxy also switch straight away if their server fails mid-use
 // the chosen server is saved as phosphur's own setting, so everything uses the same one.
+// if all five servers are down, it tries the backup list in /storage/wisp-backup.txt (one
+// wss:// address per line). a backup server is never named anywhere - it shows as "server ???" -
+// and nexus moves back to one of the five as soon as one works again.
 (function () {
    if (window.nexusWisp) {
       return;
@@ -14,11 +17,15 @@
 
    const SERVERS = [
       { name: "server 1 (default)", url: "wss://truffled.lol/wisp/" },
-      { name: "server 2", url: "wss://phosphur.etcherfx.dev/wisp/" },
+      { name: "server 2", url: "wss://crypto-college.cc/wisp/" },
       { name: "server 3", url: "wss://anura.pro/wisp/" },
-      { name: "server 4", url: "wss://gointospace.app/wisp/" }
+      { name: "server 4", url: "wss://gointospace.app/wisp/" },
+      { name: "server 5", url: "wss://wisp.metallic.eu.org/" }
    ];
 
+   const BACKUP_FILE = "/storage/wisp-backup.txt";
+   const BACKUP_KEY = "nexusWispBackup"; // the backup server in use, if one is
+   const BACKUP_NAME = "server ???";
    const SETTINGS_KEY = "phosphur:settings";
    const CHECKED_KEY = "nexusWispChecked";
    const CHECK_EVERY = 5 * 60 * 1000;
@@ -42,8 +49,52 @@
       return typeof url === "string" && url ? url : SERVERS[0].url;
    }
 
+   // ---------- the backup list ----------
+   let backups = null;
+   function loadBackups() {
+      if (!backups) {
+         backups = fetch(BACKUP_FILE, { cache: "no-cache" }).then(function (r) {
+            return r.ok ? r.text() : "";
+         }).then(function (text) {
+            return text.split(/\r?\n/).map(function (line) {
+               return line.replace(/#.*$/, "").trim();
+            }).filter(function (line) {
+               return /^wss?:\/\/\S+$/i.test(line);
+            }).filter(function (line) {
+               return !SERVERS.some(function (server) { return server.url === line; });
+            });
+         }).catch(function () {
+            backups = null;
+            return [];
+         });
+      }
+      return backups;
+   }
+
+   function isBackup(url) {
+      try {
+         return !!url && localStorage.getItem(BACKUP_KEY) === url;
+      } catch (error) {
+         return false;
+      }
+   }
+
+   function markBackup(url) {
+      try {
+         if (url) localStorage.setItem(BACKUP_KEY, url);
+         else localStorage.removeItem(BACKUP_KEY);
+      } catch (error) {
+         // storage blocked
+      }
+   }
+
    // switch everything to another server
    function use(url) {
+      // picking one of the five (or a custom one) leaves the backup list behind
+      if (!isBackup(url)) {
+         markBackup(null);
+      }
+
       // inside phosphur: its own settings store switches the connection live
       if (window.__phSettings && typeof window.__phSettings.update === "function") {
          window.__phSettings.update({ wispUrl: url });
@@ -157,6 +208,16 @@
             }
          }
 
+         // all five are down: try the backup list, in order
+         for (const next of await loadBackups()) {
+            if (next !== failed && await check(next)) {
+               markBackup(next);
+               use(next);
+               console.log("[nexus wisp] the usual servers aren't working - switched to " + BACKUP_NAME);
+               return next;
+            }
+         }
+
          // nothing answered - most likely the internet is down or very slow, so keep the
          // current server rather than jumping around
          console.warn("[nexus wisp] no wisp server answered - keeping " + failed);
@@ -185,7 +246,18 @@
 
       let working = url;
 
-      if (!(await check(url))) {
+      // on a backup server: go back to one of the five as soon as one works
+      if (isBackup(url)) {
+         for (const server of SERVERS) {
+            if (await check(server.url)) {
+               use(server.url);
+               working = server.url;
+               break;
+            }
+         }
+      }
+
+      if (working === url && !(await check(url))) {
          working = await failover(url);
       }
 
@@ -207,7 +279,10 @@
       check: check,
       ping: ping,
       failover: failover,
-      ensure: ensure
+      ensure: ensure,
+      isBackup: isBackup,
+      backups: loadBackups,
+      backupName: BACKUP_NAME
    };
 
    // ---------- phosphur's page: switch as soon as its connection to the server fails ----------

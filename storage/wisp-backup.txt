@@ -1,0 +1,24 @@
+# backup wisp servers - only used when all five servers in settings are down.
+# one wss:// address per line. tried from top to bottom. lines starting with # are ignored.
+# these never show by name anywhere on the site (they show as "server ???").
+wss://wisp.mercurywork.shop/
+wss://tinf0il.site/wisp/
+wss://terbiumon.top/wisp/
+wss://phosphur.etcherfx.dev/wisp/
+wss://homeworkhelp.cc/wisp/
+wss://businessschool.cc/wisp/
+wss://fulcrumtheatreinc.com/wisp/
+wss://info.shop1stoponline.com/wisp/
+wss://info.hotelsunrisegrand.com/wisp/
+wss://pgis-wisp.joytree.site/
+wss://info.videnom.com/wisp/
+wss://studyhub.asirargentina.com.ar/wisp/
+wss://studyhub.colegioitalocomposto.cl/wisp/
+wss://sciencenews.cc/wisp/
+wss://studyhub.kkmsilvia.com/wisp/
+wss://sciencepark.cc/wisp/
+wss://pgis-wisp.getvoroa.com/
+wss://petezahgames.com/wisp/
+wss://tungtung.best/wisp/
+# sleeps when nobody's using it, so it's slow to answer the first time
+wss://core-search-4444z-scramjet.onrender.com/wisp/

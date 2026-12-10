@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Home</title>
+   <link rel="icon" href="/storage/images/googleclassroom.png" type="image/png">
+   <style>
+      html,
+      body {
+         height: 100%;
+         margin: 0;
+         background: #0b0b0b;
+      }
+
+      body {
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         color: rgba(255, 255, 255, 0.6);
+         font: 15px "Poppins", Arial, sans-serif;
+      }
+   </style>
+</head>
+<body>
+   <p id="status">loading...</p>
+
+   <!-- ultraviolet loader: /ultraviolet/index.html#<site address>
+        1. installs ultraviolet's service worker
+        2. tells bare-mux how to reach the internet (wisp + epoxy, or a bare server - see storage/js/uv-servers.js)
+        3. moves on to the proxied site -->
+   <script src="/ultraviolet/baremux/index.js"></script>
+   <script src="/ultraviolet/uv/uv.bundle.js"></script>
+   <script src="/ultraviolet/uv/uv.config.js"></script>
+   <script src="/storage/js/wisp-servers.js?v=6"></script>
+   <script src="/storage/js/uv-servers.js?v=4"></script>
+   <script>
+      (async function () {
+         const status = document.getElementById("status");
+
+         // anything goes wrong: open it with scramjet (the default proxy) instead
+         function fallBack(reason) {
+            console.warn("ultraviolet: " + reason + " - using scramjet instead");
+            status.textContent = "switching to scramjet...";
+            const embed = new URLSearchParams(location.search).get("embed") === "1";
+            location.replace("/scramjet/index.html?" + (embed ? "embed=1" : "_=" + Date.now()) + "#" + encodeURIComponent(target));
+         }
+
+         function fail(message) {
+            status.textContent = message;
+         }
+
+         let target = "";
+         try {
+            target = decodeURIComponent(location.hash.slice(1));
+         } catch (error) {
+            target = location.hash.slice(1);
+         }
+
+         if (!target) {
+            fail("nothing to open");
+            return;
+         }
+
+         if (!/^https?:\/\//i.test(target)) {
+            target = target.includes(".") && !target.includes(" ")
+               ? "https://" + target
+               : "https://duckduckgo.com/?q=" + encodeURIComponent(target) + "&kp=1&ia=web";
+         }
+
+         if (!("serviceWorker" in navigator) || !window.SharedWorker) {
+            fallBack("this browser can't run ultraviolet");
+            return;
+         }
+
+         try {
+            const registration = await navigator.serviceWorker.register("/ultraviolet/sw.js?v=2", { scope: "/ultraviolet/", updateViaCache: "none" });
+            await navigator.serviceWorker.ready;
+            if (!registration.active) {
+               await new Promise(function (resolve) { setTimeout(resolve, 300); });
+            }
+
+            // wisp (fully static - no server of our own). wisp-servers.js moves to another wisp
+            // server if this one is down; if none of them work, scramjet takes over
+            status.textContent = "connecting...";
+            const working = window.nexusWisp ? await window.nexusWisp.ensure() : "wss://truffled.lol/wisp/";
+            if (!working) {
+               fail("all proxy servers are down right now - try again later");
+               return;
+            }
+
+            // the ?v= gives a fresh background worker, so a stuck one from an older version is never reused
+            const connection = new BareMux.BareMuxConnection("/ultraviolet/baremux/worker.js?v=2");
+            const [file, options] = window.nexusUv.transport();
+            await Promise.race([
+               connection.setTransport(file, options),
+               new Promise(function (resolve, reject) { setTimeout(function () { reject(new Error("timed out")); }, 8000); }),
+            ]);
+
+            location.replace(__uv$config.prefix + __uv$config.encodeUrl(target));
+         } catch (error) {
+            fallBack("couldn't start (" + (error && error.message) + ")");
+         }
+      })();
+   </script>
+</body>
+</html>

@@ -470,8 +470,8 @@
   {
     "url": "/pages/iframe.html?url=/pages/games/mcle/",
     "img": "/pages/images/mclegacy.webp",
-    "alt": "Minecraft Legacy Edition",
-    "title": "Minecraft Legacy Edition"
+    "alt": "Minecraft Legacy Edition (updated)",
+    "title": "Minecraft Legacy Edition (updated)"
   },
   {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/mcsm/index.html",
@@ -484,6 +484,12 @@
     "img": "/pages/images/raymanlegends.png",
     "alt": "Rayman Legends (Demo)",
     "title": "Rayman Legends (Demo)"
+  },
+  {
+    "url": "/pages/iframe.html?url=/pages/games/raymanorigins/",
+    "img": "/pages/images/raymanorigins.jpg",
+    "alt": "Rayman Origins",
+    "title": "Rayman Origins"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/monkey-mart/",
