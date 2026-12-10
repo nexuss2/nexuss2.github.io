@@ -1,152 +1,140 @@
 <!doctype html>
-<html lang="en-us">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Emscripten App</title>
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:Arial}
-#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#000;z-index:10}
-#status{font-size:14px;margin-bottom:12px;color:#aaa}
-#progress-container{width:320px;height:8px;background:#222;border-radius:4px;overflow:hidden}
-#progress-bar{width:0%;height:100%;background:#4caf50;transition:width .2s ease}
-#canvas{display:block;background:#000;outline:none}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minecraft Console Edition launcher</title>
+  <link rel="preload" as="image" href="storage/images/panorama.webp">
+<style>html { background-color: #090909; }</style>
+<link rel="stylesheet" href="storage/css/launcher.css">
+  <style>
+    #launcher-loading-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;visibility:hidden}
+    #launcher-loading-video.is-playing{visibility:visible}
+    #mcle-game-frame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1;opacity:0}
+    html.mcle-playing #mcle-game-frame{opacity:1} main[hidden]{display:none}
+    html.mcle-launching,html.mcle-playing{overflow:hidden}
+    html.mcle-launching #launcher-loading-video{z-index:2}
+    #mcle-progress{position:fixed;left:0;bottom:0;width:1%;height:4px;background:#fff;z-index:3;pointer-events:none}
+    #mcle-open-direct{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);color:#fff;z-index:4;background:#101210;padding:8px 12px;border-radius:8px}
+  </style>
 </head>
-
 <body>
+  <video id="launcher-loading-video" src="loading.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+  <main>
+    <section id="home" aria-labelledby="title">
+      <h1 id="title">minecraft</h1>
+      <span class="edition">console edition</span>
+      <p>your worlds are saved in this browser. import a world or change your controls before you play.</p>
+      <div class="setup-links">
+        <a href="#controls"><span>Keyboard controls</span><span aria-hidden="true">&#8250;</span></a>
+        <a href="#worlds"><span>Worlds &amp; backups</span><span aria-hidden="true">&#8250;</span></a>
+      </div>
+      <a class="launch" href="pages/games/mcle/index.html">continue</a>
+    </section>
+    <section id="controls" class="panel" aria-labelledby="controls-title" hidden>
+      <a class="back" href="#home">&#8249; Back to launcher</a>
+      <h2 id="controls-title">Controls</h2>
+      <p>Save your keyboard bindings before launching or reloading the game. Controller buttons keep their usual layout.</p>
+      <form id="controls-form">
+        <div id="controls-list"></div>
+        <div class="actions"><button type="submit">Save controls</button><button id="reset-controls" type="button">Reset defaults</button></div>
+      </form>
+      <p id="controls-status" role="status"></p>
+    </section>
+    <section id="worlds" class="panel" aria-labelledby="worlds-title" hidden>
+      <a class="back" href="#home">&#8249; Back to launcher</a>
+      <h2 id="worlds-title">Worlds</h2>
+      <h3>Import a world</h3>
+      <p>Choose a raw .ms world save. Imported worlds appear after you open or reload the game.</p>
+      <form id="import-form">
+        <label for="world-file">World file</label>
+        <input id="world-file" type="file" accept=".ms" multiple required>
+        <button type="submit">Import selected worlds</button>
+      </form>
+      <h3>World backups</h3>
+      <p>Download a ZIP to keep a copy of worlds saved in this browser.</p>
+      <button id="download-all" type="button">Download all worlds as ZIP</button>
+      <ul id="world-list"></ul>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+  <div id="mcle-progress" role="progressbar" aria-label="Loading Minecraft" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1" hidden></div>
+  <a id="mcle-open-direct" href="pages/games/mcle/index.html" hidden>Open game directly</a>
+  <script src="storage/js/saves.js"></script>
+  <script src="storage/js/controls.js"></script>
+  <script>
+    const launcherVideo = document.getElementById('launcher-loading-video');
+    const continueLink = document.querySelector('.launch');
+    const launchMenu = document.querySelector('main');
+    const launchProgress = document.getElementById('mcle-progress');
+    const openDirect = document.getElementById('mcle-open-direct');
+    let gameFrame = null;
+    let startupTimer;
 
-<div id="loading">
-<div id="status">Downloading...</div>
-<div id="progress-container">
-<div id="progress-bar"></div>
-</div>
-</div>
-<script src="./coi-serviceworker.js?frame-isolation=1"></script>
+    launcherVideo.addEventListener('playing', () => launcherVideo.classList.add('is-playing'));
+    launcherVideo.addEventListener('error', () => launcherVideo.classList.remove('is-playing'));
 
-<canvas id="canvas" tabindex="-1"></canvas>
+    window.addEventListener('message', (event) => {
+      if (!gameFrame || event.source !== gameFrame.contentWindow || event.origin !== location.origin) return;
+      const data = event.data;
+      if (!data || data.type !== 'mcle-loading' || launchProgress.hidden) return;
+      if (data.stage === 'progress' && Number.isFinite(data.percent)) {
+        const percent = Math.max(1, Math.min(100, data.percent));
+        launchProgress.style.width = percent + '%';
+        launchProgress.setAttribute('aria-valuenow', String(percent));
+      } else if (data.stage === 'ready') {
+        clearTimeout(startupTimer);
+        launchProgress.hidden = true;
+        openDirect.hidden = true;
+        launcherVideo.pause();
+        launcherVideo.hidden = true;
+        document.documentElement.classList.remove('mcle-launching');
+        document.documentElement.classList.add('mcle-playing');
+        gameFrame.focus();
+      }
+    });
 
-<script>
-const canvas=document.getElementById("canvas")
-const statusText=document.getElementById("status")
-const progressBar=document.getElementById("progress-bar")
-const loadingDiv=document.getElementById("loading")
+    continueLink.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (location.origin === 'null') return;
+      event.preventDefault();
+      if (gameFrame) return;
 
-function resizeCanvas(){
-const dpr=window.devicePixelRatio||1
-const w=window.innerWidth
-const h=window.innerHeight
-canvas.style.width=w+"px"
-canvas.style.height=h+"px"
-const pixelWidth=Math.floor(w*dpr)
-const pixelHeight=Math.floor(h*dpr)
-if(canvas.width!==pixelWidth)canvas.width=pixelWidth
-if(canvas.height!==pixelHeight)canvas.height=pixelHeight
-}
+      launcherVideo.muted = false;
+      launcherVideo.volume = 1;
+      if (!launcherVideo.error) launcherVideo.play().catch(() => {});
+      document.documentElement.classList.add('mcle-launching');
+      launchMenu.hidden = true;
+      launchProgress.hidden = false;
 
-window.addEventListener("resize",resizeCanvas)
+      const url = new URL(continueLink.href);
+      url.searchParams.set('mcleEmbed', '1');
+      gameFrame = document.createElement('iframe');
+      gameFrame.id = 'mcle-game-frame';
+      gameFrame.title = 'Minecraft Console Edition';
+      gameFrame.allow = 'cross-origin-isolated; fullscreen; gamepad';
+      gameFrame.src = url.href;
+      document.body.append(gameFrame);
+      startupTimer = setTimeout(() => {
+        if (!launchProgress.hidden) openDirect.hidden = false;
+      }, 30000);
+    });
 
-function hardResize(){
-resizeCanvas()
-requestAnimationFrame(resizeCanvas)
-setTimeout(resizeCanvas,50)
-setTimeout(resizeCanvas,200)
-setTimeout(resizeCanvas,500)
-}
+    window.addEventListener('pagehide', () => { launcherVideo.pause(); });
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted || launcherVideo.hidden || launcherVideo.error) return;
+      launcherVideo.muted = !gameFrame;
+      launcherVideo.play().catch(() => {});
+    });
 
-function setStatus(text){
-const m=text.match(/([^(]+)\((\d+)\/(\d+)\)/)
-if(m){
-const loaded=parseInt(m[2])
-const total=parseInt(m[3])
-const pct=(loaded/total)*100
-progressBar.style.width=pct+"%"
-statusText.textContent=m[1]+" "+Math.round(pct)+"%"
-}else if(!text){
-progressBar.style.width="100%"
-statusText.textContent="Running"
-setTimeout(()=>{
-loadingDiv.style.display="none"
-canvas.focus()
-hardResize()
-},200)
-}else{
-statusText.textContent=text
-}
-}
-
-let cachedData=null
-
-function loadData(){
-const xhr=new XMLHttpRequest()
-xhr.open("GET","https://nostaligafun.pages.dev/games/games-accualy/OTHER/MinecraftLegacyConsoleEdition_Data/Minecraft.Client.data",true)
-xhr.responseType="arraybuffer"
-
-xhr.onprogress=e=>{
-if(e.lengthComputable){
-const pct=(e.loaded/e.total)*100
-progressBar.style.width=pct+"%"
-statusText.textContent="Downloading "+Math.round(pct)+"%"
-}
-}
-
-xhr.onload=()=>{
-if(xhr.status<200||xhr.status>=300||!xhr.response?.byteLength){
-statusText.textContent="Download failed (HTTP "+xhr.status+")"
-return
-}
-cachedData=xhr.response
-statusText.textContent="Compiling shaders..."
-startGame()
-}
-
-xhr.onerror=()=>{
-statusText.textContent="Download failed"
-}
-
-xhr.send()
-}
-
-function startGame(){
-const script=document.createElement("script")
-script.src="Minecraft.Client.js"
-script.onload=()=>{
-hardResize()
-}
-script.onerror=()=>{
-statusText.textContent="Could not load the game runtime. Reload to try again."
-}
-document.body.appendChild(script)
-}
-
-var Module={
-canvas:canvas,
-setStatus:setStatus,
-preRun:[hardResize],
-onRuntimeInitialized(){
-hardResize()
-},
-monitorRunDependencies(left){
-this.totalDependencies=Math.max(this.totalDependencies||0,left)
-setStatus(left?"Preparing... ("+(this.totalDependencies-left)+"/"+this.totalDependencies+")":"")
-},
-getPreloadedPackage(){
-return cachedData
-}
-}
-
-hardResize()
-setStatus("Preparing Minecraft...")
-window.minecraftIsolationReady.then(ready=>{
-if(!ready)return
-setStatus("Downloading...")
-loadData()
-}).catch(error=>{
-statusText.textContent=error.message
-console.error(error)
-})
-</script>
-
+    function showPanel() {
+      const panels = Array.from(document.querySelectorAll('main > section'));
+      const active = panels.find(panel => '#' + panel.id === location.hash) || panels[0];
+      for (const panel of panels) panel.hidden = panel !== active;
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', showPanel);
+    showPanel();
+  </script>
 </body>
 </html>

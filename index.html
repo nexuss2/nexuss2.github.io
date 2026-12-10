@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-   <script src="/storage/js/auto-update.js"></script>
+   <script src="/storage/js/auto-update.js?v=2"></script>
    <script src="/storage/js/panic-key.js?v=1"></script>
    <meta name="google-adsense-account" content="ca-pub-2041198418344250">
    <script>
@@ -53,7 +53,7 @@
 
    <link rel="stylesheet" href="/storage/css/cursor.css">
    <script src="/storage/js/cursor.js"></script>
-   <script src="/storage/themes/particles/theme.js?v=12"></script>
+   <script src="/storage/themes/particles/theme.js?v=24"></script>
    <script src="/storage/js/translate.js?v=2"></script>
 
    <meta charset="UTF-8">
@@ -229,7 +229,7 @@
          <i class="fa-solid fa-layer-group"></i>
       </a>
 
-      <a href="./pages/m/index.html" class="nav-item frame-link" data-frame="./pages/m/index.html">
+      <a href="./pages/m/movies.html" class="nav-item frame-link" data-frame="./pages/m/movies.html">
          <i class="fa-solid fa-video"></i>
       </a>
 
@@ -246,14 +246,17 @@
    <audio id="errorSound" src="/storage/mp3/error.mp3" preload="auto"></audio>
    <script src="/storage/js/search-engine.js"></script>
    <script src="/storage/js/announcement.js?v=2"></script>
-   <script src="./storage/js/splash-messages.js?v=3"></script>
+   <script src="./storage/js/splash-messages.js?v=5"></script>
    <script src="./storage/js/search-terms.js"></script>
    <script src="./storage/js/continue-playing.js?v=6"></script>
-   <script src="./storage/js/credits.js?v=23"></script>
-   <script src="/storage/js/wisp-servers.js?v=3"></script>
-   <script src="/storage/js/music-proxy.js?v=5"></script>
+   <script src="./storage/js/credits.js?v=27"></script>
+   <script src="/storage/js/wisp-servers.js?v=6"></script>
+   <script src="/storage/js/proxy-warning.js?v=2"></script>
+   <script src="/storage/js/proxy-url.js?v=7"></script>
+   <script src="/storage/js/music-proxy.js?v=6"></script>
    <script src="/storage/js/music-player.js?v=21"></script>
    <script src="/storage/js/nav-autohide.js?v=2"></script>
+   <script src="/storage/js/night-mode.js?v=4"></script>
    <script src="/storage/js/kofi-goal.js?v=4"></script>
 
    <script>
@@ -264,7 +267,10 @@
    const proxyAddress = document.getElementById("uv-address");
 
    function openScramjet(url) {
-      pageFrame.src = `./scramjet/index.html?_=${Date.now()}#${encodeURIComponent(url)}`;
+      // scramjet or ultraviolet, whichever is picked in settings
+      pageFrame.src = window.nexusProxyUrl
+         ? window.nexusProxyUrl(url)
+         : `./scramjet/index.html?_=${Date.now()}#${encodeURIComponent(url)}`;
       document.body.classList.add("frame-open");
       document.body.classList.add("proxy-open");
 
