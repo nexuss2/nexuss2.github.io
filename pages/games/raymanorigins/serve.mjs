@@ -67,6 +67,7 @@ function where(pathname) {
     return statSync(built, { throwIfNoEntry: false }) ? built : join(here, name);
   }
   if (name === "index.html") return join(here, name);
+  if (name === "default-sysconf.bin") return join(here, name);
   if (name === "game.js") return join(here, name);
   return null;
 }

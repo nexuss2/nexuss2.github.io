@@ -1146,7 +1146,7 @@ var PThread = {
     // When running on a pthread, none of the incoming parameters on the module
     // object are present. Proxy known handlers back to the main thread if specified.
     var handlers = [];
-    var knownHandlers = [ "onAbort", "print", "printErr" ];
+    var knownHandlers = [ "onAbort", "print", "printErr", "onDiscBytes" ];
     for (var handler of knownHandlers) {
       if (Module.propertyIsEnumerable(handler)) {
         handlers.push(handler);
@@ -1825,6 +1825,7 @@ async function __wasmfs_create_fetch_backend_js(backend) {
           throw wholeFileReq;
         }
         var wholeFileData = new Uint8Array(await wholeFileReq.arrayBuffer());
+        Module["onDiscBytes"]?.(wholeFileData.byteLength);
         // Fixed for Wii Recomp: the whole file is kept in pieces of chunkSize, as every
         // later read divides by chunkSize. Emscripten kept it as one piece of its own size,
         // so a file between one and two pieces long read as zeros past the first piece.
@@ -1873,6 +1874,7 @@ async function __wasmfs_create_fetch_backend_js(backend) {
       throw response;
     }
     var bytes = new Uint8Array(await response["arrayBuffer"]());
+    Module["onDiscBytes"]?.(bytes.byteLength);
     for (i = firstChunk; i <= lastChunk; i++) {
       wasmFS$JSMemoryRanges[file].chunks[i] = bytes.slice(i * chunkSize - start, (i + 1) * chunkSize - start);
     }

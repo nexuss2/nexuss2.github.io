@@ -102,8 +102,8 @@ canvas {
 
 #loader header {
    display: flex;
-   justify-content: space-between;
-   gap: 1em;
+   flex-direction: column;
+   gap: 3px;
    margin-bottom: 9px;
 }
 
@@ -113,7 +113,7 @@ canvas {
 
 #amount {
    font-variant-numeric: tabular-nums;
-   color: rgba(255,255,255,.56);
+   color: #fff;
 }
 
 progress {
@@ -348,7 +348,7 @@ h1 {
    <div id="loader">
       <header>
          <span id="phase" role="status">waiting to start</span>
-         <span id="amount" aria-hidden="true"></span>
+         <span id="amount"></span>
       </header>
       <progress aria-labelledby="phase" max="100"></progress>
    </div>
@@ -448,7 +448,7 @@ h1 {
       }
       await new Promise((resolve, reject) => {
          const script = document.createElement("script");
-         script.src = new URL("game.js?v=3", scope).href;
+         script.src = new URL("game.js?v=6", scope).href;
          script.onload = resolve;
          script.onerror = () => reject(new Error("Could not load game.js."));
          document.body.appendChild(script);

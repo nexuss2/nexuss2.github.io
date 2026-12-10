@@ -27,6 +27,7 @@
             <div class="player-title">
                <img class="player-icon" alt="" hidden>
                <span class="player-name"></span>
+               <small id="origins-transfer" hidden></small>
             </div>
             <div class="frame-controls">
                <button id="reload-button" type="button" aria-label="reload">
@@ -58,6 +59,18 @@
                (function () {
                   const frame = document.getElementById("game-frame");
                   const box = document.getElementById("game-loading");
+                  const transfer = document.getElementById("origins-transfer");
+                  frame.addEventListener("load", () => { transfer.hidden = true; });
+                  window.addEventListener("message", event => {
+                     if (event.origin !== location.origin || event.source !== frame.contentWindow ||
+                         event.data?.type !== "origins-transfer") return;
+                     const { received, total } = event.data;
+                     transfer.hidden = !Number.isSafeInteger(received) || received < 0;
+                     if (transfer.hidden) return;
+                     const mb = bytes => (bytes / 1e6).toFixed(1) + " MB";
+                     const expected = Number.isSafeInteger(total) && total > 0 ? " / " + mb(total) : "";
+                     transfer.textContent = mb(received) + expected + " transferred";
+                  });
                   // hide once the game page has loaded (the first blank load doesn't count)
                   frame.addEventListener("load", function () {
                      const src = frame.getAttribute("src");
