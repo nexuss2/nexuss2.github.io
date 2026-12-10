@@ -28,7 +28,7 @@ function prepare(files) {
     worker.onmessage = ({data}) => {
       if (data.progress) {
         const {loaded,total}=data.progress;
-        if (loaded===total) loading('Preparing game');
+        if (loaded===total) loading('preparing game files');
         else loading('Loading game files',100*loaded/total);
       } else if (data.splash) {
         const {width,height,rgba}=data.splash;
@@ -42,7 +42,21 @@ function prepare(files) {
   ready.catch(() => {}); // Surface preparation errors when the user chooses this mount.
   return ready;
 }
-const compiled = crossOriginIsolated ? WebAssembly.compileStreaming(fetch('./rl.web.wasm')) : null;
+// The runtime wasm is stored as rl.web.wasm.part0..N (each under 20 MB, see port/tools/deploy-web.py).
+async function compileRuntime() {
+  const info = await (await fetch('./rl.web.wasm.json')).json();
+  const parts = await Promise.all(Array.from({length:info.parts}, async (_,i) => {
+    const response = await fetch('./rl.web.wasm.part'+i);
+    if (!response.ok) throw Error('Could not load rl.web.wasm.part'+i);
+    return new Uint8Array(await response.arrayBuffer());
+  }));
+  const bytes = new Uint8Array(info.size);
+  let offset = 0;
+  for (const part of parts) { bytes.set(part, offset); offset += part.length; }
+  if (offset !== info.size) throw Error('rl.web.wasm parts do not add up');
+  return WebAssembly.compile(bytes);
+}
+const compiled = crossOriginIsolated ? compileRuntime() : null;
 compiled?.catch(() => {});
 async function start(ready) {
   const startAt = performance.now();
@@ -149,7 +163,7 @@ async function start(ready) {
     }
     if (pictures.length || decoderDone) schedulePaint();
   }
-  loading('Starting game');
+  loading('compiling display shaders');
   const gameCanvas=canvas.cloneNode(false);
   input.bindTouch(gameCanvas);
   const title=new Gx2Renderer(gameCanvas);
@@ -168,7 +182,13 @@ async function start(ready) {
   }
   window.wlTitleStats=()=>({titleFrames,frames:title.frames,last:title.stats,warnings:[...title.warnings]});
   window.wlTitle=title;
+  // Prepare the same GPU pipeline the renderer will use to present the game.
+  await (title.ready ??= title.initialize()).catch(error => title.warn(error));
+  loading('preparing runtime');
   const wasm=await compiled;
+  // Pace startup at 75% speed before starting the guest and its intro soundtrack.
+  const preparationMs = performance.now() - startAt;
+  await new Promise(resolve => setTimeout(resolve, preparationMs / 3));
   const BrowserWorker = window.Worker;
   window.Worker = class extends BrowserWorker {
     constructor(url,options) {
@@ -198,7 +218,7 @@ async function start(ready) {
             const rate=Math.min(1,buffered/Math.max(1,(now-arrivalStart)*1000));
             const duration=(soundtrack?.duration ?? 10)*1e6;
             const lead=buffered<500000?Infinity:Math.max(minimumLeadUs,duration*(1-rate)*1.15+250000);
-            loading('Buffering intro',100*buffered/(lead===Infinity?2*minimumLeadUs:lead));
+            loading('loading runtime',100*buffered/(lead===Infinity?2*minimumLeadUs:lead));
             if (buffered>=lead || buffered>=duration-100000) {
               window.wlMovieLead={rate:+rate.toFixed(3),leadMs:Math.round(buffered/1000)};
               startPresentation();
@@ -269,8 +289,11 @@ if (crossOriginIsolated) {
   }).then(files => {
     // Game files are prepared in the background while the start card is up; the runtime (and the intro
     // movie) only starts once the player presses Start, which also lets the intro sound play right away.
-    const ready = prepare(files.map(f => ['game:/'+f.path,
-      {size:f.size,url:'./game/'+f.path.split('/').map(encodeURIComponent).join('/')}]));
+    // Files over 20 MB are stored as <name>.part0, .part1, ... (see split-game.py); the runtime joins them.
+    const url = path => './game/'+path.split('/').map(encodeURIComponent).join('/');
+    const ready = prepare(files.map(f => ['game:/'+f.path, f.parts
+      ? {size:f.size,partSize:f.partSize,parts:Array.from({length:f.parts},(_,i)=>url(f.path+'.part'+i))}
+      : {size:f.size,url:url(f.path)}]));
     return startWhenChosen().then(() => start(ready));
   }).catch(fail);
 }

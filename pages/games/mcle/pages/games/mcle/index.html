@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" class="game-loading">
+<head>
+  <meta charset="utf-8">
+<script async src="../../../storage/js/gtag.js"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-PXHK7Q7G3Z");</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <title>Minecraft Console Edition</title>
+  <link rel="preload" as="image" href="../../../storage/images/panorama.webp">
+  <style>
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}
+    #canvas{display:block;width:100vw;height:100vh;padding:0;border:0;outline:0;background:#000;touch-action:none}
+    html.game-loading body::before{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#0003, #0006),url('../../../storage/images/panorama.webp') center / cover;background-color:#101210}
+    #game-loading-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none;visibility:hidden}
+    html.game-loading #game-loading-video.is-playing{visibility:visible}
+    #game-loading-play{position:fixed;z-index:3;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 16px;border:1px solid #555;border-radius:8px;background:#101210;color:#fff;font:inherit;cursor:pointer}
+  </style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="0"></canvas>
+  <video id="game-loading-video" data-src="../../../loading.mp4" loop playsinline aria-hidden="true"></video>
+  <button id="game-loading-play" type="button" hidden>Play loading video</button>
+    <script src="loading.js?v=video4"></script>
+<script>
+    var gameCanvas=document.getElementById('canvas');
+    var getGameContext=gameCanvas.getContext.bind(gameCanvas);
+    gameCanvas.getContext=function(type,options){
+      if(type==='webgl2'||type==='webgl'||type==='experimental-webgl')
+        options=Object.assign({},options,{preserveDrawingBuffer:true});
+      return getGameContext(type,options);
+    };
+    gameCanvas.addEventListener('contextmenu',function(event){event.preventDefault()});
+    gameCanvas.addEventListener('pointerdown',function(){gameCanvas.focus()});
+    var assetVersion='mvheke2m';
+    var Module={
+      canvas:gameCanvas,
+      locateFile:function(name){return name+'?v='+assetVersion},
+      print:function(){console.log.apply(console,arguments)},
+      printErr:function(){console.error.apply(console,arguments)},
+      setStatus:function(status){if(status)console.info(status);window.updateGameLoadBar(status)},
+      onRuntimeInitialized:function(){window.finishGameLoadBar()}
+    };
+  </script>
+  <script src="./coi-serviceworker.js"></script>
+  <script>
+    window.nexusIsolationReady.then(function (ready) {
+      if (!ready) return; // The service worker is reloading this page.
+      const client = document.createElement('script');
+      client.src = 'Minecraft.Client.js?v=' + assetVersion;
+      document.body.appendChild(client);
+    }).catch(function (error) {
+      window.finishGameLoadBar();
+      const message = document.createElement('p');
+      message.setAttribute('role', 'alert');
+      message.style.cssText = 'position:fixed;inset:1rem auto auto 1rem;color:white;font:16px system-ui';
+      message.textContent = error.message;
+      document.body.appendChild(message);
+    });
+  </script>
+</body>
+</html>

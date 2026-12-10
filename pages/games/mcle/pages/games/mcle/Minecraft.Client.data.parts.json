@@ -1,0 +1,151 @@
+{
+  "size": 538540845,
+  "partSize": 19000000,
+  "parts": [
+    {
+      "name": "Minecraft.Client.data.part026",
+      "size": 19000000,
+      "sha256": "64022d4ebec033b2770bc8f42e1377db4f8818e0cdc8bbaf88a7943be66a5c37"
+    },
+    {
+      "name": "Minecraft.Client.data.part027",
+      "size": 19000000,
+      "sha256": "b8cdfcf3bab60c98d240f467d3dce23b970aab4029a719d2f2c8ef6fba91aa63"
+    },
+    {
+      "name": "Minecraft.Client.data.part028",
+      "size": 19000000,
+      "sha256": "1eabae8fd646e8da52ab37a805aa6f832389b07055e676eb8c08353b4ec8f4ed"
+    },
+    {
+      "name": "Minecraft.Client.data.part029",
+      "size": 19000000,
+      "sha256": "d07e1d946a15871aac3e6e1115c789e823252f175b2fea29285ea08233320430"
+    },
+    {
+      "name": "Minecraft.Client.data.part030",
+      "size": 19000000,
+      "sha256": "fb6909fc1019882b32fa5835c1c170f6544d973785ec2c1dd187d9da8e1c11e7"
+    },
+    {
+      "name": "Minecraft.Client.data.part031",
+      "size": 19000000,
+      "sha256": "3b9af322d7caa116696882c17c226f92e0779fcdad13891cbeaf24a7d2282a55"
+    },
+    {
+      "name": "Minecraft.Client.data.part032",
+      "size": 19000000,
+      "sha256": "06bf70c52b8a1b62a4aafb8a19119ebdc1301232aa1fa13e7a40249191ce32e5"
+    },
+    {
+      "name": "Minecraft.Client.data.part033",
+      "size": 19000000,
+      "sha256": "bfce324128a554f36858159f2108cb9e736ef39845a75fe06bfb9b2535d864ad"
+    },
+    {
+      "name": "Minecraft.Client.data.part034",
+      "size": 19000000,
+      "sha256": "678af0f5e014f8539c839be8f96ca34f4436dc1f459ee111d8b77f7cc62d259e"
+    },
+    {
+      "name": "Minecraft.Client.data.part035",
+      "size": 19000000,
+      "sha256": "21da56558c8f07b2edb7d5785104278d85f82f00280b97f3777195fa1c12e7c2"
+    },
+    {
+      "name": "Minecraft.Client.data.part036",
+      "size": 19000000,
+      "sha256": "5db059f1bde0a4cb623309af529d2612540f17b265dfd264b94e9364c81dd322"
+    },
+    {
+      "name": "Minecraft.Client.data.part037",
+      "size": 19000000,
+      "sha256": "616802bf25cee1ccf141bca3117c3dbd2714a9dda5713578a726c3fe93fe9919"
+    },
+    {
+      "name": "Minecraft.Client.data.part038",
+      "size": 19000000,
+      "sha256": "837e9d2c98f3d4f982d1f987eb9dd64a58f7a0491a12468b614ed2b831a91c9f"
+    },
+    {
+      "name": "Minecraft.Client.data.part039",
+      "size": 19000000,
+      "sha256": "6db3acb2c8911f9933b162124c804a7db9d09e9375bc89e3e578e7c60f7d13ee"
+    },
+    {
+      "name": "Minecraft.Client.data.part040",
+      "size": 19000000,
+      "sha256": "c5a54a21a7efc9c597c33b13234a2b585dfbe62e9ece03e27c99683210d19798"
+    },
+    {
+      "name": "Minecraft.Client.data.part041",
+      "size": 19000000,
+      "sha256": "128c393bc1e0f8a4a28bed19ea44e90e15a161467c3bd926865a8af9c525222e"
+    },
+    {
+      "name": "Minecraft.Client.data.part042",
+      "size": 19000000,
+      "sha256": "dc6668d092eb8d6e27e18079242571d697304657681a4346ee92b8b4153a972d"
+    },
+    {
+      "name": "Minecraft.Client.data.part043",
+      "size": 19000000,
+      "sha256": "6d9b639b797ceb58761273a4103e70573e5dcdf2cdb1e46f4c7b2ff3930ad148"
+    },
+    {
+      "name": "Minecraft.Client.data.part044",
+      "size": 19000000,
+      "sha256": "e6640c3059bdff7cb57c34487a105e3770f83a1d581b1d9a5ba4cbe34b38d427"
+    },
+    {
+      "name": "Minecraft.Client.data.part045",
+      "size": 19000000,
+      "sha256": "ce89d8af4a1ae46cc57d1a34b0c1e0538f62c4f77eb6dd05c113cf59883cfd57"
+    },
+    {
+      "name": "Minecraft.Client.data.part046",
+      "size": 19000000,
+      "sha256": "cd62a8e4fbd9333327f57bcc5b9cd3ef3ac7f7bd84576372073cf40360eee127"
+    },
+    {
+      "name": "Minecraft.Client.data.part047",
+      "size": 19000000,
+      "sha256": "ea39f40ff30e22f6010ccc22bfa74c9470ec71537418320e49b0d8fad958ae69"
+    },
+    {
+      "name": "Minecraft.Client.data.part048",
+      "size": 19000000,
+      "sha256": "3aeb0377df32c29061614b5a85f11794715c696e2989e154f8cb772ec4e83313"
+    },
+    {
+      "name": "Minecraft.Client.data.part049",
+      "size": 19000000,
+      "sha256": "8b0fb06ea479d00eb05a2e961bc5ed438baeeaadfcb243a9ee959adf43855f4f"
+    },
+    {
+      "name": "Minecraft.Client.data.part050",
+      "size": 19000000,
+      "sha256": "82ef3b13b237bb11d0bca6a249e362b7d98ef136aab4c490fe30c609d0a6daec"
+    },
+    {
+      "name": "Minecraft.Client.data.part051",
+      "size": 19000000,
+      "sha256": "4b921e28867d77f1c4cf98037ebf779590df88f9adc58ad937f8a37af1e602b6"
+    },
+    {
+      "name": "Minecraft.Client.data.part052",
+      "size": 19000000,
+      "sha256": "09b258d7964f6b0b5dd8c1768ed1b580bfe1009b0816f082b0dfa9ae3f0a0f3c"
+    },
+    {
+      "name": "Minecraft.Client.data.part053",
+      "size": 19000000,
+      "sha256": "a1ed04a8c2c07dc4802f89a12467711976970dfe42ad764913f1d8109c906c81"
+    },
+    {
+      "name": "Minecraft.Client.data.part054",
+      "size": 6540845,
+      "sha256": "739f259748992c77d5e4b3dea57f827ca8c99020fd827d9e2eb5577873984372"
+    }
+  ]
+}
