@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rayman Origins</title>
+<link rel="icon" href="data:,">
+
+
+<style>
+:root {
+   color-scheme: dark;
+}
+
+html, body {
+   height: 100%;
+   margin: 0;
+   background: black;
+}
+
+body {
+   display: grid;
+   place-items: center;
+   overflow: hidden;
+   font-family: Quicksand, Arial, sans-serif;
+   color: #fff;
+}
+
+main {
+   position: relative;
+   width: min(100vw, calc(100vh * 16 / 9));
+   aspect-ratio: 16 / 9;
+}
+
+canvas {
+   display: block;
+   width: 100%;
+   height: auto;
+   touch-action: none;
+   outline: none;  /* The game keeps keyboard focus; a focus ring would flash round it. */
+}
+
+/* looping loading video */
+
+#loading-video {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   object-fit: contain;
+   background: #000;
+   pointer-events: none;
+   z-index: 1;
+   opacity: 1;
+   transition: opacity 500ms ease;
+}
+
+#loading-video.finished {
+   opacity: 0;
+}
+
+#loading-video[hidden] {
+   display: none;
+}
+
+#fps {
+   position: absolute;
+   top: 10px;
+   right: 10px;
+   padding: 4px 7px;
+   border-radius: 5px;
+   background: rgba(0,0,0,.7);
+   color: #fff;
+   font: 600 12px/1.2 ui-monospace, monospace;
+   pointer-events: none;
+   z-index: 3;
+}
+
+#loader {
+   position: absolute;
+   bottom: 5%;
+   left: 50%;
+   transform: translateX(-50%);
+   width: min(46%, 340px);
+   min-width: min(200px, 85%);
+   padding: 12px 16px 14px;
+   box-sizing: border-box;
+   color: #fff;
+   background: rgba(8,8,8,.92);
+   border: 2px solid #141414;
+   border-radius: 14px;
+   box-shadow: 0 12px 26px rgba(0,0,0,.35);
+   backdrop-filter: blur(6px);
+   pointer-events: none;
+   font: 700 clamp(11.5px,1.25vw,14px)/1.3 Quicksand, Arial, sans-serif;
+   z-index: 2;
+}
+
+#loader[hidden] {
+   display: none;
+}
+
+#loader header {
+   display: flex;
+   justify-content: space-between;
+   gap: 1em;
+   margin-bottom: 9px;
+}
+
+#phase {
+   color: #d0d0d0;
+}
+
+#amount {
+   font-variant-numeric: tabular-nums;
+   color: rgba(255,255,255,.56);
+}
+
+progress {
+   display: block;
+   appearance: none;
+   width: 100%;
+   height: 6px;
+   overflow: hidden;
+   border: none;
+   border-radius: 999px;
+   background: #141414;
+}
+
+progress::-webkit-progress-bar {
+   border-radius: 999px;
+   background: #141414;
+}
+
+progress::-webkit-progress-value {
+   border-radius: 999px;
+   background: #fff;
+   box-shadow: 0 0 10px rgba(255,255,255,.45);
+   transition: width 266.667ms ease;
+}
+
+progress::-moz-progress-bar {
+   border-radius: 999px;
+   background: #fff;
+}
+
+progress:not([value]) {
+   background: #141414 linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,.85),
+      transparent
+   ) no-repeat;
+   background-size: 35% 100%;
+   animation: sweep 1.466667s ease-in-out infinite;
+}
+
+progress:not([value])::-webkit-progress-bar {
+   background: transparent;
+}
+
+progress:not([value])::-moz-progress-bar {
+   background: transparent;
+}
+
+@keyframes sweep {
+   from { background-position: -40% 0; }
+   to { background-position: 140% 0; }
+}
+
+/* original disclaimer */
+
+#intro {
+   position: fixed;
+   inset: 0;
+   z-index: 5;
+   display: grid;
+   place-items: center;
+   padding: 16px;
+   box-sizing: border-box;
+   background: rgba(0,0,0,.45);
+   backdrop-filter: blur(3px);
+}
+
+#intro[hidden] {
+   display: none;
+}
+
+.card {
+   width: min(400px, 100%);
+   max-height: 100%;
+   overflow: auto;
+   box-sizing: border-box;
+   padding: 22px;
+   border-radius: 18px;
+   background: #080808;
+   border: 3px solid #141414;
+   box-shadow: 0 12px 26px rgba(0,0,0,.25);
+   display: grid;
+   gap: 16px;
+   font-family: Quicksand, Arial, sans-serif;
+   font-weight: 700;
+   text-align: center;
+   color: #d0d0d0;
+}
+
+h1 {
+   margin: 0;
+   font-size: 22px;
+   color: #fff;
+}
+
+.tag {
+   justify-self: center;
+   font-size: 11.5px;
+   color: rgba(255,255,255,.45);
+   padding: 3px 10px;
+   border-radius: 999px;
+   border: 1px solid rgba(255,255,255,.12);
+}
+
+.card p {
+   margin: 0;
+   font-size: 14px;
+   line-height: 1.5;
+   color: rgba(255,255,255,.56);
+}
+
+.box {
+   display: grid;
+   gap: 10px;
+   padding: 14px;
+   border-radius: 14px;
+   background: #0b0b0b;
+   border: 2px solid #141414;
+   font-size: 13.5px;
+}
+
+.meter header {
+   display: flex;
+   justify-content: space-between;
+   color: rgba(255,255,255,.56);
+   font-size: 13px;
+}
+
+.meter header span:last-child {
+   color: #fff;
+}
+
+.bar {
+   height: 6px;
+   margin-top: 8px;
+   border-radius: 999px;
+   background: #141414;
+   overflow: hidden;
+}
+
+.bar span {
+   display: block;
+   height: 100%;
+   width: 43%;
+   border-radius: inherit;
+   background: #fff;
+}
+
+.status {
+   display: grid;
+   gap: 4px;
+   text-align: left;
+   line-height: 1.5;
+}
+
+.status b {
+   color: rgba(255,255,255,.45);
+}
+
+.keys {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   gap: 6px;
+}
+
+.keys span {
+   font-size: 11.5px;
+   color: rgba(255,255,255,.45);
+   padding: 3px 10px;
+   border-radius: 999px;
+   border: 1px solid rgba(255,255,255,.12);
+}
+
+.keys kbd {
+   font: inherit;
+   color: #fff;
+   margin-right: 4px;
+}
+
+#play {
+   font: inherit;
+   font-size: 17px;
+   font-weight: 700;
+   padding: 13px;
+   border-radius: 14px;
+   border: 3px solid #141414;
+   background: #0b0b0b;
+   color: #fff;
+   cursor: pointer;
+   transition: border-color 150ms ease, background 150ms ease;
+}
+
+#play:hover,
+#play:focus-visible {
+   border-color: #2a2a2a;
+   background: #101010;
+   outline: none;
+}
+
+.fine {
+   font-size: 13px !important;
+   color: rgba(255,255,255,.4) !important;
+}
+</style>
+
+<body>
+
+<main>
+   <canvas
+      id="canvas"
+      width="1280"
+      height="720"
+      tabindex="0"
+      aria-label="Rayman Origins game"
+      oncontextmenu="event.preventDefault()">
+   </canvas>
+
+   <video
+      id="loading-video"
+      src="./loading.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto">
+   </video>
+
+   <span id="fps" hidden></span>
+
+   <div id="loader">
+      <header>
+         <span id="phase" role="status">waiting to start</span>
+         <span id="amount" aria-hidden="true"></span>
+      </header>
+      <progress aria-labelledby="phase" max="100"></progress>
+   </div>
+</main>
+
+<div id="intro">
+   <div class="card" role="dialog" aria-labelledby="intro-title">
+
+      <h1 id="intro-title">rayman origins</h1>
+      <span class="tag">work in progress</span>
+
+      <p>rayman origins, recompiled from the wii disc and running natively in your browser. still early, so expect bugs!</p>
+
+      <div class="box">
+         <div class="meter" aria-label="playable amount not measured yet">
+            <header>
+               <span>playable</span>
+               <span>99.99%</span>
+            </header>
+            <div class="bar"><span style="width: 100%"></span></div>
+         </div>
+
+         <div class="status">
+            <div><b>works:</b>idk</div>
+            <div><b>not yet:</b> real wii remotes</div>
+         </div>
+      </div>
+
+      <div class="keys" aria-label="controls">
+         <span><kbd>arrows</kbd>move</span>
+         <span><kbd>space</kbd>jump</span>
+         <span><kbd>s</kbd>hit</span>
+         <span><kbd>shift</kbd>run</span>
+         <span><kbd>esc</kbd>pause</span>
+         <span><kbd>backspace</kbd>back</span>
+         <span><kbd>enter</kbd>start</span>
+      </div>
+
+      <button id="play" type="button" disabled>start game</button>
+
+      <p class="fine" id="startup-status" role="status">
+         preparing the browser...
+      </p>
+   </div>
+</div>
+
+<script>
+(async function () {
+   const play = document.getElementById("play");
+   const status = document.getElementById("startup-status");
+   const workerURL = new URL("./coi-serviceworker.js?rayman-static=4", location.href);
+   const scope = new URL("./", workerURL);
+   const retryKey = "rayman-static-reload:" + scope.pathname;
+   try {
+      if (location.protocol === "file:") {
+         throw new Error("Open this folder through a static server on localhost or an HTTPS website, not by double-clicking index.html.");
+      }
+      if (!isSecureContext || !navigator.serviceWorker) {
+         throw new Error("This game needs HTTPS or localhost in a browser that supports service workers.");
+      }
+      const workers = navigator.serviceWorker;
+      const controlled = () => workers.controller?.scriptURL === workerURL.href;
+      // serve.mjs turns on game threads itself, so the worker is only needed without it.
+      if (!crossOriginIsolated && !controlled()) {
+         await workers.register(workerURL, { scope: scope.href, updateViaCache: "none" });
+         await new Promise((resolve, reject) => {
+            const timeout = setTimeout(() => done(new Error("The game’s startup worker did not take control. Reload to try again.")), 15000);
+            function done(error) {
+               clearTimeout(timeout);
+               workers.removeEventListener("controllerchange", check);
+               if (error) reject(error);
+               else resolve();
+            }
+            function check() {
+               if (controlled()) done();
+            }
+            workers.addEventListener("controllerchange", check);
+            check();
+         });
+      }
+      if (!crossOriginIsolated) {
+         if (sessionStorage.getItem(retryKey)) {
+            sessionStorage.removeItem(retryKey);
+            throw new Error(window.top !== window
+               ? "This embed does not allow the game’s threads. Open the game directly in Chrome or Edge."
+               : "The browser could not enable game threads. Try opening this page directly in Chrome or Edge.");
+         }
+         sessionStorage.setItem(retryKey, "1");
+         location.reload();
+         return;
+      }
+      sessionStorage.removeItem(retryKey);
+
+      const list = await fetch(new URL("disc/files.txt", scope), { cache: "no-cache" });
+      if (!list.ok || !(await list.text()).split(/\r?\n/).includes("sys/main.dol")) {
+         throw new Error("Missing or invalid disc/files.txt. Serve the entire game folder, including disc/.");
+      }
+      await new Promise((resolve, reject) => {
+         const script = document.createElement("script");
+         script.src = new URL("game.js?v=3", scope).href;
+         script.onload = resolve;
+         script.onerror = () => reject(new Error("Could not load game.js."));
+         document.body.appendChild(script);
+      });
+      status.textContent = "chrome or edge recommended · runs in your browser";
+      play.disabled = false;
+   } catch (error) {
+      status.textContent = error.message;
+      status.style.color = "#ff8a8a";
+   }
+})();
+</script>
+
+<script>
+(function () {
+   const video = document.getElementById("loading-video");
+   const play = document.getElementById("play");
+   const loader = document.getElementById("loader");
+   const intro = document.getElementById("intro");
+
+   let started = false;
+   let finished = false;
+
+   // immediately play the background video
+   video.muted = true;
+   video.loop = true;
+   video.play().catch(console.warn);
+
+   // enable sound without interfering with game.js
+   play.addEventListener("click", () => {
+      started = true;
+
+      video.muted = false;
+      video.volume = 1;
+
+      video.play().catch((error) => {
+         console.warn("Audio autoplay blocked:", error);
+         video.muted = true;
+         video.play().catch(console.warn);
+      });
+
+      checkLoading();
+   }, { capture: true, once: true });
+
+   // fade out when the actual game finishes loading
+   function finishLoading() {
+      if (finished) return;
+
+      finished = true;
+      video.classList.add("finished");
+
+      setTimeout(() => {
+         video.pause();
+         video.hidden = true;
+      }, 500);
+
+      observer.disconnect();
+   }
+
+   function checkLoading() {
+      if (!started || finished) return;
+
+      const loaderGone =
+         !loader.isConnected ||
+         loader.hidden ||
+         getComputedStyle(loader).display === "none" ||
+         getComputedStyle(loader).visibility === "hidden";
+
+      const introGone =
+         !intro.isConnected ||
+         intro.hidden ||
+         getComputedStyle(intro).display === "none";
+
+      if (loaderGone && introGone) {
+         finishLoading();
+      }
+   }
+
+   // watch the game's loading interface
+   const observer = new MutationObserver(checkLoading);
+
+   observer.observe(document.body, {
+      attributes: true,
+      childList: true,
+      subtree: true,
+      attributeFilter: ["hidden", "style", "class"]
+   });
+
+   // a missing video must not prevent the game from loading
+   video.addEventListener("error", () => {
+      console.warn("Loading video unavailable:", video.error);
+      finishLoading();
+   });
+})();
+</script>
+
+
+
+<script src="/storage/js/controller-keys.js?v=6"></script>
+</body>
+</html>

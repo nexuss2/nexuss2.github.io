@@ -1,0 +1,264 @@
+{
+  "files": {
+    "disc/files/credits_WII.ipk": {
+      "size": 36259482,
+      "sha256": "6b55c39b72317e4adc8fc552dfcbca189cc5a5f46c1445f1208cbcbd988eec9b"
+    },
+    "disc/files/de_a1_WII.ipk": {
+      "size": 33124266,
+      "sha256": "db5ea4e423215639baf7dbf3aeab1d6bcef54fe197ca0d7a604d6c24d96035ef"
+    },
+    "disc/files/fo_a1_WII.ipk": {
+      "size": 62414881,
+      "sha256": "dc154094db616ae307ea0e7100b01681f670e1b056c1694e96e01f853517fef0"
+    },
+    "disc/files/fo_a2_WII.ipk": {
+      "size": 61686114,
+      "sha256": "f09915d3645724bb53d65671c9ba4616467211338b516618ea7c0694a82ecd99"
+    },
+    "disc/files/fo_a3_WII.ipk": {
+      "size": 61198158,
+      "sha256": "7154eec2b29a4bcb7981dde72c3d8e0b7809a27adce06713b2480c1c8ab49458"
+    },
+    "disc/files/fo_b1_WII.ipk": {
+      "size": 61061745,
+      "sha256": "2096247b571014a4e68884450b25581cedc6488cb3f49842ef625f6ec126470d"
+    },
+    "disc/files/fo_b2_WII.ipk": {
+      "size": 59337359,
+      "sha256": "712c2529d85baa0409b11b1eb940a5e5015c3e6437537119ef23080ba2a8a80e"
+    },
+    "disc/files/fo_b3_WII.ipk": {
+      "size": 29757490,
+      "sha256": "2cc608b0b230e08437f9b268d83f6b68a8d7abf409ef4758c340ac62cad15d05"
+    },
+    "disc/files/fo_shooter_a_WII.ipk": {
+      "size": 65832235,
+      "sha256": "584568d52422e6bba0434c9e4254a9aed2fecaf20fa541a9907f516352491f15"
+    },
+    "disc/files/fo_shooter_b_WII.ipk": {
+      "size": 64716172,
+      "sha256": "7e9f0f37262444f23cf467880b50c6d216929b35f89343cbb7220405a18bf0d1"
+    },
+    "disc/files/intro_16x9_WII.bik": {
+      "size": 48574016,
+      "sha256": "9a3d277ed07bda8eb4db9d2873b71e474e86546847c9d78131c2403f7d1fff35"
+    },
+    "disc/files/ju_a0_WII.ipk": {
+      "size": 62979052,
+      "sha256": "f4ca0d2b2a6d31b2361701bbb6000ed7af82317ba1a69106b8aec5257a14fa1a"
+    },
+    "disc/files/ju_a1_geyserblast_WII.ipk": {
+      "size": 64787467,
+      "sha256": "e3a5e55493e1bddc0aa14c8b7d132638ff5d84262dc05d277d300b25c4150fe2"
+    },
+    "disc/files/ju_a3_growurpath_WII.ipk": {
+      "size": 56515270,
+      "sha256": "d1c632625859eb276a9450b21e4d2d2a525654b8458b446af914b0a6cd65a4ad"
+    },
+    "disc/files/ju_a4_gowithflow1_WII.ipk": {
+      "size": 62100899,
+      "sha256": "111bf7765233d552a07178bb79da94182bb044f0ca3af08b02d89055a51994d9"
+    },
+    "disc/files/ju_a5_swingingcaves_WII.ipk": {
+      "size": 62717118,
+      "sha256": "08effa56086c17add1250273af47e9b5e53aa0b08b20e4cb6700a69fb84d8db9"
+    },
+    "disc/files/ju_b1_outtamyway_WII.ipk": {
+      "size": 55545135,
+      "sha256": "9e6bf55d6ae24d0cc06a88621dba00925cc228fd18b4154531bdad85b7131d01"
+    },
+    "disc/files/ju_b2_upanddown_WII.ipk": {
+      "size": 68014541,
+      "sha256": "a1ad36f9252221497846e16d862d4af84563e8ab9ac7e816ede736730abeb639"
+    },
+    "disc/files/ju_b4_climbout_WII.ipk": {
+      "size": 63615963,
+      "sha256": "7db2d6a8ca5e59ba78f561bff749db3248b8095d4c78b69684674afb05a490e0"
+    },
+    "disc/files/ju_b5_gowithflow2_WII.ipk": {
+      "size": 62230855,
+      "sha256": "986fa8536ef04f49aaac10c5d31aa3af7fa8de6424c754980eadf93c4fd10704"
+    },
+    "disc/files/ju_bossmaster_WII.ipk": {
+      "size": 24166201,
+      "sha256": "104b3f91035a168e6d063b0927f5aa4228441c3a0bb03baaae7c377a194b9234"
+    },
+    "disc/files/ju_shooter_a_WII.ipk": {
+      "size": 63213667,
+      "sha256": "1c274ae9c0b6765ce364e8c2effad28fdba315a9c4b645047c00c33e0c3faaae"
+    },
+    "disc/files/ju_shooter_b_WII.ipk": {
+      "size": 61198846,
+      "sha256": "87797b2ab702f8eb287017ecf93eb5c2d5a3a24ffacb6bc1979c5deff965fd1f"
+    },
+    "disc/files/loading_dead_WII.ipk": {
+      "size": 34603928,
+      "sha256": "a683c4ea43150535278ae7ac8ba95c3a235db438963df65dec6c5c20faad5522"
+    },
+    "disc/files/loading_foa_WII.ipk": {
+      "size": 34612373,
+      "sha256": "1ca295b5e30916933d6a95050592385be44c1aea659b79d794284b2149e0c1f1"
+    },
+    "disc/files/loading_fob_WII.ipk": {
+      "size": 34612373,
+      "sha256": "56950793d8f9d01189f15d24d70719bce8af7c096a175503545b440107029e0f"
+    },
+    "disc/files/loading_jua_WII.ipk": {
+      "size": 34678878,
+      "sha256": "195f337a5e72340d82d3efa7ae498b9b5be4fb1514a3d7603a316c50ae7dff1e"
+    },
+    "disc/files/loading_jub_WII.ipk": {
+      "size": 34713428,
+      "sha256": "47df08cd9bf217dfd9a8833c8365f4d3aa1d83f8fde3425a5988230ff8ad577a"
+    },
+    "disc/files/loading_moa_WII.ipk": {
+      "size": 34713488,
+      "sha256": "d57958827ef35f32a54a18e7877c9df2e3849d0ba723395c70235fd9e9dd1aba"
+    },
+    "disc/files/loading_mob_WII.ipk": {
+      "size": 34626207,
+      "sha256": "fa9fe473a3846b853386a44b4765c207c523da65873c7965bd105edec7c80f95"
+    },
+    "disc/files/loading_mua_WII.ipk": {
+      "size": 34650739,
+      "sha256": "fb2ac2df6f2832d8c1c2239321ab0d7301fd9dbbedee305fff0defc0a2b7553a"
+    },
+    "disc/files/loading_mub_WII.ipk": {
+      "size": 34650739,
+      "sha256": "544c02ea344267942713d9c2ddacad3ee908a9ec6880487e1c17a799a28f06fd"
+    },
+    "disc/files/loading_oca_WII.ipk": {
+      "size": 34763795,
+      "sha256": "3021df9e049372ac039113f4fd633c28d3c111fd13143c0a04fc7fa60b329d71"
+    },
+    "disc/files/loading_ocb_WII.ipk": {
+      "size": 34764040,
+      "sha256": "408bda41781844e12632bf8f2a9d596c96e8742338de56407b82c58569a9085d"
+    },
+    "disc/files/mo_a1_WII.ipk": {
+      "size": 55030122,
+      "sha256": "edb5c58da368dbc2beeb6dc48bb877ab58adb611d17add3e1b381ea73c42f02b"
+    },
+    "disc/files/mo_a2_WII.ipk": {
+      "size": 48077886,
+      "sha256": "a31dce7af96b734862416e59f14f65fcc7c4aee6139b130d1537638e0f177ffa"
+    },
+    "disc/files/mo_a3_WII.ipk": {
+      "size": 46230637,
+      "sha256": "829ceba11195e806d516681f673ca927e6b931e231ce637e29f7280b0ecd93c7"
+    },
+    "disc/files/mo_b1_WII.ipk": {
+      "size": 42718187,
+      "sha256": "1792ad8798fddadea7daec2b1a95ada6543b62cd74685df93848e4f067ff3622"
+    },
+    "disc/files/mo_b2_WII.ipk": {
+      "size": 40721395,
+      "sha256": "b3f683b4793e925fbde365ce03c0affac9eb6b2bc964f74a0b39351360bb6b45"
+    },
+    "disc/files/mo_b3_WII.ipk": {
+      "size": 66282181,
+      "sha256": "8ad91365e0ff5446e052123b2d546264feb24b2e4ea7e1835aaafcf5b3f87bdd"
+    },
+    "disc/files/mo_b4_WII.ipk": {
+      "size": 31383674,
+      "sha256": "c60e54cd1dc6431576b54408d80e48a69d3588c433173f8e8e6c6ad147a6a2f5"
+    },
+    "disc/files/mo_shooter_a_WII.ipk": {
+      "size": 48178318,
+      "sha256": "0e4ab880ded6aed9c44ed589d5eeb01ddcb39259d4ac1ff86a08a57892c5fbb6"
+    },
+    "disc/files/mo_shooter_b_WII.ipk": {
+      "size": 29467884,
+      "sha256": "b4a6870c63009512a39bf67a332e24baa22d4fbd0ec2d2a4c9babb6c7d2c0b10"
+    },
+    "disc/files/mu_a1_crazybouncing_WII.ipk": {
+      "size": 71955217,
+      "sha256": "c3bf64a3be7cec62998f0346378936afd50ad937b5d05623fe344cedd0da258a"
+    },
+    "disc/files/mu_a2_firststaffs_WII.ipk": {
+      "size": 69536670,
+      "sha256": "5539a8eee2a12cd4b1efae6f15d2996f698896407aa9a1e44ecabb7d92d32afb"
+    },
+    "disc/files/mu_a3_trickywinds_WII.ipk": {
+      "size": 71785452,
+      "sha256": "5c9081854800fc1010a2de146c402174fdc7602ae50ba4a1bbb0ee6e60c91257"
+    },
+    "disc/files/mu_a4_swarm_WII.ipk": {
+      "size": 70379298,
+      "sha256": "aacdb55e9ff284f30e769ae032af729bb18b2462f9c3bee99e09f993e18da462"
+    },
+    "disc/files/mu_a5_snakeride_WII.ipk": {
+      "size": 68453300,
+      "sha256": "8f6d464a72fea3c28e8664dd64e81f72c3c9609fd3506e24666ec18be7a85b77"
+    },
+    "disc/files/mu_b1_gonewiththewind_WII.ipk": {
+      "size": 68765469,
+      "sha256": "e56aae54992585e34c54add5d86eef9b0cf32f44132aa9ba71b4b7c935cac914"
+    },
+    "disc/files/mu_b2_hightdangerwaves_WII.ipk": {
+      "size": 67193315,
+      "sha256": "0b64cd7b3419c6e2b0d5bba40ef575891af80527cef5387dc7b52b9dea6e8de1"
+    },
+    "disc/files/mu_b5_doublesnake_WII.ipk": {
+      "size": 71449197,
+      "sha256": "76d0f2b498ddccc5c6a28c6c4e9bbec23b13c94d529eff6818c9ab19c744c3eb"
+    },
+    "disc/files/mu_shooter_a_WII.ipk": {
+      "size": 74372277,
+      "sha256": "714f46fc6515f088c226ce0a76a0f8b691062e43e6a4e15115f4eccfaa19a8b6"
+    },
+    "disc/files/mu_shooter_b_WII.ipk": {
+      "size": 69837548,
+      "sha256": "d8c935261cbe19b20a91a35d191dbd6ff7809a7107f6bd7dda20aec22c8cd867"
+    },
+    "disc/files/oc_a1_WII.ipk": {
+      "size": 54103162,
+      "sha256": "e0ba3f91f0eb40f38db935990463d145723de667b302e29fc59427c06722fb12"
+    },
+    "disc/files/oc_a2_WII.ipk": {
+      "size": 51901228,
+      "sha256": "3d3fb814ab64b69035b0c9a1d29a0e2f5c430b9d7e332d474cd27bdf92fa27c0"
+    },
+    "disc/files/oc_a3_WII.ipk": {
+      "size": 46420033,
+      "sha256": "061bd4b455207b1993e1a5887737710ebf7bc9e46a5232d1fec317ce3ffabe39"
+    },
+    "disc/files/oc_b1_WII.ipk": {
+      "size": 50671051,
+      "sha256": "dd6640f0e6814e318270639b6022705f36a46b476cd8d64d4bd524f2e130b6c2"
+    },
+    "disc/files/oc_b2_WII.ipk": {
+      "size": 46450420,
+      "sha256": "c4633da5606e908e2e48aea31beba70888fb9274de4fd914c3d080c92597b8db"
+    },
+    "disc/files/oc_b3_WII.ipk": {
+      "size": 28058028,
+      "sha256": "aa01d50b7e2de538fb2ccf40b6d6216f62e62de89493e7fcafff3005e7285a97"
+    },
+    "disc/files/oc_chest_b_WII.ipk": {
+      "size": 55003721,
+      "sha256": "b02b0009e475d86701c374ae49a6619409bd14945295a97aa6e559204df3f741"
+    },
+    "disc/files/oc_shooter_a_WII.ipk": {
+      "size": 49234476,
+      "sha256": "f8d29d9bc85637fb81987a056563e470f8c47bb1a99fb5759cb7ac496395dbb0"
+    },
+    "disc/files/oc_shooter_b_WII.ipk": {
+      "size": 47913548,
+      "sha256": "711b0159c5c155fcc92a41be860c6d45097359446334d0023b6764627a643104"
+    },
+    "disc/files/rolling_demo_16x9_WII.bik": {
+      "size": 73150668,
+      "sha256": "4695e34b23ca7ff1731bc629f68609530b3591b8c2c230a98a05235f9d7e47b5"
+    },
+    "disc/files/worldmap_WII.ipk": {
+      "size": 44457836,
+      "sha256": "53db190c5d898c048aa88799120d5f536f84e7c6e0eb093f1b335b9e08731091"
+    },
+    "wii-recomp.wasm": {
+      "size": 87755125,
+      "sha256": "930853e2c9b21c169f6a405e88e5bfc1a8493bef0563b1bbb18103735a174b5d"
+    }
+  }
+}

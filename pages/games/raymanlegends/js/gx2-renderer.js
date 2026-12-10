@@ -72,12 +72,22 @@ export class Gx2Renderer {
     const blank=device.createTexture({size:[1,1],format:'rgba8unorm',usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST});
     device.queue.writeTexture({texture:blank},new Uint8Array([0,0,0,0]),{bytesPerRow:4},[1,1]);
     this.blank=blank.createView();
+    const presentationPipeline = await device.createRenderPipelineAsync(this.blitDescriptor(this.format));
+    this.blits.set(this.format, presentationPipeline);
   }
   // Absorb the frame's new guest data even when its draws are skipped, since it is only sent once.
   absorb(f) {
     for(const [k,b] of Object.entries(f.shaders)) this.shaders.set(k,b);
     for(const [k,b] of Object.entries(f.buffers)) this.buffers.set(k,{data:b,used:f.index});
     for(const [k,b] of Object.entries(f.textures)) { this.pendingTextures.set(k,{data:b,used:f.index}); this.textures.get(k)?.texture.destroy(); this.textures.delete(k); }
+    // The recorder keeps data alive while any frame references it, drawn or skipped; match that here,
+    // or data used only in skipped frames is evicted while the recorder still counts it as sent.
+    for(const c of f.cmds) {
+      if(c.textures) for(const r of c.textures) if(r && r.key) {
+        const e=this.textures.get(r.key)||this.pendingTextures.get(r.key); if(e) e.used=f.index;
+      }
+      if(c.raw) for(const src of Object.values(c.raw)) if(src && src.key) { const e=this.buffers.get(src.key); if(e) e.used=f.index; }
+    }
     this.lastIndex=f.index;
   }
   evict(index) {
@@ -177,7 +187,7 @@ export class Gx2Renderer {
         hash=vertexHashes.get(src.data);
         if(hash===undefined) { hash=hashBytes(src.data); vertexHashes.set(src.data,hash); }
       }
-      key+='|'+slot+':'+src.stride+':'+hash;
+      key+='|'+slot+':'+src.stride+':'+(src.firstVertex||0)+':'+hash;
     }
     if(d.indices) key+='|i'+hashBytes(d.indices);
     let e=cache.get(key);
@@ -209,7 +219,7 @@ export class Gx2Renderer {
       if(src.key) this.buffers.get(src.key).used=this.lastIndex;
       const layout=ATTRIB[format&63];
       if(!layout) throw Error('Unsupported vertex format 0x'+format.toString(16));
-      return {view:new DataView(data.buffer,data.byteOffset,data.byteLength),stride:src.stride,offset,format,layout,
+      return {view:new DataView(data.buffer,data.byteOffset,data.byteLength),stride:src.stride,firstVertex:src.firstVertex||0,offset,format,layout,
         instanced:type===1,divisor:Math.max(1,divisor),mask,little:endian===0,swap32:endian===2};
     });
     const [order,topology]=primitiveOrder(d.prim,d.count), instances=Math.max(1,d.instances|0);
@@ -218,7 +228,7 @@ export class Gx2Renderer {
     const short=d.indexType===0||d.indexType===4, littleIndex=d.indexType===0||d.indexType===1;
     const vertexOf=p=>(idx?(short?idx.getUint16(p*2,littleIndex):idx.getUint32(p*4,littleIndex)):p)+d.first;
     const values=[0,0,0,1], read=(s,v)=>{
-      const {view,stride,offset,format,layout:[bits,n,kind],little}=s, base=v*stride+offset;
+      const {view,stride,firstVertex,offset,format,layout:[bits,n,kind],little}=s, base=(v-firstVertex)*stride+offset;
       const integer=(format&0x100)!==0, signed=(format&0x200)!==0;
       values[0]=0; values[1]=0; values[2]=0; values[3]=1;
       if(base+Math.max(4,bits*n/8)>view.byteLength) return;
@@ -303,18 +313,19 @@ export class Gx2Renderer {
     device.createRenderPipelineAsync(desc).then(p=>{ entry.pipeline=p; }).catch(e=>this.warn(e));
     return null;
   }
-  blit(format) {
-    let b=this.blits.get(format);
-    if(!b) {
-      const code=`struct V{@builtin(position) p:vec4f,@location(0) uv:vec2f};
+  blitDescriptor(format) {
+    const code=`struct V{@builtin(position) p:vec4f,@location(0) uv:vec2f};
 @vertex fn vs(@builtin(vertex_index) i:u32)->V{var o:V;let x=f32((i<<1u)&2u);let y=f32(i&2u);o.p=vec4f(x*2.0-1.0,1.0-y*2.0,0.0,1.0);o.uv=vec2f(x,y);return o;}
 @group(0) @binding(0) var t:texture_2d<f32>;@group(0) @binding(1) var s:sampler;
 @fragment fn fs(v:V)->@location(0) vec4f{return textureSample(t,s,v.uv);}`;
-      const module=this.device.createShaderModule({code});
-      b=this.device.createRenderPipeline({layout:'auto',vertex:{module,entryPoint:'vs'},fragment:{module,entryPoint:'fs',targets:[{format}]},primitive:{topology:'triangle-list'}});
-      this.blits.set(format,b);
+    const module=this.device.createShaderModule({code});
+    return {layout:'auto',vertex:{module,entryPoint:'vs'},fragment:{module,entryPoint:'fs',targets:[{format}]},primitive:{topology:'triangle-list'}};
+  }
+  blit(format) {
+    if (!this.blits.has(format)) {
+      this.blits.set(format, this.device.createRenderPipeline(this.blitDescriptor(format)));
     }
-    return b;
+    return this.blits.get(format);
   }
   drawBlit(encoder,source,view,format) {
     const pipeline=this.blit(format);

@@ -120,7 +120,7 @@ function translate(bytes,link,options) {
       const literals=p;
       p+=Math.ceil(literalCount/2)*8;
       if (p>end) unsupported('truncated ALU literal');
-      const next=[], writes=[], products=[], after=[];
+      const next=[], writes=[], products=[], after=[], dotMods=[];
       for (const {b,three,op,operands,predSel,index} of instructions) {
         const values=operands.map(([n,k,abs,neg,rel])=>{
           let value;
@@ -211,9 +211,13 @@ function translate(bytes,link,options) {
         const lane=(!three && TRANS_ONLY.has(op)) || next[k]!==undefined?4:k;
         if (next[lane]!==undefined) unsupported('ALU execution lane collision');
         const scale=three?1:[1,2,4,0.5][(b>>>5)&3];
-        if ((op===80||op===81) && !three && (scale!==1 || (b>>>31))) unsupported('modified dot product');
-        if (scale!==1) expr='('+expr+') * '+scale.toFixed(1);
-        if (b>>>31) expr='clamp('+expr+', 0.0, 1.0)';
+        const isDot=!three && (op===80||op===81);
+        // DOT4's output modifier and clamp apply to the summed result, not to each lane's product.
+        if (isDot) dotMods[k]=[scale,!!(b>>>31)];
+        else {
+          if (scale!==1) expr='('+expr+') * '+scale.toFixed(1);
+          if (b>>>31) expr='clamp('+expr+', 0.0, 1.0)';
+        }
         const id='v'+serial++;
         body.push('let '+id+' = '+expr+';');
         next[lane]=id;
@@ -232,7 +236,15 @@ function translate(bytes,link,options) {
         if (![0,1,2,3].every(k=>products[k])) unsupported('incomplete dot product');
         const sum='dotResult'+serial++;
         body.push('let '+sum+' = '+products.join(' + ')+';');
-        next.fill(sum,0,4);
+        for (let k=0;k<4;k++) {
+          const [scale,clamp]=dotMods[k]||[1,false];
+          if (scale===1 && !clamp) { next[k]=sum; continue; }
+          let e=scale!==1?'('+sum+' * '+scale.toFixed(1)+')':sum;
+          if (clamp) e='clamp('+e+', 0.0, 1.0)';
+          const id='v'+serial++;
+          body.push('let '+id+' = '+e+';');
+          next[k]=id;
+        }
       }
       for (const [dst,k,lane,predicate] of writes) store(dst,k,next[lane],predicate);
       for (const [kind,...rest] of after) {
