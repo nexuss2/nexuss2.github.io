@@ -489,7 +489,7 @@
          changes and the box inside them goes clear, so there's only one layer */
       html.theme-ocean :is(#uv-form, .search-bar-container, #nexus-announcement, .nx-select-button,
          .settings-card input[type="text"], .settings-card > button, .settings-card .button-row button,
-         .frame-controls button, .player-bar) {
+         .settings-card .cursor-choice, .frame-controls button, .player-bar) {
          background: rgba(255, 255, 255, 0.09) !important;
          border-color: rgba(255, 255, 255, 0.18) !important;
       }

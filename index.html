@@ -6,7 +6,6 @@
    <script src="/storage/js/panic-key.js?v=1"></script>
    <meta name="google-adsense-account" content="ca-pub-2041198418344250">
    <script>
-      // settings > ads > disable ads: don't load adsense at all, and hide any ad that's already up
       (function () {
          const ADSENSE = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2041198418344250";
 
@@ -32,7 +31,6 @@
             document.head.appendChild(script);
          }
 
-         // switched in settings while nexus is open
          window.addEventListener("storage", function (event) {
             if (event.key === "nexusDisableAds") {
                update();
@@ -53,7 +51,7 @@
 
    <link rel="stylesheet" href="/storage/css/cursor.css">
    <script src="/storage/js/cursor.js"></script>
-   <script src="/storage/themes/particles/theme.js?v=24"></script>
+   <script src="/storage/themes/particles/theme.js?v=25"></script>
    <script src="/storage/js/translate.js?v=2"></script>
 
    <meta charset="UTF-8">
@@ -65,7 +63,6 @@
    <link rel="stylesheet" href="./storage/css/seo.css">
    <link rel="stylesheet" href="./storage/css/evenmorestyles.css">
    <link rel="stylesheet" href="/storage/vendor/fontawesome/css/all.min.css" media="print" onload="this.media='all'">
-   <!-- the NEXUS title font: download it straight away so slow wifi / hotspots don't fall back to another font -->
    <link rel="preload" href="/storage/fonts/honfleur.woff2" as="font" type="font/woff2" crossorigin>
    <link rel="stylesheet" href="/storage/css/fonts.css">
    <link rel="stylesheet" href="./storage/css/static.css?v=2">
@@ -186,10 +183,6 @@
    </div>
 </div>
 
-  <!-- <div id="particles-js"></div>
-
-   <script src="/storage/js/particles-toggle.js" defer></script> -->
-
    <div id="home-screen">
       <h translate="no">NEXUS</h>
 
@@ -267,7 +260,6 @@
    const proxyAddress = document.getElementById("uv-address");
 
    function openScramjet(url) {
-      // scramjet or ultraviolet, whichever is picked in settings
       pageFrame.src = window.nexusProxyUrl
          ? window.nexusProxyUrl(url)
          : `./scramjet/index.html?_=${Date.now()}#${encodeURIComponent(url)}`;
@@ -292,7 +284,6 @@
       } else if (input.includes(".") && !input.includes(" ")) {
          target = `https://${input}`;
       } else {
-         // the engine picked in settings (shared with phosphur)
          target = window.nexusSearch
             ? window.nexusSearch.url(input)
             : `https://duckduckgo.com/?q=${encodeURIComponent(input)}&kp=1&ia=web`;
