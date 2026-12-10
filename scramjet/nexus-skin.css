@@ -1,0 +1,148 @@
+/* nexus: makes phosphur look like the rest of nexus - same fonts, the dark
+   2px-bordered boxes, lowercase headings and the NEXUS title on the new tab page */
+
+@font-face {
+   font-family: "Title";
+   src: url("/storage/fonts/honfleur.woff2") format("woff2"),
+        url("/storage/fonts/honfleur.otf") format("opentype");
+   font-display: block;
+}
+
+:root,
+:root[data-theme=dark] {
+   --font-ui: "Quicksand", "Poppins", system-ui, sans-serif;
+   --field: #080808;
+   --field-hover: #0c0c0c;
+   --layer: #0a0a0a;
+   --raised: #0c0c0c;
+   --raised-hover: #141414;
+   --hover: rgba(255, 255, 255, 0.06);
+   --border: #1a1a1a;
+   --border-strong: #2c2c2c;
+   --text-muted: #9a9a9a;
+}
+
+body {
+   font-weight: 600;
+}
+
+/* ---------- tabs ---------- */
+.tab.svelte-23xuy9 {
+   font-weight: 700;
+}
+
+.tab.active.svelte-23xuy9 {
+   color: #fff;
+}
+
+/* ---------- address bar: same box as the nexus search bar ---------- */
+.omnibox.svelte-mvpkum {
+   height: 38px;
+   border: 2px solid #141414;
+   border-radius: 12px;
+   background: #080808;
+}
+
+.omnibox.svelte-mvpkum:hover {
+   border-color: #222;
+   background: #0b0b0b;
+}
+
+.omnibox.focused.svelte-mvpkum {
+   border-color: #2e2e2e;
+   box-shadow: none;
+}
+
+.field.svelte-mvpkum,
+.display.svelte-mvpkum {
+   font-family: "Quicksand", Arial, sans-serif;
+   font-weight: 600;
+}
+
+/* ---------- new tab page ---------- */
+/* phosphur's logo spot (hidden in Base css) now shows the NEXUS title instead */
+.hero.svelte-16ufyck {
+   display: flex !important;
+}
+
+/* no drop-in animation on the title and search box - they're just there */
+.hero.svelte-16ufyck,
+.search.svelte-16ufyck {
+   animation: none !important;
+}
+
+.hero.svelte-16ufyck img {
+   display: none;
+}
+
+.hero.svelte-16ufyck::after {
+   content: "NEXUS";
+   color: #fff;
+   font-family: "Title", "Quicksand", Arial, sans-serif;
+   font-size: clamp(3.2rem, 9vw, 5.5rem);
+   line-height: 1;
+   text-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+.newtab.svelte-16ufyck {
+   padding-top: clamp(24px, 10vh, 110px);
+}
+
+/* section headings: lowercase like the rest of nexus */
+h2.svelte-16ufyck {
+   color: rgba(255, 255, 255, 0.5);
+   font-size: 0.9rem;
+   font-weight: 700;
+   letter-spacing: 0.2px;
+   text-transform: lowercase;
+}
+
+.section-head.svelte-16ufyck a {
+   color: rgba(255, 255, 255, 0.55);
+   font-weight: 600;
+   text-transform: lowercase;
+}
+
+.section-head.svelte-16ufyck a:hover {
+   color: #fff;
+   text-decoration: none;
+}
+
+.tile.svelte-16ufyck {
+   border: 2px solid transparent;
+   border-radius: 14px;
+}
+
+.tile.svelte-16ufyck:hover {
+   border-color: #141414;
+   background: #0b0b0b;
+}
+
+.tile-label.svelte-16ufyck {
+   font-weight: 700;
+}
+
+.recent.svelte-16ufyck a {
+   border-radius: 12px;
+}
+
+.empty.svelte-16ufyck {
+   color: rgba(255, 255, 255, 0.4);
+   text-transform: lowercase;
+}
+
+/* ---------- menus, dialogs, toasts ---------- */
+.list.svelte-1qo109d,
+.popover.svelte-124sfg,
+.card.svelte-fe6xio,
+.card.svelte-r5pcoo,
+.toast.svelte-1q7l584 {
+   border: 2px solid #141414;
+   border-radius: 14px;
+   background: #080808;
+}
+
+.item.svelte-1qo109d {
+   border-radius: 9px;
+   font-weight: 600;
+}

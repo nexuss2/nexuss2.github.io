@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-   <script src="/storage/js/auto-update.js"></script>
+   <script src="/storage/js/auto-update.js?v=2"></script>
    <script src="/storage/js/panic-key.js?v=1"></script>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +10,7 @@
    <meta property="og:title" content="Classroom Management Tools & Resources - Google for Education">
    <meta property="og:description" content="Google Classroom is your central place where teaching and learning come together. This easy-to-use and secure tool helps educators manage, measure and enrich learning experiences.">
 
-   <title>Home - Classroom</title>
+   <title>Settings - Classroom</title>
 
    <link rel="icon" href="/storage/images/googleclassroom.png" type="image/png">
    <link href="/storage/vendor/fontawesome/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
@@ -19,10 +19,10 @@
    <link href="/storage/css/navigation.css" rel="stylesheet">
    <link href="/storage/css/cursor.css" rel="stylesheet">
    <link rel="stylesheet" href="/storage/css/fonts.css">
-   <link href="/storage/css/settings.css?v=4" rel="stylesheet">
+   <link href="/storage/css/settings.css?v=5" rel="stylesheet">
 
    <script src="/storage/js/cursor.js"></script>
-   <script src="/storage/themes/particles/theme.js?v=12"></script>
+   <script src="/storage/themes/particles/theme.js?v=24"></script>
    <script src="/storage/js/translate.js?v=2"></script>
    <style>
       /* ---------- page + grid ---------- */
@@ -241,11 +241,15 @@
          gap: 12px;
          width: 100%;
          min-height: 0;
-         padding: 8px 12px 8px 8px;
-         border: 1px solid rgba(255, 255, 255, 0.12);
+         height: 50px;
+         padding: 0 14px;
+         gap: 12px;
+         border: 1px solid #2a2a2a;
          border-radius: 10px;
-         background: rgba(255, 255, 255, 0.045);
-         color: rgba(255, 255, 255, 0.78);
+         background: #141414;
+         color: #f2f2f2;
+         font-size: 0.92rem;
+         font-weight: 400;
          text-align: left;
          box-shadow: none;
          transform: none;
@@ -254,8 +258,8 @@
       }
 
       .settings-page .settings-card .cursor-choice:hover {
-         border-color: rgba(255, 255, 255, 0.22);
-         background: rgba(255, 255, 255, 0.075);
+         border-color: #3a3a3a;
+         background: #181818;
          color: #ffffff;
       }
 
@@ -264,21 +268,21 @@
       }
 
       .settings-page .settings-card .cursor-choice.is-selected {
-         border-color: #ffffff;
-         background: rgba(255, 255, 255, 0.075);
+         border-color: #5a5a5a;
+         background: #1c1c1c;
          color: #ffffff;
          box-shadow: none;
       }
 
       .cursor-preview {
          flex: 0 0 auto;
-         width: 34px;
-         height: 34px;
+         width: 26px;
+         height: 26px;
          display: inline-flex;
          align-items: center;
          justify-content: center;
-         border-radius: 8px;
-         background: rgba(255, 255, 255, 0.07);
+         border-radius: 0;
+         background: none;
       }
 
       .cursor-preview img {
@@ -289,6 +293,17 @@
          user-select: none;
       }
 
+      .cursor-preview.is-unknown img {
+         display: none;
+      }
+
+      .cursor-preview.is-unknown::after {
+         content: "?";
+         color: rgba(255, 255, 255, 0.7);
+         font-size: 1.1rem;
+         font-weight: 700;
+      }
+
       .cursor-name {
          flex: 1;
          min-width: 0;
@@ -296,7 +311,7 @@
          text-overflow: ellipsis;
          white-space: nowrap;
          font-size: 14px;
-         font-weight: 600;
+         font-weight: 400;
          color: inherit;
       }
 
@@ -495,13 +510,37 @@
                <h2>tab cloak</h2>
                <p>change the tab title and icon</p>
 
-               <select id="cloakPreset" data-icon-shape="square">
+               <select id="cloakPreset" data-icon-shape="square" data-search="search cloaks...">
                   <option value="default" data-icon="/storage/favicon/googleclassroom.png">Google Classroom</option>
                   <option value="googledrive" data-icon="/storage/favicon/googledrive.png">Google Drive</option>
                   <option value="google" data-icon="/storage/favicon/google.png">Google</option>
                   <option value="youtube" data-icon="/storage/favicon/youtube.png">YouTube</option>
                   <option value="sparx" data-icon="/storage/favicon/sparx.png">Sparx Maths</option>
                   <option value="schoology" data-icon="/storage/favicon/schoology.png">Schoology</option>
+                  <option value="seneca" data-icon="/storage/favicon/seneca.png">Seneca</option>
+                  <option value="quizlet" data-icon="/storage/favicon/quizlet.png">Quizlet</option>
+                  <option value="blooket" data-icon="/storage/favicon/blooket.png">Blooket</option>
+                  <option value="canvas" data-icon="/storage/favicon/canvas.png">Canvas</option>
+                  <option value="classlink" data-icon="/storage/favicon/classlink.png">ClassLink</option>
+                  <option value="clever" data-icon="/storage/favicon/clever.png">Clever</option>
+                  <option value="coolmathgames" data-icon="/storage/favicon/coolmathgames.png">Cool Math Games</option>
+                  <option value="deltamath" data-icon="/storage/favicon/deltamath.png">DeltaMath</option>
+                  <option value="desmos" data-icon="/storage/favicon/desmos.png">Desmos</option>
+                  <option value="edpuzzle" data-icon="/storage/favicon/edpuzzle.png">Edpuzzle</option>
+                  <option value="gimkit" data-icon="/storage/favicon/gimkit.png">Gimkit</option>
+                  <option value="gmail" data-icon="/storage/favicon/gmail.png">Gmail</option>
+                  <option value="googledocs" data-icon="/storage/favicon/googledocs.png">Google Docs</option>
+                  <option value="googlemeet" data-icon="/storage/favicon/googlemeet.png">Google Meet</option>
+                  <option value="googlesheets" data-icon="/storage/favicon/googlesheets.png">Google Sheets</option>
+                  <option value="googleslides" data-icon="/storage/favicon/googleslides.png">Google Slides</option>
+                  <option value="iready" data-icon="/storage/favicon/iready.png">i-Ready</option>
+                  <option value="ixl" data-icon="/storage/favicon/ixl.png">IXL</option>
+                  <option value="kahoot" data-icon="/storage/favicon/kahoot.png">Kahoot</option>
+                  <option value="khanacademy" data-icon="/storage/favicon/khanacademy.png">Khan Academy</option>
+                  <option value="nearpod" data-icon="/storage/favicon/nearpod.png">Nearpod</option>
+                  <option value="powerschool" data-icon="/storage/favicon/powerschool.png">PowerSchool</option>
+                  <option value="prodigy" data-icon="/storage/favicon/prodigy.png">Prodigy</option>
+                  <option value="wayground" data-icon="/storage/favicon/wayground.png">Wayground (Quizizz)</option>
                </select>
 
                <button id="resetCloak" type="button">reset cloak</button>
@@ -517,7 +556,7 @@
 
             <div class="settings-card wisp-card">
                <h2>proxy</h2>
-               <p>select a proxy server. automatic fallback keeps you connected if the current one goes down</p>
+               <p>pick a proxy and server</p>
 
                <select id="proxySelect">
                   <option value="scramjet">scramjet (default)</option>
@@ -527,7 +566,15 @@
                <select id="wispServerSelect"></select>
 
                <p class="setting-status" id="wispServerStatus">checking...</p>
-               <p class="setting-status" id="proxySelectStatus" hidden>ultraviolet selected (experimental - not active yet)</p>
+               <p class="setting-status" id="proxySelectStatus" hidden>ultraviolet selected</p>
+
+               <select id="transportSelect" aria-label="network transport">
+                  <option value="auto">transport: automatic (default)</option>
+                  <option value="libcurl">transport: libcurl</option>
+                  <option value="epoxy">transport: epoxy</option>
+               </select>
+
+               <p class="setting-status" id="transportStatus">automatic transport selected</p>
 
                <label class="switch-row">
                   <span>proxify - click if game is blocked</span>
@@ -575,6 +622,14 @@
                      </span>
                      <span class="cursor-name">hollow knight</span>
                   </button>
+
+                  <!-- unlocked by finishing the settings page's story (storage/js/settings-story.js) -->
+                  <button class="cursor-choice" type="button" data-cursor-preset="golden">
+                     <span class="cursor-preview">
+                        <img data-src="/storage/icons/cursor/golden/cursor.png" alt="">
+                     </span>
+                     <span class="cursor-name">golden</span>
+                  </button>
                </div>
             </div>
 
@@ -582,14 +637,17 @@
             <h2>about:blank</h2>
             <p>open nexus in a blank tab</p>
 
-            <button id="openBlank" type="button">open in about:blank</button>
+            <div class="button-row">
+               <button id="openBlank" type="button">open in about:blank</button>
+               <button id="openBlob" type="button">open in blob</button>
+            </div>
 
-            <p class="small-note">this opens nexus in a new blank tab.</p>
+            <p class="small-note">opens nexus in a hidden tab</p>
             </div>
 
             <div class="settings-card nav-style-card">
                <h2>nav bar</h2>
-               <p>keep the bottom bar showing, or hide it while you play</p>
+               <p>show or hide the bottom bar</p>
 
                <select id="navStyleSelect">
                   <option value="always">always show</option>
@@ -610,6 +668,9 @@
                   <option value="christmas">christmas</option>
                   <option value="confetti">confetti</option>
                   <option value="fireworks">fireworks</option>
+                  <option value="ocean">ocean</option>
+                  <!-- unlocked by finishing nexus's story on the movies page -->
+                  <option value="popcorn">popcorn</option>
                </select>
 
                <p class="setting-status" id="themeStatus">default theme selected</p>
@@ -631,7 +692,7 @@
 
             <div class="settings-card update-card">
                <h2>updates</h2>
-               <p>get the latest version of nexus without clearing your settings</p>
+               <p>get the newest version of nexus</p>
 
                <button id="updateNexus" type="button">update nexus</button>
 
@@ -644,7 +705,7 @@
             <h2>panic key</h2>
 
             <p class="setting-status">your key: <span id="panicKeyDisplay">none</span></p>
-            <p>works anywhere, even in games: goes blank, goes quiet, closes the tab (or jumps to your url)</p>
+            <p>press it to hide nexus fast</p>
 
             <button id="changePanicKey" type="button">change panic key</button>
 
@@ -681,14 +742,40 @@
 
                <p class="setting-status" id="languageStatus">english selected</p>
             </div>
+            <div class="settings-card controller-card">
+               <h2>controller</h2>
+               <p>how a controller works in games</p>
+
+               <label class="switch-row">
+                  <span>works in every game</span>
+                  <input type="checkbox" id="padKeysToggle">
+                  <span class="switch"></span>
+               </label>
+
+               <label class="switch-row">
+                  <span>swap A / B and X / Y (nintendo)</span>
+                  <input type="checkbox" id="padSwapToggle">
+                  <span class="switch"></span>
+               </label>
+
+               <label class="range-row" for="padDeadzone">
+                  <span>stick deadzone</span>
+                  <span id="padDeadzoneValue">50%</span>
+               </label>
+               <input type="range" id="padDeadzone" min="10" max="90" step="5" value="50">
+
+               <p class="setting-status" id="padStatus">lower deadzone = the stick reacts sooner</p>
+
+               <button id="padTestButton" type="button">test controller</button>
+            </div>
          </div>
 
          <div class="settings-stack stack-d">
             <div class="settings-card data-card">
                <h2>data saving</h2>
-               <p>export or import your data</p>
+               <p>back up your settings and game saves</p>
 
-               <button id="exportData" type="button">export your data</button>
+               <button id="exportData" type="button">back up your data</button>
 
                <div class="button-row">
                   <button id="importData" type="button">import data</button>
@@ -696,6 +783,8 @@
                </div>
 
                <input type="file" id="importFile" accept="application/json">
+
+               <p class="setting-status" id="backupStatus">games on other sites keep their own saves</p>
             </div>
 
             <div class="settings-card">
@@ -713,7 +802,7 @@
 
             <div class="settings-card performance-card">
             <h2>performance mode</h2>
-            <p>turn off animations, blur and background effects for slower devices</p>
+            <p>for slower devices</p>
 
             <p class="setting-status" id="performanceStatus">performance mode off</p>
 
@@ -726,7 +815,7 @@
 
             <div class="settings-card low-wifi-card">
             <h2>low wifi mode</h2>
-            <p>use less data on slow wifi: pictures load as you scroll, smaller album covers and no 3d backgrounds</p>
+            <p>use less data on slow wifi</p>
 
             <p class="setting-status" id="lowWifiStatus">low wifi mode off</p>
 
@@ -769,9 +858,33 @@
                <p class="setting-status" id="tileSizeStatus">medium tiles</p>
             </div>
 
+            <div class="settings-card night-mode-card">
+               <h2>night mode</h2>
+               <p>dims nexus at night</p>
+
+               <label class="switch-row">
+                  <span>night mode</span>
+                  <input type="checkbox" id="nightModeToggle">
+                  <span class="switch"></span>
+               </label>
+
+               <div class="button-row night-times">
+                  <select id="nightStart" aria-label="night mode starts"></select>
+                  <select id="nightEnd" aria-label="night mode ends"></select>
+               </div>
+
+               <label class="range-row" for="nightStrength">
+                  <span>how dark</span>
+                  <span id="nightStrengthValue">35%</span>
+               </label>
+               <input type="range" id="nightStrength" min="10" max="70" step="5" value="35">
+
+               <p class="setting-status" id="nightModeStatus">night mode off</p>
+            </div>
+
             <div class="settings-card start-muted-card">
                <h2>games start muted</h2>
-               <p>open every game and proxied site with its sound off - the speaker button under it turns it back on</p>
+               <p>games and sites open with no sound</p>
 
                <label class="switch-row">
                   <span>start muted</span>
@@ -838,8 +951,40 @@
                   "label": "hollow knight",
                   "cursor": "/storage/icons/cursor/hollowknight/cursor.png",
                   "pointer": "/storage/icons/cursor/hollowknight/pointer.png"
+         },
+         "golden": {
+                  "label": "golden",
+                  "cursor": "/storage/icons/cursor/golden/cursor.png",
+                  "pointer": "/storage/icons/cursor/golden/pointer.png"
          }
 };
+
+      // the golden cursor stays locked until the settings page's story is finished
+      function goldenUnlocked() {
+         return localStorage.getItem("nexusGoldenCursor") === "true";
+      }
+
+      function lockGolden() {
+         const button = document.querySelector('.cursor-choice[data-cursor-preset="golden"]');
+         if (!button) return;
+         const locked = !goldenUnlocked();
+         button.disabled = locked;
+         button.style.opacity = locked ? "0.45" : "";
+         button.style.cursor = locked ? "not-allowed" : "";
+         button.querySelector(".cursor-name").textContent = locked ? "??? (locked)" : "golden";
+         // the picture only loads once it's unlocked
+         // a "?" shows instead while it's locked, or if the picture isn't there yet
+         const preview = button.querySelector(".cursor-preview img");
+         const box = button.querySelector(".cursor-preview");
+         box.classList.toggle("is-unknown", locked);
+         preview.onerror = function () { box.classList.add("is-unknown"); };
+         preview.onload = function () { box.classList.remove("is-unknown"); };
+         if (locked) preview.removeAttribute("src");
+         else preview.src = preview.dataset.src;
+      }
+
+      window.nexusUnlockGoldenCursor = lockGolden;
+      lockGolden();
 
       const cloaks = {
          default: {
@@ -865,6 +1010,102 @@
          schoology: {
             title: "Schoology",
             icon: "/storage/favicon/schoology.png"
+         },
+         seneca: {
+            title: "Seneca - Learn 2x Faster",
+            icon: "/storage/favicon/seneca.png"
+         },
+         quizlet: {
+            title: "Your Sets | Quizlet",
+            icon: "/storage/favicon/quizlet.png"
+         },
+         blooket: {
+            title: "Blooket",
+            icon: "/storage/favicon/blooket.png"
+         },
+         canvas: {
+            title: "Dashboard",
+            icon: "/storage/favicon/canvas.png"
+         },
+         classlink: {
+            title: "ClassLink LaunchPad",
+            icon: "/storage/favicon/classlink.png"
+         },
+         clever: {
+            title: "Clever | Portal",
+            icon: "/storage/favicon/clever.png"
+         },
+         coolmathgames: {
+            title: "Cool Math Games - Free Online Games for Learning and Fun",
+            icon: "/storage/favicon/coolmathgames.png"
+         },
+         deltamath: {
+            title: "DeltaMath",
+            icon: "/storage/favicon/deltamath.png"
+         },
+         desmos: {
+            title: "Desmos | Graphing Calculator",
+            icon: "/storage/favicon/desmos.png"
+         },
+         edpuzzle: {
+            title: "Edpuzzle",
+            icon: "/storage/favicon/edpuzzle.png"
+         },
+         gimkit: {
+            title: "Gimkit - live learning game show",
+            icon: "/storage/favicon/gimkit.png"
+         },
+         gmail: {
+            title: "Inbox - Gmail",
+            icon: "/storage/favicon/gmail.png"
+         },
+         googledocs: {
+            title: "Google Docs",
+            icon: "/storage/favicon/googledocs.png"
+         },
+         googlemeet: {
+            title: "Google Meet",
+            icon: "/storage/favicon/googlemeet.png"
+         },
+         googlesheets: {
+            title: "Google Sheets",
+            icon: "/storage/favicon/googlesheets.png"
+         },
+         googleslides: {
+            title: "Google Slides",
+            icon: "/storage/favicon/googleslides.png"
+         },
+         iready: {
+            title: "i-Ready",
+            icon: "/storage/favicon/iready.png"
+         },
+         ixl: {
+            title: "IXL | Maths, English and Science Practice",
+            icon: "/storage/favicon/ixl.png"
+         },
+         kahoot: {
+            title: "Kahoot!",
+            icon: "/storage/favicon/kahoot.png"
+         },
+         khanacademy: {
+            title: "Khan Academy",
+            icon: "/storage/favicon/khanacademy.png"
+         },
+         nearpod: {
+            title: "Nearpod",
+            icon: "/storage/favicon/nearpod.png"
+         },
+         powerschool: {
+            title: "Grades and Attendance",
+            icon: "/storage/favicon/powerschool.png"
+         },
+         prodigy: {
+            title: "Prodigy Math Game",
+            icon: "/storage/favicon/prodigy.png"
+         },
+         wayground: {
+            title: "Wayground",
+            icon: "/storage/favicon/wayground.png"
          }
       };
 
@@ -923,6 +1164,7 @@
       }
 
       function getCursorPreset(value) {
+         if (value === "golden" && !goldenUnlocked()) return "default";
          return cursorPresets[value] ? value : "default";
       }
 
@@ -976,6 +1218,12 @@
       }
 
       cloakPreset.value = localStorage.getItem("cloakPreset") || "default";
+      // popcorn stays hidden until nexus's story on the movies page is finished
+      const popcornOption = themeSelect.querySelector('option[value="popcorn"]');
+      if (popcornOption && localStorage.getItem("moviesEndUnlocked") !== "true") {
+         popcornOption.disabled = true;
+         popcornOption.textContent = "??? (locked)";
+      }
       themeSelect.value = localStorage.getItem("nexusTheme") || window.NEXUS_DEFAULT_THEME || "default";
       const savedCursorSetting = localStorage.getItem("nexusCustomCursor");
       customCursorToggle.checked = savedCursorSetting === null ? true : savedCursorSetting === "true";
@@ -1063,6 +1311,23 @@
          tab.document.close();
       });
 
+      // blob: the same as about:blank, but the new tab's address is a blob: link made from a
+      // little page that holds nexus in a frame (all built in the browser - nothing on a server)
+      const openBlob = document.getElementById("openBlob");
+      if (openBlob) {
+         openBlob.addEventListener("click", function () {
+            const logo = new URL(localStorage.getItem("siteLogo") || "/storage/favicon/googleclassroom.png", location.origin).href;
+            const title = document.title.replace(/[<>&]/g, "");
+            const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + title + '</title>' +
+               '<link rel="icon" href="' + logo + '">' +
+               '<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}' +
+               'iframe{display:block;width:100%;height:100%;border:0}</style></head>' +
+               '<body><iframe src="' + location.origin + '/" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" allowfullscreen></iframe></body></html>';
+            const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+            window.open(url, "_blank");
+         });
+      }
+
       changePanicKey.addEventListener("click", function () {
          panicKeyDisplay.textContent = "press any key...";
          // don't panic on the key you're choosing
@@ -1090,24 +1355,26 @@
          panicUrlDisplay.textContent = url;
       });
 
-      exportData.addEventListener("click", function () {
-         const data = {};
+      const backupStatus = document.getElementById("backupStatus");
 
-         for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
-            data[key] = localStorage.getItem(key);
+      // settings and game saves together (storage/js/backup.js)
+      exportData.addEventListener("click", async function () {
+         exportData.disabled = true;
+         backupStatus.textContent = "making your backup...";
+         try {
+            const data = await window.nexusBackup.create();
+            const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = window.nexusBackup.fileName();
+            link.click();
+            setTimeout(function () { URL.revokeObjectURL(link.href); }, 10000);
+            backupStatus.textContent = "backup saved - " + Object.keys(data.localStorage).length + " settings, " +
+               data.indexedDB.length + " game save" + (data.indexedDB.length === 1 ? "" : "s");
+         } catch (error) {
+            backupStatus.textContent = "couldn't make the backup";
          }
-
-         const blob = new Blob([JSON.stringify(data, null, 2)], {
-            type: "application/json"
-         });
-
-         const link = document.createElement("a");
-         link.href = URL.createObjectURL(blob);
-         link.download = "nexus-data.json";
-         link.click();
-
-         URL.revokeObjectURL(link.href);
+         exportData.disabled = false;
       });
 
       importData.addEventListener("click", function () {
@@ -1123,18 +1390,15 @@
 
          const reader = new FileReader();
 
-         reader.onload = function () {
+         reader.onload = async function () {
+            backupStatus.textContent = "loading your backup...";
             try {
-               const data = JSON.parse(reader.result);
-
-               Object.keys(data).forEach(function (key) {
-                  localStorage.setItem(key, data[key]);
-               });
-
+               await window.nexusBackup.restore(JSON.parse(reader.result));
                location.reload();
             } catch (error) {
-               alert("that file could not be imported.");
+               backupStatus.textContent = "that file couldn't be loaded";
             }
+            importFile.value = "";
          };
 
          reader.readAsText(file);
@@ -1289,9 +1553,9 @@
    <script id="cursor-state-fix-js" src="/storage/js/cursor-state-fix.js"></script>
    <script src="/storage/js/performance.js"></script>
    <script src="/storage/js/low-wifi.js"></script>
-   <script src="/storage/js/storage-usage.js?v=2"></script>
    <script src="/storage/js/update-button.js?v=2"></script>
-   <script src="/storage/js/wisp-servers.js?v=3"></script>
+   <script src="/storage/js/wisp-servers.js?v=6"></script>
+   <script src="/storage/js/uv-servers.js?v=4"></script>
    <script src="/storage/js/search-engine.js"></script>
    <script id="nexus-extra-settings">
       // proxy server, tile size, games start muted, ads (placeholder)
@@ -1330,7 +1594,9 @@
                // a custom server typed into phosphur's settings
                const custom = document.createElement("option");
                custom.value = current;
-               custom.textContent = "custom (" + current.replace(/^wss?:\/\//, "").replace(/\/.*$/, "") + ")";
+               // a backup server from the hidden list is never named
+               custom.textContent = wisp.isBackup && wisp.isBackup(current) ? wisp.backupName :
+                  "custom (" + current.replace(/^wss?:\/\//, "").replace(/\/.*$/, "") + ")";
                wispSelect.appendChild(custom);
             }
 
@@ -1433,6 +1699,65 @@
             });
          }
 
+         // ---------- night mode (storage/js/night-mode.js on the main page) ----------
+         const nightToggle = document.getElementById("nightModeToggle");
+         const nightStatus = document.getElementById("nightModeStatus");
+         const nightStart = document.getElementById("nightStart");
+         const nightEnd = document.getElementById("nightEnd");
+         const nightStrength = document.getElementById("nightStrength");
+         const nightStrengthValue = document.getElementById("nightStrengthValue");
+
+         if (nightToggle && nightStatus && nightStart && nightEnd && nightStrength) {
+            const hourName = function (h) {
+               return h === 0 ? "12am" : h === 12 ? "12pm" : h < 12 ? h + "am" : (h - 12) + "pm";
+            };
+            for (let h = 0; h < 24; h++) {
+               nightStart.appendChild(new Option("from " + hourName(h), String(h)));
+               nightEnd.appendChild(new Option("until " + hourName(h), String(h)));
+            }
+
+            const savedHour = function (key, fallback) {
+               const value = parseInt(read(key), 10);
+               return value >= 0 && value <= 23 ? value : fallback;
+            };
+
+            const showNight = function () {
+               const start = Number(nightStart.value);
+               const end = Number(nightEnd.value);
+               const now = new Date().getHours();
+               const night = start === end || (start < end ? now >= start && now < end : now >= start || now < end);
+               nightStatus.textContent = !nightToggle.checked ? "night mode off"
+                  : start === end ? "on all day"
+                  : night ? "dimmed now"
+                  : hourName(start) + " to " + hourName(end);
+               nightStrengthValue.textContent = nightStrength.value + "%";
+            };
+
+            nightToggle.checked = read("nexusNightMode") === "on";
+            nightStart.value = String(savedHour("nexusNightStart", 23));
+            nightEnd.value = String(savedHour("nexusNightEnd", 5));
+            const strength = parseInt(read("nexusNightStrength"), 10);
+            nightStrength.value = strength >= 10 && strength <= 70 ? strength : 35;
+            showNight();
+
+            nightToggle.addEventListener("change", function () {
+               save("nexusNightMode", nightToggle.checked ? "on" : "off");
+               showNight();
+            });
+            nightStart.addEventListener("change", function () {
+               save("nexusNightStart", nightStart.value);
+               showNight();
+            });
+            nightEnd.addEventListener("change", function () {
+               save("nexusNightEnd", nightEnd.value);
+               showNight();
+            });
+            nightStrength.addEventListener("input", function () {
+               save("nexusNightStrength", nightStrength.value);
+               showNight();
+            });
+         }
+
          // ---------- ads ----------
          // the home page reads this: adsense isn't loaded at all, and any ad already up is hidden
          const adsToggle = document.getElementById("disableAdsToggle");
@@ -1453,7 +1778,43 @@
          }
       }());
    </script>
-   <script src="/storage/js/custom-select.js"></script>
+   <script src="/storage/js/backup.js?v=1"></script>
+   <script id="nexus-more-settings">
+      // controller
+      (function () {
+         function read(key) {
+            try { return localStorage.getItem(key); } catch (error) { return null; }
+         }
+         function save(key, value) {
+            try { localStorage.setItem(key, value); } catch (error) {}
+         }
+         function on(id, type, fn) {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener(type, fn);
+            return el;
+         }
+
+         // ---------- controller ----------
+         const padKeys = on("padKeysToggle", "change", function () { save("nexusControllerKeys", padKeys.checked ? "true" : "false"); });
+         const padSwap = on("padSwapToggle", "change", function () { save("nexusPadSwapAB", padSwap.checked ? "true" : "false"); });
+         const deadValue = document.getElementById("padDeadzoneValue");
+         const dead = on("padDeadzone", "input", function () {
+            deadValue.textContent = dead.value + "%";
+            save("nexusPadDeadzone", String(dead.value / 100));
+         });
+         if (padKeys) padKeys.checked = read("nexusControllerKeys") !== "false";
+         if (padSwap) padSwap.checked = read("nexusPadSwapAB") === "true";
+         if (dead) {
+            const saved = parseFloat(read("nexusPadDeadzone"));
+            dead.value = saved >= 0.1 && saved <= 0.9 ? Math.round(saved * 100) : 50;
+            deadValue.textContent = dead.value + "%";
+         }
+      }());
+   </script>
+   <script src="/storage/js/custom-select.js?v=7"></script>
+   <script src="/storage/js/settings-reorder.js?v=1"></script>
+   <script src="/storage/js/settings-story.js?v=7"></script>
+   <script src="/storage/js/controller-button.js?v=23"></script>
    <script id="nexus-continue-playing">
       // continue playing row on the home page - off by default; the home page updates
       // straight away through the storage event (no reload)
@@ -1534,8 +1895,39 @@
          });
       }());
    </script>
+   <script id="nexus-transport-select">
+      // network transport: how the proxy talks to the wisp server. both run in the browser
+      // (libcurl: /scramjet/vendor/transports/libcurl.js, epoxy: /ultraviolet/epoxy/index.mjs),
+      // so the site stays static. "automatic" keeps each proxy on the one it was built with.
+      // read by phosphur (scramjet/_astro/App...js), uv-servers.js, proxy-url.js and uv-engine.js
+      (function () {
+         const select = document.getElementById("transportSelect");
+         const status = document.getElementById("transportStatus");
+         if (!select || !status) return;
+
+         const notes = {
+            auto: "automatic transport selected",
+            libcurl: "libcurl selected",
+            epoxy: "epoxy selected",
+         };
+
+         let saved = null;
+         try { saved = localStorage.getItem("nexusTransport"); } catch (error) {}
+         select.value = saved === "libcurl" || saved === "epoxy" ? saved : "auto";
+         status.textContent = notes[select.value];
+
+         select.addEventListener("change", function () {
+            try {
+               if (select.value === "auto") localStorage.removeItem("nexusTransport");
+               else localStorage.setItem("nexusTransport", select.value);
+            } catch (error) {}
+            status.textContent = notes[select.value];
+         });
+      })();
+   </script>
    <script id="nexus-proxy-select">
-      // proxy selection - only saves the choice for now, nothing reads it yet
+      // proxy selection: scramjet (phosphur) or ultraviolet. everything that opens the proxy reads
+      // this when it opens (storage/js/proxy-url.js), so a change applies straight away
       (function () {
          const select = document.getElementById("proxySelect");
          const status = document.getElementById("proxySelectStatus");
@@ -1564,7 +1956,18 @@
             if (serverStatus) {
                serverStatus.hidden = ultraviolet;
             }
+
+            // ultraviolet's own server list takes its place
+            const uvServers = document.getElementById("uvServerSelect");
+            if (uvServers) {
+               uvServers.hidden = !ultraviolet;
+               const uvWrapper = uvServers.closest(".nx-select");
+               if (uvWrapper) {
+                  uvWrapper.hidden = !ultraviolet;
+               }
+            }
             status.hidden = !ultraviolet;
+            status.textContent = ultraviolet ? uvStatusText() : "";
 
             try {
                localStorage.setItem("nexusProxy", proxy);
@@ -1590,6 +1993,21 @@
          select.addEventListener("change", function () {
             apply(select.value);
          });
+
+         // ultraviolet server choice
+         const uvSelect = document.getElementById("uvServerSelect");
+
+         function uvStatusText() {
+            return "ultraviolet selected - uses the same wisp server, switches to scramjet if it can't start";
+         }
+
+         if (uvSelect && window.nexusUv) {
+            uvSelect.value = window.nexusUv.current();
+            uvSelect.addEventListener("change", function () {
+               window.nexusUv.use(uvSelect.value);
+               status.textContent = uvStatusText();
+            });
+         }
       }());
    </script>
    <script id="nexus-performance-settings">

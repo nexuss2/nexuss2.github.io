@@ -313,16 +313,12 @@ button {
     cursor: pointer;
     font-size: 0.95rem;
     font-weight: 600;
-    transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+    transition: background 160ms ease, border-color 160ms ease;
 }
 
 button:hover {
     background: rgba(255, 255, 255, 0.075);
     border-color: rgba(255, 255, 255, 0.22);
-}
-
-button:active {
-    transform: scale(0.98);
 }
 
 .switch-row {

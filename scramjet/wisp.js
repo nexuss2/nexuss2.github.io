@@ -4,9 +4,10 @@
    // the list lives in /storage/js/wisp-servers.js (shared with the automatic fallback)
    const WISP_SERVERS = (window.nexusWisp && window.nexusWisp.servers) || [
       { name: "server 1 (default)", url: "wss://truffled.lol/wisp/" },
-      { name: "server 2", url: "wss://phosphur.etcherfx.dev/wisp/" },
+      { name: "server 2", url: "wss://crypto-college.cc/wisp/" },
       { name: "server 3", url: "wss://anura.pro/wisp/" },
-      { name: "server 4", url: "wss://gointospace.app/wisp/" }
+      { name: "server 4", url: "wss://gointospace.app/wisp/" },
+      { name: "server 5", url: "wss://wisp.metallic.eu.org/" }
    ];
 
    const SELECT_ID = "nexus-wisp-preset";
@@ -59,7 +60,11 @@
          return server.url && server.url === url;
       });
 
-      select.value = match >= 0 ? String(match) : "custom";
+      // a backup server from nexus's hidden list: never show its address
+      const backup = match < 0 && window.nexusWisp && window.nexusWisp.isBackup && window.nexusWisp.isBackup(url);
+      select.value = match >= 0 ? String(match) : backup ? "backup" : "custom";
+      const row = input.closest(".inline");
+      if (row) row.style.display = backup ? "none" : "";
    }
 
    function build(input) {
@@ -88,11 +93,19 @@
       custom.textContent = "custom (type below)";
       select.appendChild(custom);
 
+      const backup = document.createElement("option");
+      backup.value = "backup";
+      backup.textContent = (window.nexusWisp && window.nexusWisp.backupName) || "server ???";
+      backup.hidden = true;
+      select.appendChild(backup);
+
       row.parentNode.insertBefore(select, row);
       syncSelect(select, input);
 
       select.addEventListener("change", function () {
          if (select.value === "custom") {
+            row.style.display = "";
+            input.value = "";
             input.focus();
             return;
          }

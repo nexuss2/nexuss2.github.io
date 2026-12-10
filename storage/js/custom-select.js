@@ -3,6 +3,8 @@
 // selected item, hover, chevron) while the real <select> stays in the page, hidden, so all
 // existing settings code keeps working. picking an item sets the real select and fires
 // "change"; code that sets select.value directly (e.g. "reset cloak") updates the label too.
+// <select data-search="search cloaks..."> adds a search box at the top of its list - only the
+// items that match what you type stay in the list.
 (function () {
    const STYLE = `
       .nx-select {
@@ -143,10 +145,52 @@
          font-weight: 700;
       }
 
+      /* locked options (<option disabled>) can be seen but not picked */
+      .nx-select-option:disabled,
+      .nx-select-option:disabled:hover {
+         background: transparent;
+         color: #5a5a5a;
+         cursor: not-allowed;
+      }
+
       /* settings.css shrinks every button on click - not these */
       .nx-select-button:active,
       .nx-select-option:active {
          transform: none;
+      }
+
+      .nx-select-search {
+         position: sticky;
+         top: -6px;
+         z-index: 1;
+         display: block;
+         width: 100%;
+         height: 36px;
+         margin: -6px 0 6px;
+         padding: 0 12px;
+         border: 1px solid #2a2a2a;
+         border-radius: 8px;
+         outline: none;
+         background: #0d0d0d;
+         color: #f2f2f2;
+         font: inherit;
+         font-size: 0.9rem;
+         box-sizing: border-box;
+      }
+
+      .nx-select-search:focus {
+         border-color: #444;
+      }
+
+      .nx-select-option[hidden],
+      .nx-select-empty[hidden] {
+         display: none;
+      }
+
+      .nx-select-empty {
+         padding: 10px 12px;
+         color: #6a6a6a;
+         font-size: 0.88rem;
       }
 
       .nx-select-panel::-webkit-scrollbar {
@@ -229,14 +273,56 @@
       select.parentNode.insertBefore(wrap, select);
       wrap.append(select, button, panel);
 
+      // optional search box (data-search), above the list
+      let search = null;
+      let empty = null;
+      if (select.dataset.search !== undefined) {
+         search = document.createElement("input");
+         search.type = "text";
+         search.className = "nx-select-search";
+         search.placeholder = select.dataset.search || "search...";
+         search.setAttribute("aria-label", search.placeholder);
+         search.autocomplete = "off";
+         search.spellcheck = false;
+         panel.appendChild(search);
+      }
+      const list = document.createElement("div");
+      panel.appendChild(list);
+      if (search) {
+         empty = document.createElement("div");
+         empty.className = "nx-select-empty";
+         empty.textContent = "nothing found";
+         empty.hidden = true;
+         panel.appendChild(empty);
+      }
+
       let activeIndex = -1;
 
       function options() {
-         return Array.from(panel.children);
+         return Array.from(list.children);
+      }
+
+      // only the items that match the search (all of them without one)
+      function shown(i) {
+         const item = options()[i];
+         return !!item && !item.hidden && !item.disabled;
+      }
+
+      function filter() {
+         const query = search.value.trim().toLowerCase();
+         let first = -1;
+         options().forEach(function (item, i) {
+            const match = !query || item.textContent.toLowerCase().indexOf(query) !== -1;
+            item.hidden = !match;
+            if (match && first === -1 && !item.disabled) first = i;
+         });
+         empty.hidden = first !== -1;
+         if (first !== -1) setActive(first);
+         else activeIndex = -1;
       }
 
       function buildOptions() {
-         panel.innerHTML = "";
+         list.innerHTML = "";
 
          Array.from(select.options).forEach(function (opt, index) {
             const item = document.createElement("button");
@@ -256,10 +342,15 @@
             const text = document.createElement("span");
             text.textContent = opt.textContent;
             item.appendChild(text);
-            item.addEventListener("click", function () {
+            if (opt.disabled) {
+               item.disabled = true;
+               item.setAttribute("aria-disabled", "true");
+            }
+            item.addEventListener("click", function (event) {
+               event.stopPropagation();
                pick(index);
             });
-            panel.appendChild(item);
+            list.appendChild(item);
          });
       }
 
@@ -282,8 +373,15 @@
          });
       }
 
-      function setActive(index) {
+      function setActive(index, step) {
          const items = options();
+         // arrow keys skip items hidden by the search
+         if (step) {
+            let i = index;
+            while (i >= 0 && i < items.length && !shown(i)) i += step;
+            if (i < 0 || i >= items.length) return;
+            index = i;
+         }
          activeIndex = Math.max(0, Math.min(items.length - 1, index));
          items.forEach(function (item, i) {
             item.classList.toggle("is-active", i === activeIndex);
@@ -294,6 +392,10 @@
       }
 
       function pick(index) {
+         // locked options can't be picked (click or keyboard)
+         if (select.options[index] && select.options[index].disabled) {
+            return;
+         }
          const changed = indexDescriptor.get.call(select) !== index;
          indexDescriptor.set.call(select, index);
          sync();
@@ -316,8 +418,13 @@
 
          wrap.classList.add("is-open");
          button.setAttribute("aria-expanded", "true");
+         if (search) {
+            search.value = "";
+            filter();
+         }
          setActive(indexDescriptor.get.call(select));
          openSelect = { close: close };
+         if (search) search.focus({ preventScroll: true });
       }
 
       function close() {
@@ -352,9 +459,12 @@
             if (!isOpen) {
                open();
             } else {
-               setActive(activeIndex + (event.key === "ArrowDown" ? 1 : -1));
+               const step = event.key === "ArrowDown" ? 1 : -1;
+               setActive(activeIndex + step, step);
             }
-         } else if ((event.key === "Enter" || event.key === " ") && isOpen && activeIndex >= 0) {
+         } else if (event.key === " " && event.target === search) {
+            // typing a space in the search box
+         } else if ((event.key === "Enter" || event.key === " ") && isOpen && activeIndex >= 0 && shown(activeIndex)) {
             event.preventDefault();
             pick(activeIndex);
          }
@@ -384,6 +494,17 @@
       });
 
       select.addEventListener("change", sync);
+
+      if (search) {
+         search.addEventListener("input", filter);
+         // typing in the search isn't changing a setting - keep it from looking like one
+         ["input", "change"].forEach(function (type) {
+            search.addEventListener(type, function (event) { event.stopPropagation(); });
+         });
+         search.addEventListener("click", function (event) {
+            event.stopPropagation();
+         });
+      }
 
       buildOptions();
       sync();

@@ -23,9 +23,11 @@
          await Promise.all(names.map((name) => caches.delete(name).catch(() => {})));
       }
 
-      // indexeddb (scramjet, games' save-less caches)
+      // indexeddb - only the proxy's own (phosphur, scramjet, ultraviolet, libcurl). everything
+      // else is game saves (unity, emscripten and most web games keep them here), so it stays
       if (indexedDB.databases) {
-         const databases = await indexedDB.databases().catch(() => []);
+         const PROXY_DB = /phosphur|scramjet|^__op$|ultraviolet|^uv|libcurl|epoxy|bare-?mux/i;
+         const databases = (await indexedDB.databases().catch(() => [])).filter((db) => db.name && PROXY_DB.test(db.name));
          await Promise.all(databases.map((db) => new Promise((resolve) => {
             const request = indexedDB.deleteDatabase(db.name);
             request.onsuccess = request.onerror = request.onblocked = resolve;
@@ -51,7 +53,9 @@
       } catch (error) {}
 
       // make the browser fetch fresh copies of this page's files before reloading
-      const urls = [location.href];
+      // plus the proxy's own files, which this page doesn't load itself
+      const urls = [location.href, "/scramjet/index.html", "/scramjet/uv-engine.js", "/scramjet/embed-loader.js",
+         "/storage/js/proxy-url.js", "/storage/js/wisp-servers.js", "/ultraviolet/uv/uv.config.js"];
       document.querySelectorAll("link[rel=stylesheet][href], script[src]").forEach((el) => {
          const url = new URL(el.getAttribute("href") || el.getAttribute("src"), location.href);
          if (url.origin === location.origin) urls.push(url.href);

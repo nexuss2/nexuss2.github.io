@@ -6,7 +6,7 @@
    }
 
    const SLOW_AFTER = 15000;
-   const PROXY_FRAME = /\/~\/sje?\//;
+   const PROXY_FRAME = /\/~\/sje?\/|\/ultraviolet\/service\//;
 
    // the page being opened is in the hash: index.html?embed=1#https://...
    let target = location.hash.slice(1);

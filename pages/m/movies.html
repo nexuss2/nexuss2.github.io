@@ -1,63 +1,464 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+   <script src="/storage/js/auto-update.js?v=2"></script>
+   <script src="/storage/js/panic-key.js?v=1"></script>
    <script>
       const theme = localStorage.getItem("nexusTheme") || "default";
 
       document.documentElement.classList.add("theme-" + theme);
 
-      if (theme === "minecraft") {
-         document.documentElement.classList.add("minecraft-theme");
-      }
-
       if (window.self !== window.top) {
          document.documentElement.classList.add("in-frame");
       }
    </script>
-
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <meta http-equiv="X-UA-Compatible" content="ie=edge">
-
-   <title>popular movies</title>
+   <title>Media Studies - Classroom</title>
+   <link rel="icon" href="/storage/images/googleclassroom.png" type="image/png">
    <link rel="stylesheet" href="/storage/css/fonts.css">
+   <link rel="stylesheet" href="/storage/css/anotherstyle.css">
+   <link rel="stylesheet" href="/storage/css/style.css">
+   <link rel="stylesheet" href="/storage/css/background.css">
+   <link rel="stylesheet" href="/storage/css/override.css?v=5">
+   <link href="/storage/css/cursor.css" rel="stylesheet">
+   <script src="/storage/js/cursor.js"></script>
+   <script src="/storage/themes/particles/theme.js?v=24"></script>
+   <script src="/storage/js/translate.js?v=2"></script>
 
-   <link rel="icon" href="/favicon.ico" type="image/x-icon">
-   <link rel="stylesheet" href="./styles.css">
-     <link href="/storage/css/cursor.css" rel="stylesheet">
+   <style>
+      .wip {
+         min-height: calc(100vh - 160px);
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         justify-content: center;
+         text-align: center;
+         padding: 0 20px;
+      }
 
-  <script src="/storage/js/cursor.js"></script>
+      .wip p {
+         margin: 0;
+         max-width: 420px;
+         color: rgba(255, 255, 255, 0.7);
+         font-family: "Poppins", Arial, sans-serif;
+         font-size: 16px;
+         line-height: 1.5;
+      }
+   </style>
 </head>
+<body>
 
-<body class="movies-ui">
-
-   <main>
-      <h1>movies</h1>
-      <div class="movie-tabs">
-         <a href="./index.html">search</a>
-         <a href="./movies.html" aria-current="page">popular movies</a>
+   <div class="navbar">
+      <div class="left-side">
+         <a href="/"></a>
       </div>
+      <div class="right-side">
+         <script type="text/javascript" src="/storage/js/nav.js"></script>
+      </div>
+   </div>
 
-      <div class="results"></div>
-
-      <button id="next-page" type="button">next page</button>
+   <main class="wip">
+      <div class="game-title">movies</div>
+      <div class="games-title">movies are being worked on</div>
+      <p>back in a few weeks - check the discord for updates</p>
+      <p class="wip-hint">try leaving and coming back</p>
+      <style>
+         .wip .wip-hint { margin-top: 28px; font-size: 0.8rem; color: rgba(255, 255, 255, 0.25); }
+      </style>
    </main>
 
-   <script src="./popular.js"></script>
-
    <script>
-      if (
-         localStorage.getItem("nexusTheme") === "minecraft" &&
-         window.self === window.top
-      ) {
-         const script = document.createElement("script");
-         script.type = "module";
-         script.src = "/storage/themes/minecraft/theme.js";
-         document.body.appendChild(script);
-      }
+      // go somewhere else on the navbar and come back - it notices
+      (function () {
+         const subtitle = document.querySelector(".games-title");
+         // nexus's story, one line per return. the last line repeats after that.
+         // it ends with the popcorn wallpaper (settings > themes > popcorn) being unlocked
+         const lines = [
+            "too early. it's still not done",
+            "back already?",
+            "i just look after this page. i don't make the movies",
+            "the guy who makes them says 'soon'. he's said 'soon' about forty times",
+            "i've started counting",
+            "no, you can't go in. there's nothing in there yet anyway",
+            "ok there's a projector. and a desk. and a very old chair",
+            "that's it. that's the tour",
+            "stop looking at me like that",
+            "do you not have games to play? there's like 140 of them",
+            "ok. you're one of those",
+            "the ones who come back",
+            "fine. i'll tell you things. one thing per visit",
+            "go away and come back. that's how it works",
+            "...",
+            "you came back",
+
+            // nexus
+            "nobody usually comes back this many times",
+            "the last person who did was a search engine bot",
+            "it didn't say much",
+            "do i have a name? funny you ask",
+            "the site's called nexus. so i guess i'm nexus too",
+            "no wait. that's confusing",
+            "...actually it's fine. call me nexus",
+            "nexus. guardian of the movies page",
+            "guardian of nothing, technically",
+            "i'm putting it on my business card anyway",
+
+            // the other pages
+            "you want to know what the other pages are like?",
+            "the games page is loud. so many games. always beeping",
+            "the apps page is very organised. it alphabetises everything",
+            "the settings page thinks it runs the place",
+            "it kind of does. don't tell it i said that",
+            "the music page is my neighbour",
+            "it plays songs through the wall all day",
+            "30 seconds of every song. never the whole thing",
+            "it's driving me a bit mad",
+            "and the 404 page lives at the end of the hall",
+            "nice guy. always lost",
+            "that was a joke. you're allowed to laugh",
+
+            // the projector
+            "ok, something happened",
+            "i tried the projector. you know. to check it works",
+            "it made a noise like a hairdryer",
+            "then a light came on",
+            "then the light went off",
+            "then it showed one frame. just one",
+            "it was a picture of a bowl of popcorn",
+            "i don't know which movie that's from",
+            "i've been staring at it all night",
+            "it's a very good bowl of popcorn",
+            "the projector's stuck on it now",
+            "i've tried turning it off and on again",
+            "it shows the popcorn harder",
+            "i'm starting to think the projector is hungry",
+            "is that something projectors do?",
+            "don't answer. i'll find out myself",
+
+            // the machine
+            "i found something behind the projector",
+            "a popcorn machine",
+            "a real one. red, with the little glass box on top",
+            "it has a sticker on it that says 'do not turn on'",
+            "so obviously i'm not going to turn it on",
+            "i'm just looking at it",
+            "it has a very nice button",
+            "big. round. red",
+            "i'm still not pressing it",
+            "the sticker is a bit peeled off actually",
+            "now it says 'do not turn'",
+            "i'm not turning it. i'm pressing it. different thing",
+            "...",
+            "ok i pressed it",
+            "nothing happened",
+            "good. that's fine. nothing happened",
+            "i'm going to sit down now",
+
+            // the noise
+            "remember the popcorn machine?",
+            "it's making a noise",
+            "a little 'pop'",
+            "then a bit later, another 'pop'",
+            "it's been popping since your last visit",
+            "slowly. like it's thinking about it",
+            "the glass box is a quarter full",
+            "now half full",
+            "i put the 'coming soon' sign in front of it so nobody sees",
+            "if anyone asks, the noise is the music page",
+
+            "the box is full",
+            "the box is very full",
+            "the lid is open now",
+            "it didn't open on its own. it got pushed",
+            "by popcorn",
+            "there's popcorn on the desk",
+            "there's popcorn on the chair",
+            "there's popcorn on me. i'm a webpage. how",
+            "i've tried unplugging it",
+            "it isn't plugged in",
+            "i don't want to talk about that",
+
+            // the power cut
+            "the lights went out",
+            "the whole movies page. pitch black",
+            "the machine's still going. i can hear it",
+            "pop. pop. pop",
+            "the music page knocked on the wall to ask what the noise was",
+            "i said it was a movie",
+            "it said 'what movie'",
+            "i said 'coming soon'",
+            "it didn't knock again",
+            "it's very dark in here. are you still there?",
+            "...yeah. i can tell you're there. the page loaded",
+            "that's nice actually. thanks",
+
+            "the lights are back",
+            "the settings page fixed them. i owe it one now",
+            "it's going to be unbearable about this",
+            "the popcorn didn't stop while the lights were off",
+            "it's up to my knees",
+            "i don't have knees. it's up to where my knees would be",
+            "the 'coming soon' sign is completely buried",
+            "honestly? improvement",
+
+            // up
+            "something weird is happening",
+            "the popcorn isn't just coming out of the machine anymore",
+            "it's coming from the ceiling",
+            "slowly. drifting down",
+            "like snow. but buttery",
+            "i looked up and there's a hole in the ceiling",
+            "it goes all the way up to the top of the site",
+            "to the background",
+            "the popcorn is falling from the background",
+            "i didn't know the background could do that",
+            "i don't think the background knew either",
+
+            "it's kind of pretty, actually",
+            "i turned the projector towards it",
+            "now there's popcorn on the screen and popcorn in the air",
+            "the projector seems happy",
+            "i think this is what it wanted the whole time",
+            "it wasn't hungry. it just wanted to watch popcorn",
+            "relatable",
+
+            // the movie guy
+            "the movie guy came in",
+            "he stood in the doorway for a long time",
+            "he said 'what happened'",
+            "i said 'i didn't turn it on'",
+            "technically true. i pressed it",
+            "he looked at the ceiling",
+            "he looked at the projector",
+            "he looked at me",
+            "then he sat down in the popcorn and laughed",
+            "i've never heard him laugh before",
+            "he said this is the best thing that's happened on this page",
+            "he said he's been stuck on the movies for ages",
+            "the code kept breaking. he got tired of it",
+            "he said 'maybe i'll start again. properly this time'",
+            "a fresh start. no broken buttons",
+            "he asked how long i've been guarding the page",
+            "i said 'since you said soon'",
+            "he said sorry",
+            "i didn't know webpages could get apologised to",
+            "it was nice",
+
+            // the cinema
+            "he's working on the movies again",
+            "every time you leave, he types a bit more",
+            "he lets me watch. i don't understand any of it",
+            "he said there's going to be a search bar that actually finds things",
+            "and posters. real ones",
+            "and seats. i asked for a comfy one. for you",
+            "he wrote it on a sticky note. so it's official",
+            "he also cleaned up some of the popcorn",
+            "not the ceiling though. he said leave that",
+            "he said 'every cinema needs a bit of magic'",
+            "i think he was talking about the popcorn",
+            "or maybe me. probably the popcorn",
+
+            "i asked him if the machine will ever stop",
+            "he said 'probably not'",
+            "he said he's getting a second one",
+            "i asked him not to",
+            "he's getting a second one",
+
+            // the gift
+            "ok. i have something for you",
+            "you kept coming back. even when it was just a sign",
+            "so i asked the settings page for a favour",
+            "it still owes me one for the lights. well. i owe it. we're working it out",
+            "it said it can put the popcorn on your background",
+            "the falling kind. from the ceiling",
+            "so wherever you go on nexus, it'll be falling for you too",
+            "you can turn it on in settings, under themes",
+            "it's called popcorn. obviously",
+            "it'll be there after this. i promise",
+
+            // the ending
+            "so... i guess we're friends now. you and me",
+            "you, me, the popcorn machine, and the 404 page",
+            "when the movies are done, i won't be guarding anything",
+            "i'll miss this a bit, honestly",
+            "promise you'll still visit when the movies are here?",
+            "you don't have to answer. i know you will. you always come back",
+            "ok. go. play something. i've got a ceiling to look at",
+            "thanks for keeping me company",
+            "see you next time",
+            "- nexus",
+         ];
+         let visits = 0;
+         let recent = null;
+
+         try {
+            visits = Number(localStorage.getItem("moviesVisits")) || 0;
+            recent = JSON.parse(localStorage.getItem("nexusRecentlyPlayed") || "[]")[0];
+         } catch (error) {
+            return;
+         }
+
+         // "no" - nexus sends you to the games page
+         function takeYouToGames() {
+            try {
+               if (window.parent !== window && window.frameElement) {
+                  const link = window.parent.document.querySelector('.nexus-nav a[href*="pages/g.html"]');
+                  if (link) {
+                     link.click();
+                     return;
+                  }
+               }
+            } catch (error) {}
+            location.href = "/pages/g.html";
+         }
+
+         // the popup for finishing the story: just the image (storage/images/unlocked.png), top right
+         function showUnlocked() {
+            const toast = document.createElement("img");
+            toast.src = "/storage/images/unlocked.png";
+            toast.alt = "";
+            toast.onerror = function () { toast.style.visibility = "hidden"; }; // no image yet: nothing shows
+            toast.style.cssText = "position:fixed;top:10px;right:10px;z-index:1000;max-width:min(360px,calc(100vw - 20px));" +
+               "image-rendering:pixelated;transform:translateX(calc(100% + 40px));transition:transform .45s ease;";
+            document.body.appendChild(toast);
+
+            requestAnimationFrame(function () {
+               requestAnimationFrame(function () { toast.style.transform = "translateX(0)"; });
+            });
+            setTimeout(function () {
+               toast.style.transform = "translateX(calc(100% + 40px))";
+               setTimeout(function () { toast.remove(); }, 500);
+            }, 5000);
+
+            // the browser might block sound until you've clicked the page - then it plays on a click while the popup is up
+            const sound = new Audio("/storage/mp3/unlocked.wav");
+            sound.volume = 0.6;
+            sound.play().catch(function () {
+               document.addEventListener("pointerdown", function () { if (toast.isConnected) sound.play().catch(function () {}); }, { once: true });
+            });
+         }
+
+         function showCounter(step) {
+            if (step < 1) return;
+            // how far into the story you are - the total stays hidden until the end
+            const counter = document.createElement("div");
+            counter.textContent = step + " / " + (step >= lines.length ? lines.length : "???");
+            counter.style.cssText = "position:fixed;right:18px;bottom:14px;color:rgba(255,255,255,0.35);font:13px Poppins,Arial,sans-serif;";
+            document.body.appendChild(counter);
+
+            // start the story again
+            const reset = document.createElement("button");
+            reset.type = "button";
+            reset.textContent = "reset";
+            reset.style.cssText = "position:fixed;right:18px;bottom:34px;padding:0;border:0;background:none;color:rgba(255,255,255,0.3);font:12px Poppins,Arial,sans-serif;cursor:pointer;";
+            reset.addEventListener("mouseenter", function () { reset.style.color = "rgba(255,255,255,0.7)"; });
+            reset.addEventListener("mouseleave", function () { reset.style.color = "rgba(255,255,255,0.3)"; });
+            reset.addEventListener("click", function () {
+               localStorage.removeItem("moviesVisits");
+               localStorage.removeItem("moviesAskedAbout");
+               localStorage.removeItem("moviesEndUnlocked");
+               location.reload();
+            });
+            document.body.appendChild(reset);
+         }
+
+         // once ever: nexus asks about your last game instead of the next story line.
+         // the story doesn't move on, so the next visit carries on where it was
+         if (visits > 0 && recent && recent.title && !localStorage.getItem("moviesAskedAbout")) {
+            localStorage.setItem("moviesAskedAbout", "true");
+            subtitle.textContent = "how was " + recent.title + "?";
+            showCounter(Math.min(visits - 1, lines.length));
+            return;
+         }
+
+         // changed the theme since last time? nexus notices (story doesn't move on)
+         const themeNow = localStorage.getItem("nexusTheme") || "default";
+         const themeBefore = localStorage.getItem("moviesLastTheme");
+         localStorage.setItem("moviesLastTheme", themeNow);
+         if (visits > 0 && themeBefore && themeBefore !== themeNow) {
+            subtitle.textContent = "oh you changed the theme. it's nice";
+            showCounter(Math.min(visits - 1, lines.length));
+            return;
+         }
+
+         localStorage.setItem("moviesVisits", visits + 1);
+
+         if (visits > 0) {
+            subtitle.textContent = lines[Math.min(visits - 1, lines.length - 1)];
+            showCounter(Math.min(visits, lines.length));
+
+            // reached the end of the story for the first time
+            if (visits >= lines.length && !localStorage.getItem("moviesEndUnlocked")) {
+               localStorage.setItem("moviesEndUnlocked", "true");
+               showUnlocked();
+            }
+
+            // you get to answer this one
+            if (subtitle.textContent.startsWith("do you not have games to play?")) {
+               const answers = {
+                  yes: "then go play them. i'll still be here",
+                  no: "...there's literally a whole page of them. go look",
+               };
+               const row = document.createElement("div");
+               row.style.cssText = "display:flex;gap:12px;margin-top:22px;";
+               Object.keys(answers).forEach(function (answer) {
+                  const button = document.createElement("button");
+                  button.type = "button";
+                  button.textContent = answer;
+                  button.style.cssText = "min-width:84px;padding:9px 0;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.05);color:#fff;font:500 15px Poppins,Arial,sans-serif;cursor:pointer;";
+                  button.addEventListener("click", function () {
+                     subtitle.textContent = answers[answer];
+                     row.remove();
+                     setTimeout(takeYouToGames, 1200);
+                  });
+                  row.appendChild(button);
+               });
+               // under the small note, with room to breathe
+               (document.querySelector(".wip p") || subtitle).after(row);
+            }
+         }
+      })();
    </script>
 
-</body>
+   <script>
+      // poke nexus's line and he says something back, then goes back to what he was saying
+      (function () {
+         const subtitle = document.querySelector(".games-title");
+         const replies = [
+            "don't poke me",
+            "that tickles",
+            "hey",
+            "i'm working here",
+            "do you click everything you see?",
+            "stop that",
+            "ow",
+            "very funny",
+            "i will tell the movie guy",
+            "...",
+         ];
+         let original = null;
+         let timer = null;
+         let last = -1;
 
+         subtitle.style.cursor = "pointer";
+         subtitle.addEventListener("click", function () {
+            if (original === null) original = subtitle.textContent;
+            let pick;
+            do {
+               pick = Math.floor(Math.random() * replies.length);
+            } while (pick === last && replies.length > 1);
+            last = pick;
+            subtitle.textContent = replies[pick];
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+               subtitle.textContent = original;
+               original = null;
+            }, 2000);
+         });
+      })();
+   </script>
+
+   <script type="text/javascript" src="/storage/js/settings.js"></script>
+</body>
 </html>

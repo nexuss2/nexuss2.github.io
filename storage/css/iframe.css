@@ -16,31 +16,70 @@ body {
    box-sizing: border-box;
 }
 
+/* the player fills the screen down to just above nexus's nav bar (88px tall from the bottom) */
 .frame-page {
    width: 100vw;
    height: 100vh;
-   padding: 0 24px 84px;
+   padding: 20px 24px 104px;
    display: flex;
-   align-items: center;
    justify-content: center;
 }
 
 .game-panel {
-   width: min(1440px, calc(100vw - 48px));
-   height: min(790px, calc(100vh - 120px));
+   width: min(1440px, 100%);
+   height: 100%;
    display: flex;
    flex-direction: column;
-   transform: translateY(34px);
+}
+
+/* the bar on top of the game: its name and icon on the left, the buttons on the right */
+.player-bar {
+   height: 50px;
+   flex-shrink: 0;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 14px;
+   padding: 0 9px 0 16px;
+   background: #101010;
+   border: 1px solid #1f1f1f;
+   border-bottom: 0;
+   border-radius: 18px 18px 0 0;
+}
+
+.player-title {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   min-width: 26px;
+}
+
+.player-icon {
+   width: 26px;
+   height: 26px;
+   flex-shrink: 0;
+   border-radius: 7px;
+   object-fit: cover;
+}
+
+.player-name {
+   overflow: hidden;
+   white-space: nowrap;
+   text-overflow: ellipsis;
+   font-size: 0.95rem;
+   font-weight: 700;
+   color: #f2f2f2;
 }
 
 .game-shell {
    width: 100%;
    flex: 1;
    min-height: 0;
-   border-radius: 26px;
+   border-radius: 0 0 18px 18px;
    overflow: hidden;
    background: transparent;
-   border: 0;
+   border: 1px solid #1f1f1f;
+   border-top: 0;
    box-shadow: none;
 }
 
@@ -52,30 +91,34 @@ body {
    background: #111;
 }
 
+/* too many buttons for a small screen: the row scrolls sideways */
 .frame-controls {
-   height: 48px;
-   margin-top: 10px;
-   padding-left: 12px;
    display: flex;
    align-items: center;
-   gap: 9px;
-   flex-shrink: 0;
+   gap: 6px;
+   min-width: 0;
+   overflow-x: auto;
+   scrollbar-width: none;
+}
+
+.frame-controls::-webkit-scrollbar {
+   display: none;
 }
 
 .frame-controls button {
-   width: 42px;
-   height: 42px;
+   width: 34px;
+   height: 34px;
+   flex-shrink: 0;
    padding: 0;
-   border: 1px solid rgba(255, 255, 255, 0.08);
-   border-radius: 14px;
-   background: rgba(22, 22, 25, 0.76);
+   border: 1px solid #262626;
+   border-radius: 10px;
+   background: #161616;
    color: rgba(255, 255, 255, 0.82);
    cursor: pointer;
    display: inline-flex;
    align-items: center;
    justify-content: center;
-   font-size: 1rem;
-   backdrop-filter: blur(10px);
+   font-size: 0.9rem;
    transition:
       background 150ms ease,
       border-color 150ms ease,
@@ -121,30 +164,135 @@ body {
    height: 0;
 }
 
+/* short screens (chromebooks): less space above */
+@media (max-height: 700px) {
+   .frame-page {
+      padding-top: 12px;
+   }
+}
+
 @media (max-width: 760px) {
    .frame-page {
-      padding: 0 12px 82px;
+      padding: 10px 10px 104px;
    }
 
-   .game-panel {
-      width: 100%;
-      height: calc(100vh - 130px);
-      transform: translateY(24px);
+   .player-bar {
+      height: 46px;
+      padding: 0 7px 0 12px;
+      border-radius: 14px 14px 0 0;
    }
 
    .game-shell {
-      border-radius: 20px;
+      border-radius: 0 0 14px 14px;
    }
 
-   .frame-controls {
-      height: 46px;
-      margin-top: 8px;
-      padding-left: 4px;
+   .player-name {
+      font-size: 0.88rem;
    }
 
    .frame-controls button {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
    }
+}
+
+/* phones: the game's name makes room for the buttons */
+@media (max-width: 480px) {
+   .player-name {
+      display: none;
+   }
+}
+
+/* player bar buttons (like truffled): square filled buttons, one panel with the game */
+.player-bar {
+   height: 50px;
+   padding: 0 8px 0 16px;
+}
+
+.frame-controls {
+   gap: 8px;
+}
+
+.frame-controls button {
+   width: 34px;
+   height: 34px;
+   border: 0;
+   border-radius: 6px;
+   background: #1c1c1c;
+   color: #ffffff;
+   font-size: 0.9rem;
+}
+
+.frame-controls button:hover {
+   background: #262626;
+   border: 0;
+}
+
+@media (max-width: 760px) {
+   .player-bar {
+      height: 46px;
+   }
+
+   .frame-controls button {
+      width: 32px;
+      height: 32px;
+   }
+}
+
+/* loading screen shown until the game has loaded */
+.game-shell {
+   position: relative;
+}
+
+.game-loading {
+   position: absolute;
+   inset: 0;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   gap: 12px;
+   background: #111;
+   color: rgba(255, 255, 255, 0.6);
+   font-size: 0.95rem;
+   font-weight: 600;
+   pointer-events: none;
+}
+
+.game-loading[hidden] {
+   display: none;
+}
+
+.game-spinner {
+   width: 24px;
+   height: 24px;
+   border: 2px solid rgba(255, 255, 255, 0.15);
+   border-top-color: rgba(255, 255, 255, 0.8);
+   border-radius: 50%;
+   animation: game-spin 0.8s linear infinite;
+}
+
+@keyframes game-spin {
+   to {
+      transform: rotate(360deg);
+   }
+}
+
+/* same order as truffled: fullscreen, reload, sound, new tab, download, replay, controller, then report */
+#fullscreen-button { order: 1; }
+#reload-button { order: 2; }
+#mute-button { order: 3; }
+#blank-button { order: 4; }
+#downloads-button { order: 5; }
+#replay-button { order: 6; }
+#controller-button { order: 7; }
+#report-button { order: 8; }
+
+.game-loading {
+   transition: opacity 400ms ease;
+}
+
+.game-loading.is-done {
+   opacity: 0;
 }

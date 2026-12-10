@@ -24,6 +24,7 @@
       <link href="/storage/css/cursor.css" rel="stylesheet">
 
   <script src="/storage/js/cursor.js"></script>
+   <script src="/storage/js/proxy-url.js?v=7"></script>
   </head>
   <body class="movies-ui">
     <nav>
@@ -71,7 +72,9 @@
           iframe.title = "Movie player";
           iframe.allow = "autoplay; fullscreen";
           iframe.allowFullscreen = true;
-          iframe.src = "/scramjet/index.html?embed=1#" + encodeURIComponent(movieUrl(tmdbId));
+          iframe.src = window.nexusProxyUrl
+             ? window.nexusProxyUrl(movieUrl(tmdbId), { embed: true })
+             : "/scramjet/index.html?embed=1#" + encodeURIComponent(movieUrl(tmdbId));
 
           playerContainer.innerHTML = "";
           playerContainer.appendChild(iframe);
