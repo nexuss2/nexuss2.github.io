@@ -739,7 +739,7 @@
    }
 
    function isPerf() {
-      return read("nexusPerformanceMode") === "true";
+      return read("nexusPerformanceMode") === "true" || !!read("nexusWallpaper");
    }
 
    function addStyle() {
@@ -1012,7 +1012,7 @@
    }
 
    window.addEventListener("storage", function (event) {
-      if (event.key === "nexusTheme" || event.key === "nexusPerformanceMode" || event.key === "nexusSeasonalTheme") {
+      if (event.key === "nexusTheme" || event.key === "nexusPerformanceMode" || event.key === "nexusSeasonalTheme" || event.key === "nexusWallpaper") {
          apply();
       }
 

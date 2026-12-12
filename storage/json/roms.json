@@ -1,13 +1,13 @@
 [
   {
     "title": "Load ROM",
-    "img": "images/loadrom.png",
+    "img": "images/loadrom.webp",
     "alt": "(A) Load ROM",
     "url": "/pages/iframe.html?url=/pages/roms/load-rom/"
   },
   {
     "title": "Mario Kart DS",
-    "img": "images/mariokartds.jpg",
+    "img": "images/mariokartds.webp",
     "alt": "(DS) Mario Kart DS",
     "url": "/pages/iframe.html?url=/pages/roms/mariokart-ds/"
   },
@@ -19,13 +19,13 @@
   },
   {
     "title": "Mario Party DS",
-    "img": "images/marioparty.png",
+    "img": "images/marioparty.webp",
     "alt": "(DS) Mario Party DS",
     "url": "/pages/iframe.html?url=/pages/roms/marioparty/"
   },
   {
     "title": "Mario Kart 64",
-    "img": "images/mk64.jpg",
+    "img": "images/mk64.webp",
     "alt": "(N64) Mario Kart 64",
     "url": "/pages/iframe.html?url=/pages/roms/mariokart64/"
   },
@@ -37,55 +37,55 @@
   },
   {
     "title": "Super Smash Bros.",
-    "img": "images/smashbros.jpg",
+    "img": "images/smashbros.webp",
     "alt": "(N64) Super Smash Bros.",
     "url": "/pages/iframe.html?url=/pages/roms/supersmashbros/"
   },
   {
     "title": "Sonic Advance",
-    "img": "images/sonicadv.png",
+    "img": "images/sonicadv.webp",
     "alt": "(GBA) Sonic Advance",
     "url": "/pages/iframe.html?url=/pages/roms/sonic-adv/"
   },
   {
     "title": "Kirby & The Amazing Mirror",
-    "img": "images/amazingmirror.png",
+    "img": "images/amazingmirror.webp",
     "alt": "(GBA) Kirby & The Amazing Mirror",
     "url": "/pages/iframe.html?url=/pages/roms/amazing-mirror/"
   },
   {
     "title": "Paper Mario 64",
-    "img": "images/pm64.png",
+    "img": "images/pm64.webp",
     "alt": "(N64) Paper Mario 64",
     "url": "/pages/iframe.html?url=/pages/roms/papermario-64/"
   },
   {
     "title": "Super Mario Bros.",
-    "img": "images/smbnes.png",
+    "img": "images/smbnes.webp",
     "alt": "(NES) Super Mario Bros",
     "url": "/pages/iframe.html?url=/pages/roms/supermariobros/"
   },
   {
     "title": "Super Mario World",
-    "img": "images/smw.png",
+    "img": "images/smw.webp",
     "alt": "(SNES) Super Mario World",
     "url": "/pages/iframe.html?url=/pages/roms/super-mario-world/"
   },
   {
     "title": "Super Mario Bros. 3",
-    "img": "images/smb3.jpg",
+    "img": "images/smb3.webp",
     "alt": "(NES) Super Mario Bros. 3",
     "url": "/pages/iframe.html?url=/pages/roms/supermariobros3/"
   },
   {
     "title": "Super Mario 64",
-    "img": "images/sm64.png",
+    "img": "images/sm64.webp",
     "alt": "(N64) Super Mario 64",
     "url": "/pages/iframe.html?url=/pages/roms/supermario-64/"
   },
   {
     "title": "New Super Mario Bros.",
-    "img": "images/new-smb.png",
+    "img": "images/new-smb.webp",
     "alt": "(DS) New Super Mario Bros.",
     "url": "/pages/iframe.html?url=/pages/roms/new-smb/"
   }

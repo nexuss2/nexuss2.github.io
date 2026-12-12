@@ -101,7 +101,6 @@ const phrases = [
     `works on your machine probably`,
     `updates every now and then`,
     `join the discord for updates`,
-    `suggest a game in the discord`,
     `report broken games with the flag`,
     `we fix stuff eventually`,
     `bug? no, a feature`,

@@ -1,29 +1,30 @@
 [
   {
     "url": "/pages/iframe.html?url=/pages/games/2048/",
-    "img": "/pages/images/2048.png",
+    "img": "/pages/images/2048.webp",
     "alt": "2048",
     "title": "2048"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/amongus/",
-    "img": "/pages/images/amongus.png",
+    "img": "/pages/images/amongus.webp",
     "alt": "Among Us",
-    "title": "Among Us"
+    "title": "Among Us",
+    "banner": "/pages/images/pc/among-us.webp"
   },
   {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/angrybirds2/index.html",
-    "img": "/pages/images/ab2.jpg",
+    "img": "/pages/images/ab2.webp",
     "alt": "Angry Birds 2",
     "title": "Angry Birds 2"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/animalcrossing/",
-    "img": "/pages/images/acpg.png",
+    "img": "/pages/images/acpg.webp",
     "alt": "Animal Crossing Population: Growing!",
     "title": "Animal Crossing Population: Growing!"
   },
-    {
+  {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/angrybirdsepic/index.html",
     "img": "/pages/images/angrybirdsepic.webp",
     "alt": "Angry Birds Epic",
@@ -31,13 +32,13 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/animator-vs-animation/",
-    "img": "/pages/images/avsa.png",
+    "img": "/pages/images/avsa.webp",
     "alt": "Animator vs. Animation",
     "title": "Animator vs. Animation"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/bacon-may-die/",
-    "img": "/pages/images/bacon.png",
+    "img": "/pages/images/bacon.webp",
     "alt": "Bacon May Die",
     "title": "Bacon May Die"
   },
@@ -49,37 +50,37 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/sans-fight/",
-    "img": "/pages/images/sans.png",
+    "img": "/pages/images/sans.webp",
     "alt": "Bad Time Simulator",
     "title": "Bad Time Simulator"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/basketbros/",
-    "img": "/pages/images/bbros.png",
+    "img": "/pages/images/bbros.webp",
     "alt": "Basket Bros",
     "title": "Basket Bros"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/basket-random/",
-    "img": "/pages/images/basketrandom.jfif",
+    "img": "/pages/images/basketrandom.webp",
     "alt": "Basket Random",
     "title": "Basket Random"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/bitlife/",
-    "img": "/pages/images/bitlife.png",
+    "img": "/pages/images/bitlife.webp",
     "alt": "Bitlife",
     "title": "Bitlife"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/bite-size-beats/",
-    "img": "/pages/images/bsb.png",
+    "img": "/pages/images/bsb.webp",
     "alt": "Bite Size Beats (Incredibox)",
     "title": "Bite Size Beats (Incredibox)"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/blockblast/",
-    "img": "/pages/images/blockblast.png",
+    "img": "/pages/images/blockblast.webp",
     "alt": "Block Blast",
     "title": "Block Blast"
   },
@@ -103,13 +104,13 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/bloonstd4/",
-    "img": "/pages/images/btd4.jpg",
+    "img": "/pages/images/btd4.webp",
     "alt": "Bloons TD 4",
     "title": "Bloons TD 4"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/bloonstd5/",
-    "img": "/pages/images/btd5.png",
+    "img": "/pages/images/btd5.webp",
     "alt": "Bloons TD 5",
     "title": "Bloons TD 5"
   },
@@ -121,13 +122,13 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/bouncy-basketball/",
-    "img": "/pages/images/bouncybb.png",
+    "img": "/pages/images/bouncybb.webp",
     "alt": "Bouncy Basketball",
     "title": "Bouncy Basketball"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/boxing-random/",
-    "img": "/pages/images/boxingrandom.jfif",
+    "img": "/pages/images/boxingrandom.webp",
     "alt": "Boxing Random",
     "title": "Boxing Random"
   },
@@ -145,25 +146,25 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/cell-machine/",
-    "img": "/pages/images/cell-machine.png",
+    "img": "/pages/images/cell-machine.webp",
     "alt": "Cell Machine",
     "title": "Cell Machine"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/chrome-dino",
-    "img": "/pages/images/dino.png",
+    "img": "/pages/images/dino.webp",
     "alt": "Chrome Dino",
     "title": "Chrome Dino"
   },
-    {
+  {
     "url": "/pages/iframe.html?url=/pages/games/cluster-rush/",
-    "img": "/pages/images/clusterrush.png",
+    "img": "/pages/images/clusterrush.webp",
     "alt": "Cluster Rush",
     "title": "Cluster Rush"
   },
-    {
+  {
     "url": "/pages/pframe.html?url=https://www.easyfun.gg/embed/clash-royale-cloud-online.html",
-    "img": "/pages/images/clashroyale.png",
+    "img": "/pages/images/clashroyale.webp",
     "alt": "Clash Royale",
     "title": "Clash Royale"
   },
@@ -181,13 +182,13 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/cookie-clicker2/",
-    "img": "/pages/images/cck2.png",
+    "img": "/pages/images/cck2.webp",
     "alt": "Cookie Clicker 2",
     "title": "Cookie Clicker 2"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/crossyroad/",
-    "img": "/pages/images/crossyroad.png",
+    "img": "/pages/images/crossyroad.webp",
     "alt": "Crossy Road",
     "title": "Crossy Road"
   },
@@ -199,13 +200,13 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/ctr-holiday/",
-    "img": "/pages/images/ctr-holiday.png",
+    "img": "/pages/images/ctr-holiday.webp",
     "alt": "Cut The Rope - Holiday Gift",
     "title": "Cut The Rope - Holiday Gift"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/ctr-time-travel/",
-    "img": "/pages/images/ctr-ttr.png",
+    "img": "/pages/images/ctr-ttr.webp",
     "alt": "Cut The Rope - Time Travel",
     "title": "Cut The Rope - Time Travel"
   },
@@ -217,25 +218,26 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/dadish2/",
-    "img": "/pages/images/dadish2.png",
+    "img": "/pages/images/dadish2.webp",
     "alt": "Dadish 2",
     "title": "Dadish 2"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/dadish3/",
-    "img": "/pages/images/dadish3.png",
+    "img": "/pages/images/dadish3.webp",
     "alt": "Dadish 3",
     "title": "Dadish 3"
   },
-    {
+  {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/deltarune/index.html",
-    "img": "/pages/images/deltarune.jpg",
+    "img": "/pages/images/deltarune.webp",
     "alt": "Deltarune",
-    "title": "Deltarune"
+    "title": "Deltarune",
+    "type": "webport"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/die-in-the-dungeon/",
-    "img": "/pages/images/ditd.jpg",
+    "img": "/pages/images/ditd.webp",
     "alt": "Die In The Dungeon",
     "title": "Die In The Dungeon"
   },
@@ -247,19 +249,19 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/doodle-baseball/",
-    "img": "/pages/images/googlebaseball.jpg",
+    "img": "/pages/images/googlebaseball.webp",
     "alt": "Doodle Baseball",
     "title": "Doodle Baseball"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/champion-islands/",
-    "img": "/pages/images/championisland.jpg",
+    "img": "/pages/images/championisland.webp",
     "alt": "Doodle Champion Islands",
     "title": "Doodle Champion Islands"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/doodle-cricket/",
-    "img": "/pages/images/doodlecricket.png",
+    "img": "/pages/images/doodlecricket.webp",
     "alt": "Doodle Cricket",
     "title": "Doodle Cricket"
   },
@@ -271,9 +273,10 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/doom/",
-    "img": "/pages/images/doom.png",
+    "img": "/pages/images/doom.webp",
     "alt": "Doom",
-    "title": "Doom"
+    "title": "Doom",
+    "type": "webport"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/doodle-snake/",
@@ -283,145 +286,150 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/drift-boss/",
-    "img": "/pages/images/driftboss.png",
+    "img": "/pages/images/driftboss.webp",
     "alt": "Drift Boss",
     "title": "Drift Boss"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/drift-hunters/",
-    "img": "/pages/images/drifthunters.png",
+    "img": "/pages/images/drifthunters.webp",
     "alt": "Drift Hunters",
     "title": "Drift Hunters"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/drive-mad/",
-    "img": "/pages/images/drivemad.png",
+    "img": "/pages/images/drivemad.webp",
     "alt": "Drive Mad",
     "title": "Drive Mad"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/ducklife5/",
-    "img": "/pages/images/ducklife5.png",
+    "img": "/pages/images/ducklife5.webp",
     "alt": "Duck Life 5: Treasure Hunt",
     "title": "Duck Life 5: Treasure Hunt"
   },
   {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/ducklifebattle/index.html",
-    "img": "/pages/images/ducklife7.png",
+    "img": "/pages/images/ducklife7.webp",
     "alt": "Duck Life 7: Battle",
     "title": "Duck Life 7: Battle"
   },
   {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/ducklife8/index.html",
-    "img": "/pages/images/ducklife8.png",
+    "img": "/pages/images/ducklife8.webp",
     "alt": "Duck Life 8: Adventure",
     "title": "Duck Life 8: Adventure"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/dud/",
-    "img": "/pages/images/dud.png",
+    "img": "/pages/images/dud.webp",
     "alt": "dud",
     "title": "dud"
   },
   {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/eaglercraft/index.html",
-    "img": "/pages/images/eaglercraft.png",
+    "img": "/pages/images/eaglercraft.webp",
     "alt": "Eaglercraft (Minecraft)",
-    "title": "Eaglercraft (Minecraft)"
+    "title": "Eaglercraft (Minecraft)",
+    "type": "webport"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/escaping-the-prison/",
-    "img": "/pages/images/prisonesc.png",
+    "img": "/pages/images/prisonesc.webp",
     "alt": "Escaping The Prison",
     "title": "Escaping The Prison"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/famidash/",
-    "img": "/pages/images/famidash.png",
+    "img": "/pages/images/famidash.webp",
     "alt": "Famidash",
     "title": "Famidash"
   },
   {
     "url": "/pages/pframe.html?url=https://play.fancade.com/",
-    "img": "/pages/images/fancade.jpg",
+    "img": "/pages/images/fancade.webp",
     "alt": "Fancade",
     "title": "Fancade"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/fancypants2/",
-    "img": "/pages/images/fp2.png",
+    "img": "/pages/images/fp2.webp",
     "alt": "Fancy Pants 2",
     "title": "Fancy Pants 2"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/fancypants3/",
-    "img": "/pages/images/fp3.jpg",
+    "img": "/pages/images/fp3.webp",
     "alt": "Fancy Pants 3",
     "title": "Fancy Pants 3"
   },
   {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/fridaynightfunkin/index.html",
-    "img": "/pages/images/fnf.png",
+    "img": "/pages/images/fnf.webp",
     "alt": "Friday Night Funkin",
     "title": "Friday Night Funkin"
   },
   {
-    "url": "/pages/pframe.html?url=https://shoes.page.gd/",
-    "img": "/pages/images/gdl.png",
+    "url": "/pages/pframe.html?url=https://shoes.page.gd/?i=1",
+    "img": "/pages/images/gdl.webp",
     "alt": "Geometry Dash",
-    "title": "Geometry Dash"
+    "title": "Geometry Dash",
+    "banner": "/pages/images/pc/geometry-dash.webp"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/getaway-shootout/",
-    "img": "/pages/images/shootout.jpg",
+    "img": "/pages/images/shootout.webp",
     "alt": "Getaway Shootout",
     "title": "Getaway Shootout"
   },
   {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/gorillatag/index.html",
-    "img": "/pages/images/gorillatag.png",
+    "img": "/pages/images/gorillatag.webp",
     "alt": "Gorilla Tag",
-    "title": "Gorilla Tag"
+    "title": "Gorilla Tag",
+    "type": "webport"
   },
   {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/hollowknight/index.html",
-    "img": "/pages/images/hollowknight.jpg",
+    "img": "/pages/images/hollowknight.webp",
     "alt": "Hollow Knight: Silksong",
-    "title": "Hollow Knight: Silksong"
+    "title": "Hollow Knight: Silksong",
+    "type": "webport",
+    "banner": "/pages/images/pc/silksong.webp"
   },
   {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/incredibox/index.html",
-    "img": "/pages/images/incredibox.png",
+    "img": "/pages/images/incredibox.webp",
     "alt": "Incredibox",
     "title": "Incredibox"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/jetpack-joyride/",
-    "img": "/pages/images/jetpack.png",
+    "img": "/pages/images/jetpack.webp",
     "alt": "Jetpack Joyride",
     "title": "Jetpack Joyride"
   },
   {
     "url": "/pages/pframe.html?p=https://infinite-craft.org/",
-    "img": "/pages/images/infcraft.png",
+    "img": "/pages/images/infcraft.webp",
     "alt": "Infinite Craft",
     "title": "Infinite Craft"
   },
   {
     "url": "/pages/pframe.html?url=https://kirka.io",
-    "img": "/pages/images/kirka.png",
+    "img": "/pages/images/kirka.webp",
     "alt": "Kirka io",
     "title": "Kirka"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/learntofly/",
-    "img": "/pages/images/ltf.png",
+    "img": "/pages/images/ltf.webp",
     "alt": "Learn To Fly",
     "title": "Learn To Fly"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/learntofly2/",
-    "img": "/pages/images/ltf2.png",
+    "img": "/pages/images/ltf2.webp",
     "alt": "Learn To Fly 2",
     "title": "Learn To Fly 2"
   },
@@ -433,73 +441,80 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/lets-surf/",
-    "img": "/pages/images/microsoftsurf.png",
+    "img": "/pages/images/microsoftsurf.webp",
     "alt": "Let's Surf",
     "title": "Let's Surf"
   },
- {
+  {
     "url": "/pages/iframe.html?url=/pages/roms/newsmb/",
-    "img": "/pages/images/new-smb.png",
+    "img": "/pages/images/new-smb.webp",
     "alt": "New Super Mario Bros.",
     "title": "New Super Mario Bros."
   },
- {
+  {
     "url": "/pages/iframe.html?url=/pages/roms/superstarsaga/",
     "img": "/pages/images/superstarsaga.webp",
     "alt": "Mario & Luigi: Superstar Saga",
     "title": "Mario & Luigi: Superstar Saga"
   },
- {
+  {
     "url": "/pages/iframe.html?url=/pages/roms/mario-party/",
-    "img": "/pages/images/marioparty.png",
+    "img": "/pages/images/marioparty.webp",
     "alt": "Mario Party DS",
     "title": "Mario Party DS"
   },
- {
+  {
     "url": "/pages/iframe.html?url=/pages/roms/mkds/",
-    "img": "/pages/images/mkds.png",
+    "img": "/pages/images/mkds.webp",
     "alt": "Mario Kart DS",
     "title": "Mario Kart DS"
   },
-   {
+  {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/mkwii/WiiCompiled.html",
-    "img": "/pages/images/mkwii.png",
+    "img": "/pages/images/mkwii.webp",
     "alt": "Mario Kart Wii",
-    "title": "Mario Kart Wii"
+    "title": "Mario Kart Wii",
+    "type": "webport"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/mcle/",
     "img": "/pages/images/mclegacy.webp",
     "alt": "Minecraft Legacy Edition (updated)",
-    "title": "Minecraft Legacy Edition (updated)"
+    "title": "Minecraft Legacy Edition (updated)",
+    "type": "webport"
   },
   {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/mcsm/index.html",
-    "img": "/pages/images/mcsm.jpg",
+    "img": "/pages/images/mcsm.webp",
     "alt": "Minecraft Story Mode",
-    "title": "Minecraft Legacy Mode"
+    "title": "Minecraft Legacy Mode",
+    "type": "webport"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/raymanlegends/",
-    "img": "/pages/images/raymanlegends.png",
+    "img": "/pages/images/raymanlegends.webp",
     "alt": "Rayman Legends (Demo)",
-    "title": "Rayman Legends (Demo)"
+    "title": "Rayman Legends (Demo)",
+    "type": "webport",
+    "banner": "/pages/images/pc/rayman-legends.webp"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/raymanorigins/",
-    "img": "/pages/images/raymanorigins.jpg",
+    "img": "/pages/images/raymanorigins.webp",
     "alt": "Rayman Origins",
-    "title": "Rayman Origins"
+    "title": "Rayman Origins",
+    "type": "webport",
+    "banner": "/pages/images/pc/rayman-origins.webp"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/monkey-mart/",
-    "img": "/pages/images/monkeymart.png",
+    "img": "/pages/images/monkeymart.webp",
     "alt": "Monkey Mart",
     "title": "Monkey Mart"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/monster-tracks/",
-    "img": "/pages/images/monstertracks.jpg",
+    "img": "/pages/images/monstertracks.webp",
     "alt": "Monster Tracks",
     "title": "Monster Tracks"
   },
@@ -509,9 +524,9 @@
     "alt": "Moto X3M",
     "title": "Moto X3M"
   },
- {
+  {
     "url": "/pages/iframe.html?url=/pages/games/need-for-speed/",
-    "img": "/pages/images/nfs.jpg",
+    "img": "/pages/images/nfs.webp",
     "alt": "Need For Speed",
     "title": "Need For Speed"
   },
@@ -523,19 +538,19 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/OvO/",
-    "img": "/pages/images/OvO.jfif",
+    "img": "/pages/images/OvO.webp",
     "alt": "OvO",
     "title": "OvO"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/pacman/",
-    "img": "/pages/images/pacman.png",
+    "img": "/pages/images/pacman.webp",
     "alt": "Pacman",
     "title": "Pacman"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/pako-highway/",
-    "img": "/pages/images/pako-highway.png",
+    "img": "/pages/images/pako-highway.webp",
     "alt": "Pako Highway",
     "title": "Pako Highway"
   },
@@ -547,13 +562,15 @@
   },
   {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/pikuniku/index.html",
-    "img": "/pages/images/pikuniku.jpg",
+    "img": "/pages/images/pikuniku.webp",
     "alt": "Pikuniku",
-    "title": "Pikuniku"
+    "title": "Pikuniku",
+    "type": "webport",
+    "banner": "/pages/images/pc/pikuniku.webp"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/polytrack/",
-    "img": "/pages/images/polytrack.jpg",
+    "img": "/pages/images/polytrack.webp",
     "alt": "Poly Track",
     "title": "Poly Track"
   },
@@ -561,113 +578,116 @@
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/ttyd/index.html",
     "img": "/pages/images/ttyd.webp",
     "alt": "Paper Mario: TTYD",
-    "title": "Paper Mario: The Thousand Year Door"
+    "title": "Paper Mario: The Thousand Year Door",
+    "type": "webport"
   },
   {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/sunshine/index.html",
     "img": "/pages/images/sunshine.webp",
     "alt": "Super Mario Sunshine",
-    "title": "Super Mario Sunshine"
+    "title": "Super Mario Sunshine",
+    "type": "webport"
   },
   {
     "url": "/pages/iframe.html?url=/pages/roms/pm64/",
-    "img": "/pages/images/pm64.png",
+    "img": "/pages/images/pm64.webp",
     "alt": "Paper Mario 64",
     "title": "Paper Mario 64"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/raftwars/",
-    "img": "/pages/images/raftwars.jpg",
+    "img": "/pages/images/raftwars.webp",
     "alt": "Raft Wars",
     "title": "Raft Wars"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/raftwars2/",
-    "img": "/pages/images/raftwars2.png",
+    "img": "/pages/images/raftwars2.webp",
     "alt": "Raft Wars 2",
     "title": "Raft Wars 2"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/retro-bowl/",
-    "img": "/pages/images/retro-bowl.png",
+    "img": "/pages/images/retro-bowl.webp",
     "alt": "Retro Bowl",
     "title": "Retro Bowl"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/rb-college/",
-    "img": "/pages/images/rb-college.png",
+    "img": "/pages/images/rb-college.webp",
     "alt": "Retro Bowl College",
     "title": "Retro Bowl College"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/rocketgoal/",
-    "img": "/pages/images/rocketgoal.png",
+    "img": "/pages/images/rocketgoal.webp",
     "alt": "Rocket Goal",
     "title": "Rocket Goal"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/rocketleague/",
-    "img": "/pages/images/rocketleague.jpg",
+    "img": "/pages/images/rocketleague.webp",
     "alt": "Rocket League",
-    "title": "Rocket League"
+    "title": "Rocket League",
+    "banner": "/pages/images/pc/rocket-league.webp"
   },
   {
     "url": "/pages/pframe.html?url=https://easyfun.gg/embed/roblox.html",
-    "img": "/pages/images/rblx.png",
+    "img": "/pages/images/rblx.webp",
     "alt": "Roblox",
     "title": "Roblox"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/rooftop-snipers/",
-    "img": "/pages/images/rpsnipers.png",
+    "img": "/pages/images/rpsnipers.webp",
     "alt": "Rooftop Snipers",
     "title": "Rooftop Snipers"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/rooftop-snipers2/",
-    "img": "/pages/images/rpsnipers2.jpg",
+    "img": "/pages/images/rpsnipers2.webp",
     "alt": "Rooftop Snipers 2",
     "title": "Rooftop Snipers 2"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/run3/",
-    "img": "/pages/images/run3.png",
+    "img": "/pages/images/run3.webp",
     "alt": "Run 3",
     "title": "Run 3"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/sandtris/",
-    "img": "/pages/images/sandtris.png",
+    "img": "/pages/images/sandtris.webp",
     "alt": "Sandtris",
     "title": "Sandtris"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/scrapdivers/",
-    "img": "/pages/images/scrapdivers.png",
+    "img": "/pages/images/scrapdivers.webp",
     "alt": "Scrap Divers",
     "title": "Scrap Divers"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/slope/",
-    "img": "/pages/images/slope.jpg",
+    "img": "/pages/images/slope.webp",
     "alt": "Slope",
     "title": "Slope"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/slow-roads/",
-    "img": "/pages/images/slowroads.png",
+    "img": "/pages/images/slowroads.webp",
     "alt": "Slow Roads",
     "title": "Slow Roads"
   },
   {
-    "url": "/static/load/hvtrs8%2F-gcmgs%2Ccpaxyeaoeq.aoo%2Fgn%5DUQ%2Fqmcsj-iaptq%2Fknfez.jtol%3Dv%3F1%2C313-",
+    "url": "/pages/pframe.html?url=https://games.crazygames.com/en_US/smash-karts/index.html",
     "img": "/pages/images/smashkarts.avif",
     "alt": "Smash Karts",
     "title": "Smash Karts"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/escroadcity2/",
-    "img": "/pages/images/escroad2.png",
+    "img": "/pages/images/escroad2.webp",
     "alt": "Escape Road City 2",
     "title": "Escape Road City 2"
   },
@@ -679,67 +699,67 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/soccer-random/",
-    "img": "/pages/images/soccerrandom.jfif",
+    "img": "/pages/images/soccerrandom.webp",
     "alt": "Soccer Random",
     "title": "Soccer Random"
   },
-    {
+  {
     "url": "/pages/iframe.html?url=/pages/games/sonic-advance/",
-    "img": "/pages/images/sonicadv.png",
+    "img": "/pages/images/sonicadv.webp",
     "alt": "Sonic Advance",
     "title": "Sonic Advance"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/spacebarclicker/",
-    "img": "/pages/images/spacebar.png",
+    "img": "/pages/images/spacebar.webp",
     "alt": "Spacebar Clicker",
     "title": "Spacebar Clicker"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/speed-stars/",
-    "img": "/pages/images/speedstars.jpg",
+    "img": "/pages/images/speedstars.webp",
     "alt": "Speed Stars",
     "title": "Speed Stars"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/stick-fighter/",
-    "img": "/pages/images/stickfighter.jpg",
+    "img": "/pages/images/stickfighter.webp",
     "alt": "Stick Fighter",
     "title": "Stick Fighter"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/stickman-hook/",
-    "img": "/pages/images/stickmanhook.png",
+    "img": "/pages/images/stickmanhook.webp",
     "alt": "Stickman Hook",
     "title": "Stickman Hook"
   },
   {
     "url": "/pages/iframe.html?url=/pages/roms/supersmashbros/",
-    "img": "/pages/images/supersmashbros.png",
+    "img": "/pages/images/supersmashbros.webp",
     "alt": "Super Smash Bros.",
     "title": "Super Smash Bros."
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/subway-surfers/",
-    "img": "/pages/images/subway.jfif",
+    "img": "/pages/images/subway.webp",
     "alt": "Subway Surfers",
     "title": "Subway Surfers"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/super-fowlst/",
-    "img": "/pages/images/fowlst.jpg",
+    "img": "/pages/images/fowlst.webp",
     "alt": "Super Fowlst",
     "title": "Super Fowlst"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/super-fowlst2/",
-    "img": "/pages/images/fowlst2.png",
+    "img": "/pages/images/fowlst2.webp",
     "alt": "Super Fowlst 2",
     "title": "Super Fowlst 2"
   },
   {
     "url": "/pages/iframe.html?url=/pages/roms/supermariobros/",
-    "img": "/pages/images/smb.png",
+    "img": "/pages/images/smb.webp",
     "alt": "Super Mario Bros.",
     "title": "Super Mario Bros."
   },
@@ -751,25 +771,25 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/sm63/",
-    "img": "/pages/images/63flash.png",
+    "img": "/pages/images/63flash.webp",
     "alt": "Super Mario 63 (Flash)",
     "title": "Super Mario 63 (Flash)"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/sm63redux/",
-    "img": "/pages/images/63redux.png",
+    "img": "/pages/images/63redux.webp",
     "alt": "Super Mario 63 (Redux)",
     "title": "Super Mario 63 (Redux)"
   },
   {
     "url": "/pages/iframe.html?url=/pages/roms/sm64/",
-    "img": "/pages/images/sm64.png",
+    "img": "/pages/images/sm64.webp",
     "alt": "Super Mario 64",
     "title": "Super Mario 64"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/supermarioconstruct/",
-    "img": "/pages/images/smc.png",
+    "img": "/pages/images/smc.webp",
     "alt": "Super Mario Construct",
     "title": "Super Mario Construct"
   },
@@ -781,7 +801,7 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/roms/supermarioworld/",
-    "img": "/pages/images/supermarioworld.png",
+    "img": "/pages/images/supermarioworld.webp",
     "alt": "Super Mario World",
     "title": "Super Mario World"
   },
@@ -793,31 +813,31 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/tanuki-sunset/",
-    "img": "/pages/images/tanuki.jpg",
+    "img": "/pages/images/tanuki.webp",
     "alt": "Tanuki Sunset",
     "title": "Tanuki Sunset"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/theimpossiblequiz/",
-    "img": "/pages/images/tiq.png",
+    "img": "/pages/images/tiq.webp",
     "alt": "The Impossible Quiz",
     "title": "The Impossible Quiz"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/theimpossiblequiz2/",
-    "img": "/pages/images/tiq2.png",
+    "img": "/pages/images/tiq2.webp",
     "alt": "The Impossible Quiz 2",
     "title": "The Impossible Quiz 2"
   },
   {
     "url": "/pages/pframe.html?url=https://quirkylock.netlify.app/",
-    "img": "/pages/images/quirky.png",
+    "img": "/pages/images/quirky.webp",
     "alt": "The Password Game",
     "title": "The Password Game"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/there-is-no-game/",
-    "img": "/pages/images/game.png",
+    "img": "/pages/images/game.webp",
     "alt": "There Is No Game",
     "title": "There Is No Game"
   },
@@ -829,31 +849,33 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/totm/",
-    "img": "/pages/images/totm.png",
+    "img": "/pages/images/totm.webp",
     "alt": "Tomb Of The Mask",
     "title": "Tomb Of The Mask"
   },
   {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/undertale/index.html",
-    "img": "/pages/images/undertale.png",
+    "img": "/pages/images/undertale.webp",
     "alt": "Undertale",
-    "title": "Undertale"
+    "title": "Undertale",
+    "type": "webport"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/untitledgoosegame/",
-    "img": "/pages/images/goosegame.png",
+    "img": "/pages/images/goosegame.webp",
     "alt": "Untitled Goose Game",
-    "title": "Untitled Goose Game"
+    "title": "Untitled Goose Game",
+    "type": "webport"
   },
   {
     "url": "/pages/iframe.html?url=https://pub-e23e933511954d6b800894eb915b67c3.r2.dev/vex-series/index.html",
-    "img": "/pages/images/vex.png",
+    "img": "/pages/images/vex.webp",
     "alt": "Vex Series (3-8)",
     "title": "Vex Series (3-8)"
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/volley-random/",
-    "img": "/pages/images/volleyrandom.jfif",
+    "img": "/pages/images/volleyrandom.webp",
     "alt": "Volley Random",
     "title": "Volley Random"
   },
@@ -865,7 +887,7 @@
   },
   {
     "url": "/pages/iframe.html?url=/pages/games/zeepkist-2d/",
-    "img": "/pages/images/zeepkist.jpg",
+    "img": "/pages/images/zeepkist.webp",
     "alt": "Zeepkist: Crash 2D",
     "title": "Zeepkist: Crash 2D"
   }

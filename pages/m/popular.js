@@ -50,8 +50,7 @@ function displayMovies(movies) {
     watchButton.textContent = "Watch Now";
     watchButton.classList.add("watch-btn");
     watchButton.addEventListener("click", () => {
-      const movieUrl = "https://www.vidlink.pro/movie/" + encodeURIComponent(movie.id) + "?autoplay=false";
-      window.location.href = "/scramjet/index.html?embed=1#" + encodeURIComponent(movieUrl);
+      window.location.href = "./player.html?" + new URLSearchParams({tmdbid: String(movie.id)});
     });
 
     movieDiv.appendChild(movieImage);

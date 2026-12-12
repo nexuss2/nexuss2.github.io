@@ -28,7 +28,7 @@
   <link href="/storage/css/cursor.css" rel="stylesheet">
 
   <script src="/storage/js/cursor.js"></script>
-  <script src="/storage/themes/particles/theme.js?v=25"></script>
+  <script src="/storage/themes/particles/theme.js?v=26"></script><script src="/storage/js/wallpaper.js?v=2"></script>
   <script src="/storage/js/translate.js?v=2"></script>
 </head>
 <body>
@@ -45,18 +45,71 @@
   <div class="game-title">games</div>
   <div class="games-title" id="gamesTitle">Select from 0 games!</div>
 
-  <div class="search-bar-container">
-    <input
-      type="text"
-      id="gameSearch"
-      autocomplete="off"
-      class="search-bar"
-      placeholder="search games..."
-    />
+  <div class="games-toolbar">
+    <div class="search-bar-container">
+      <input
+        type="text"
+        id="gameSearch"
+        autocomplete="off"
+        class="search-bar"
+        placeholder="search games..."
+      />
+    </div>
+
+    <div class="games-filter">
+      <select id="gameFilter" data-nx-select>
+        <option value="all">all</option>
+        <option value="game">web games</option>
+        <option value="webport">webports</option>
+        <option value="emulated">emulated</option>
+        <option value="proxied">proxied</option>
+      </select>
+    </div>
   </div>
 
   <div class="game-grid" id="gameGrid"></div>
   <script src="/storage/js/tile-loading.js"></script>
+  <script src="/storage/js/custom-select.js?v=7"></script>
+  <style>
+    .games-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: min(700px, 90vw);
+      margin: 0 auto 40px;
+    }
+
+    .games-toolbar .search-bar-container {
+      flex: 1;
+      width: auto;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .games-filter {
+      flex: 0 0 160px;
+    }
+
+    .games-filter .nx-select-button,
+    .games-filter .nx-select.is-open .nx-select-button {
+      height: 58px;
+      padding: 0 18px;
+      border: 3px solid #141414;
+      border-radius: 18px;
+      background: #080808;
+      font-weight: 600;
+    }
+
+    #gameGrid .game-button.filtered-out {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .games-filter {
+        flex-basis: 120px;
+      }
+    }
+  </style>
   <script src="/storage/js/search-suggest.js?v=6"></script>
 
   <div class="tooltip"></div>
@@ -104,6 +157,9 @@
       for (const game of games) {
         const div = document.createElement("div");
         div.className = "game-button";
+        div.dataset.type = gameType(game);
+        div.dataset.url = game.url;
+        if (game.banner) div.dataset.banner = game.banner;
         div.innerHTML = `
           <a href="${game.url}">
             <img src="${game.img}"${localStorage.getItem("nexusLowWifiMode") === "true" ? ' loading="lazy"' : ""}
@@ -119,8 +175,67 @@
 
       sortGameButtons();
       addRandomTile();
+      applyFilter();
       checkGridAlignment();
     }
+
+    // ---------- filter ----------
+    const FILTER_KEY = "nexusGameFilter";
+
+    function gameType(game) {
+      if (game.type) return game.type;
+      if (/\/pages\/pframe\.html|^\/static\/load\//.test(game.url)) return "proxied";
+      if (/\/pages\/roms\//.test(game.url)) return "emulated";
+      return "game";
+    }
+
+    function applyFilter() {
+      const select = document.getElementById("gameFilter");
+      const filter = select ? select.value : "all";
+      const tiles = document.querySelectorAll("#gameGrid .game-button:not(.random-game)");
+      let shown = 0;
+
+      // the "?" random tile only shows on "all"
+      const random = document.querySelector("#gameGrid .random-game");
+      if (random) random.classList.toggle("filtered-out", filter !== "all");
+
+      tiles.forEach(function (tile) {
+        const match = filter === "all" || tile.dataset.type === filter;
+
+        tile.classList.toggle("filtered-out", !match);
+        if (match) shown++;
+      });
+
+      const title = document.getElementById("gamesTitle");
+      if (title && tiles.length) {
+        if (filter === "all") {
+          title.textContent = `Select from ${tiles.length} games!`;
+        } else {
+          title.textContent = `Showing ${shown} games`;
+        }
+      }
+
+      checkGridAlignment();
+    }
+
+    (function () {
+      const select = document.getElementById("gameFilter");
+      if (!select) return;
+
+      try {
+        const saved = localStorage.getItem(FILTER_KEY);
+        if (saved && select.querySelector('option[value="' + saved + '"]')) {
+          select.value = saved;
+        }
+      } catch (e) {}
+
+      select.addEventListener("change", function () {
+        try {
+          localStorage.setItem(FILTER_KEY, select.value);
+        } catch (e) {}
+        applyFilter();
+      });
+    })();
 
     // the "?" tile - always first (added after the A-Z sort). opens a random game by
     // clicking that game's own tile, so proxify, play history etc. work like normal
@@ -137,7 +252,7 @@
       tile.querySelector("a").addEventListener("click", function (event) {
         event.preventDefault();
 
-        const games = Array.from(gameGrid.querySelectorAll(".game-button:not(.random-game) a"));
+        const games = Array.from(gameGrid.querySelectorAll(".game-button:not(.random-game):not(.filtered-out) a"));
         if (!games.length) {
           return;
         }

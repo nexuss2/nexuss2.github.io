@@ -19,33 +19,22 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>movie player</title>
     <link rel="stylesheet" href="/storage/css/fonts.css">
-    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./styles.css?v=2">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
       <link href="/storage/css/cursor.css" rel="stylesheet">
 
   <script src="/storage/js/cursor.js"></script>
    <script src="/storage/js/proxy-url.js?v=7"></script>
+   <script src="./availability.js?v=1"></script>
   </head>
   <body class="movies-ui">
     <nav>
-      <h1>close all the tabs made by the movie player ⚠️</h1>
+      <h1>movie player</h1>
       <div>
-        <a href="index.html">Home</a>
-        <a href="movies.html">Movies</a>
+        <a href="./movies.html">back to movies</a>
       </div>
     </nav>
     <main>
-      <div>
-        <label for="player-source">choose a movie source:</label>
-        <select id="player-source">
-          <option value="streamlink">streamlink (default)</option>
-          <option value="embed.su">embed.su</option>
-          <option value="moviesapi.club">moviesapi.club</option>
-          <option value="vidbinge">vidbinge</option>
-          <option value="vidsrc">vidsrc</option>
-          <option value="2embed">2embed</option>
-        </select>
-      </div>
       <div id="player-container">
         <h1>Loading...</h1>
       </div>
@@ -55,39 +44,43 @@
       const tmdbId = urlParams.get("tmdbid");
 
       const playerContainer = document.getElementById("player-container");
-      const playerSource = document.getElementById("player-source");
-      const sources = new Map([
-        ["streamlink", id => `https://www.vidlink.pro/movie/${id}?autoplay=false`],
-        ["embed.su", id => `https://embed.su/embed/movie/${id}`],
-        ["moviesapi.club", id => `https://moviesapi.club/movie/${id}`],
-        ["vidbinge", id => `https://vidbinge.dev/embed/movie/${id}`],
-        ["vidsrc", id => `https://vidsrc.net/embed/${id}`],
-        ["2embed", id => `https://www.2embed.skin/embed/${id}`],
-      ]);
-
-      function loadPlayer(source) {
-        const movieUrl = sources.get(source);
-        if (/^\d+$/.test(tmdbId ?? "") && movieUrl) {
+      function loadPlayer() {
+        if (/^[1-9]\d{0,15}$/.test(tmdbId ?? "")) {
+          const movieUrl = "https://www.vidlink.pro/movie/" + tmdbId + "?autoplay=false";
           const iframe = document.createElement("iframe");
           iframe.title = "Movie player";
           iframe.allow = "autoplay; fullscreen";
           iframe.allowFullscreen = true;
           iframe.src = window.nexusProxyUrl
-             ? window.nexusProxyUrl(movieUrl(tmdbId), { embed: true })
-             : "/scramjet/index.html?embed=1#" + encodeURIComponent(movieUrl(tmdbId));
+             ? window.nexusProxyUrl(movieUrl, { embed: true })
+             : "/scramjet/index.html?embed=1#" + encodeURIComponent(movieUrl);
 
-          playerContainer.innerHTML = "";
-          playerContainer.appendChild(iframe);
+          playerContainer.replaceChildren(iframe);
+          const timer = setInterval(() => {
+            if (!nexusMovieAvailability.visibleMissing(iframe)) return;
+            clearInterval(timer);
+            nexusMovieAvailability.rememberMissing(tmdbId);
+            const notice = document.createElement("div");
+            notice.setAttribute("role", "status");
+            const message = document.createElement("p");
+            message.textContent = "This movie is unavailable on the player right now.";
+            const pick = document.createElement("a");
+            pick.href = "./movies.html?pick=1";
+            pick.textContent = "Pick another movie";
+            pick.style.color = "inherit";
+            notice.append(message, pick);
+            playerContainer.replaceChildren(notice);
+          }, 600);
+          setTimeout(() => clearInterval(timer), 45000);
         } else {
-          playerContainer.innerHTML = "<h1>error: no movie found :c</h1>";
+          const error = document.createElement("p");
+          error.setAttribute("role", "alert");
+          error.textContent = "No movie selected. Go back to movies and pick a title.";
+          playerContainer.replaceChildren(error);
         }
       }
 
-      loadPlayer("streamlink");
-
-      playerSource.addEventListener("change", (e) => {
-        loadPlayer(e.target.value);
-      });
+      loadPlayer();
     </script>
        <script>
       if (

@@ -296,3 +296,7 @@ body {
 .game-loading.is-done {
    opacity: 0;
 }
+
+html.nav-side .frame-page {
+   padding-bottom: 20px;
+}

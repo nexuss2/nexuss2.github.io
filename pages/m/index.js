@@ -39,8 +39,7 @@ async function loadMovies(query = "") {
 function movieCard(movie) {
   const card = document.createElement("a");
   card.className = "song-card";
-  const movieUrl = "https://www.vidlink.pro/movie/" + encodeURIComponent(movie.id) + "?autoplay=false";
-  card.href = "/scramjet/index.html?embed=1#" + encodeURIComponent(movieUrl);
+  card.href = "./player.html?" + new URLSearchParams({tmdbid: String(movie.id)});
   const art = document.createElement("div");
   art.className = "song-art";
   const imagePath = movie.backdrop_path || movie.poster_path;

@@ -508,6 +508,12 @@
 
       buildOptions();
       sync();
+
+      // for pages that change a select's options later (e.g. the movie settings' age list)
+      select.nxRebuild = function () {
+         buildOptions();
+         sync();
+      };
    }
 
    function start() {

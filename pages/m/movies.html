@@ -21,29 +21,257 @@
    <link rel="stylesheet" href="/storage/css/style.css">
    <link rel="stylesheet" href="/storage/css/background.css">
    <link rel="stylesheet" href="/storage/css/override.css?v=5">
+   <link href="/storage/vendor/fontawesome/css/all.min.css" rel="stylesheet">
    <link href="/storage/css/cursor.css" rel="stylesheet">
    <script src="/storage/js/cursor.js"></script>
-   <script src="/storage/themes/particles/theme.js?v=25"></script>
+   <script src="/storage/themes/particles/theme.js?v=26"></script><script src="/storage/js/wallpaper.js?v=2"></script>
    <script src="/storage/js/translate.js?v=2"></script>
 
    <style>
-      .wip {
-         min-height: calc(100vh - 160px);
-         display: flex;
-         flex-direction: column;
-         align-items: center;
-         justify-content: center;
-         text-align: center;
-         padding: 0 20px;
-      }
+      /* movies - netflix-style: a big featured film, rows you scroll sideways, a details popup.
+         film info, pictures and trailers come from TMDB; "where to watch" from TMDB + JustWatch */
+      .mv-hero[hidden], .mv-grid[hidden] { display: none; }
+      .movies { padding: 0; }
+      .movies .game-title { margin-bottom: 0; }
 
-      .wip p {
-         margin: 0;
-         max-width: 420px;
-         color: rgba(255, 255, 255, 0.7);
-         font-family: "Poppins", Arial, sans-serif;
-         font-size: 16px;
-         line-height: 1.5;
+      .mv-search { width: min(700px, 90vw); margin: 0 auto 28px; }
+
+      .mv-hero {
+         position: relative; display: flex; align-items: flex-end;
+         min-height: min(62vh, 560px); margin: 0 4vw 34px; border-radius: 14px; overflow: hidden;
+         background: #0b0b0b center / cover no-repeat;
+      }
+      .mv-hero::before {
+         content: ""; position: absolute; inset: 0;
+         background:
+            linear-gradient(90deg, rgba(0, 0, 0, .88) 0%, rgba(0, 0, 0, .55) 40%, rgba(0, 0, 0, 0) 75%),
+            linear-gradient(0deg, rgba(0, 0, 0, .75) 0%, rgba(0, 0, 0, 0) 45%);
+      }
+      .mv-hero-body { position: relative; max-width: 560px; padding: 0 0 44px 44px; color: #fff; }
+      .mv-hero-tag { margin: 0 0 10px; font: 700 .78rem "Poppins", Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .75); }
+      .mv-hero h2 { margin: 0 0 10px; font: 800 clamp(1.9rem, 4vw, 3.2rem)/1.05 "Poppins", Arial, sans-serif; }
+      .mv-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; font: 600 .9rem "Poppins", Arial, sans-serif; color: rgba(255, 255, 255, .8); }
+      .mv-meta .mv-score { color: #4ade80; }
+      .mv-hero p.mv-overview {
+         margin: 0 0 20px; font: 500 .98rem/1.5 "Poppins", Arial, sans-serif; color: rgba(255, 255, 255, .88);
+         display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .mv-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+      .mv-btn {
+         display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 22px;
+         border: 0; border-radius: 8px; font: 700 .95rem "Poppins", Arial, sans-serif; cursor: pointer; text-decoration: none;
+      }
+      .mv-btn[hidden] { display: none; }
+      .mv-btn.play { background: #fff; color: #000; }
+      .mv-btn.play:hover { background: #dcdcdc; }
+      .mv-btn.info { background: rgba(110, 110, 110, .55); color: #fff; }
+      .mv-btn.info:hover { background: rgba(110, 110, 110, .8); }
+
+      .mv-row { margin: 0 0 30px; }
+      .mv-row h3 { margin: 0 4vw 10px; font: 700 1.15rem "Poppins", Arial, sans-serif; color: #fff; text-align: left; }
+      .mv-track-wrap { position: relative; }
+      .mv-track {
+         display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0 4vw;
+         padding: 4px 4vw; scrollbar-width: none;
+      }
+      .mv-track::-webkit-scrollbar { display: none; }
+
+      /* room for the white ring when a card is picked */
+      .mv-track { padding-top: 12px !important; padding-bottom: 12px !important; }
+      .mv-row h3 { margin-bottom: 0 !important; }
+
+      /* picked with the d-pad / keyboard (or hovered): white ring + a little bigger, like the game tiles */
+      .mv-card { transition: transform .15s ease, box-shadow .15s ease; }
+      html body.pad-mode, html body.pad-mode *, html.nexus-cursor-on body.pad-mode * { cursor: none !important; }
+      body:not(.pad-mode) .mv-card:hover, .mv-card.is-picked {
+         outline: none !important; transform: scale(1.06); z-index: 2;
+         box-shadow: 0 0 0 4px #fff, 0 14px 32px rgba(0, 0, 0, .4);
+      }
+      body:not(.pad-mode) .mv-rank:hover, .mv-rank.is-picked { transform: none; box-shadow: none; }
+      body:not(.pad-mode) .mv-rank:hover img, .mv-rank.is-picked img {
+         outline: none !important; transform: scale(1.06); box-shadow: 0 0 0 4px #fff, 0 14px 32px rgba(0, 0, 0, .4);
+      }
+      .mv-rank img { transition: transform .15s ease, box-shadow .15s ease; }
+      /* buttons picked with the d-pad get a plain white ring */
+      .is-picked:not(.mv-card):not(.mv-rank) { outline: none !important; box-shadow: 0 0 0 3px #fff !important; }
+
+      /* row titles open the full list */
+      .mv-row h3 button {
+         display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none;
+         color: #fff; font: inherit; cursor: pointer;
+      }
+      .mv-row h3 button small { color: rgba(255, 255, 255, .5); font-size: .8rem; font-weight: 600; }
+      .mv-row h3 button:hover small, .mv-row h3 button:focus-visible small { color: #fff; }
+
+      /* "see all" header */
+      .mv-all-head { display: flex; align-items: center; gap: 14px; margin: 0 4vw 16px; }
+      .mv-all-head h3 { margin: 0; color: #fff; font: 700 1.3rem "Poppins", Arial, sans-serif; }
+      .mv-back {
+         height: 38px; padding: 0 14px; border: 1px solid #2a2a2a; border-radius: 10px; background: #111;
+         color: #fff; font: 600 .9rem "Poppins", Arial, sans-serif; cursor: pointer;
+      }
+      .mv-back:hover, .mv-back:focus-visible { border-color: #fff; outline: none; }
+
+      /* coming soon cards show the date */
+      .mv-card .mv-date { display: block; margin-top: 2px; color: rgba(255, 255, 255, .75); font-size: .74rem; font-weight: 600; }
+
+      /* age rating badge in the popup */
+      /* colour-coded like the UK / US rating colours: green = everyone ... red = adults */
+      .mv-age {
+         display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 7px; box-sizing: border-box;
+         border-radius: 7px; background: #3a3a3a; color: #fff; font-size: .8rem; font-weight: 800; letter-spacing: -.01em;
+      }
+      .mv-age.all { background: #0f9d58; }
+      .mv-age.pg { background: #f4b400; color: #111; }
+      .mv-age.teen { background: #f2711c; }
+      .mv-age.mid { background: #e0367f; }
+      .mv-age.adult { background: #d93025; }
+      .mv-age.x { background: #000; border: 1px solid #555; }
+      /* us ratings: black-on-white boxes like the ones on us posters */
+      .mv-age.mpa { background: #fff; color: #000; border: 2px solid #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, .55); border-radius: 3px; font-family: Arial, sans-serif; font-weight: 900; letter-spacing: 0; }
+      /* official BBFC symbols for UK ratings */
+      img.mv-age-img { display: inline-block; height: 30px; width: auto; vertical-align: middle; }
+
+      /* settings cog, top right of the page */
+      .movies { position: relative; }
+      .mv-settings-btn {
+         position: absolute; top: 24px; right: 4vw; z-index: 5; width: 44px; height: 44px; padding: 0;
+         border: 0; background: none; color: rgba(255, 255, 255, .75); font-size: 1.25rem; cursor: pointer;
+      }
+      .mv-settings-btn:hover { color: #fff; }
+
+      /* settings popup - same look as the home page's "links & socials" */
+      .mvs-modal {
+         position: fixed; inset: 0; z-index: 1001; display: grid; place-items: center; padding: 16px;
+         background: rgba(0, 0, 0, 0); -webkit-backdrop-filter: blur(0px); backdrop-filter: blur(0px);
+         opacity: 0; visibility: hidden;
+         transition: opacity .28s ease, background .28s ease, backdrop-filter .28s ease, -webkit-backdrop-filter .28s ease, visibility 0s linear .28s;
+      }
+      .mvs-modal.open {
+         background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+         opacity: 1; visibility: visible;
+         transition: opacity .28s ease, background .28s ease, backdrop-filter .28s ease, -webkit-backdrop-filter .28s ease, visibility 0s;
+      }
+      .mvs-panel {
+         position: relative; width: min(820px, 100%); overflow: visible;
+         padding: 20px 22px; border: 1px solid #1e1e1e; border-radius: 12px; background: #0d0d0d;
+         box-shadow: 0 24px 60px rgba(0, 0, 0, .55); box-sizing: border-box; font-family: "Quicksand", Arial, sans-serif; text-align: left;
+      }
+      .mvs-panel::-webkit-scrollbar { display: none; }
+      .mvs-panel h2 { margin: 0 0 14px; color: #fff; font-size: 1.05rem; font-weight: 700; }
+      .mvs-panel h3 { margin: 0 0 10px; color: #fff; font-size: .9rem; font-weight: 700; }
+      .mvs-panel h3.gap { margin-top: 18px; }
+      .mvs-panel p { margin: 0 0 12px; color: #a8a8a8; font-size: .95rem; font-weight: 600; line-height: 1.45; }
+      .mvs-panel .mvs-note { margin: 10px 0 0; color: #6f6f6f; font-size: .78rem; line-height: 1.4; }
+      .mvs-close { position: absolute; top: 14px; right: 14px; padding: 2px 6px; border: 0; background: none; color: #8a8a8a; font-size: .9rem; cursor: pointer; }
+      .mvs-close:hover { color: #fff; }
+      .mvs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+      .mvs-item {
+         display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding: 8px 12px 8px 8px;
+         border: 1px solid #1e1e1e; border-radius: 10px; background: #080808; color: #fff; cursor: pointer;
+      }
+      .mvs-item:hover { border-color: #3a3a3a; }
+      .mvs-icon { flex: 0 0 auto; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #1c1c1c; color: #fff; font-size: .8rem; }
+      .mvs-label { flex: 1; min-width: 0; font-size: .92rem; font-weight: 700; }
+      .mvs-label small { display: block; color: #8a8a8a; font-size: .75rem; font-weight: 600; }
+      .mvs-item .nx-select { flex: 0 0 180px; width: 180px; }
+      /* rating symbols in the age dropdown: big enough to read */
+      .mvs-item .nx-select .nx-select-icon { width: 28px; height: 28px; }
+      .mvs-item .nx-select-option { min-height: 40px; }
+      .mvs-item select {
+         flex: 0 0 auto; height: 32px; padding: 0 8px; border: 1px solid #2a2a2a; border-radius: 8px;
+         background: #141414; color: #fff; font: 700 .82rem "Quicksand", Arial, sans-serif; cursor: pointer;
+      }
+      .mvs-item input[type="checkbox"] { display: none; }
+      .mvs-switch { position: relative; flex: 0 0 auto; width: 40px; height: 22px; border-radius: 999px; background: #262626; }
+      .mvs-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #8a8a8a; }
+      .mvs-item input:checked + .mvs-switch { background: #fff; }
+      .mvs-item input:checked + .mvs-switch::after { left: 21px; background: #000; }
+      .mvs-reset { margin-top: 6px; padding: 0; border: 0; background: none; color: #8a8a8a; font: 600 .82rem "Quicksand", Arial, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .mvs-reset:hover { color: #fff; }
+      @media (max-width: 700px) {
+         .mvs-cols { grid-template-columns: 1fr; gap: 6px; }
+         /* small screens: the panel can be taller than the screen, so it scrolls there */
+         .mvs-panel { max-height: 86vh; overflow-y: auto; scrollbar-width: none; }
+      }
+      /* the auto-scrolling row: runs right to both edges of the screen (sized in autoScroll) */
+      .mv-track.mv-auto { overflow: hidden; padding: 4px 0; scroll-snap-type: none; }
+      .mv-belt { display: flex; gap: 8px; will-change: transform; }
+      .mv-arrow {
+         position: absolute; top: 4px; bottom: 4px; z-index: 2; width: 4vw; min-width: 36px;
+         border: 0; background: rgba(0, 0, 0, .6); color: #fff; font-size: 1.3rem; cursor: pointer; display: none;
+      }
+      .mv-arrow.left { left: 0; border-radius: 0 6px 6px 0; }
+      .mv-arrow.right { right: 0; border-radius: 6px 0 0 6px; }
+      .mv-row:hover .mv-arrow { display: block; }
+      .mv-arrow:hover { background: rgba(0, 0, 0, .8); }
+
+      .mv-card {
+         position: relative; flex: 0 0 clamp(200px, 19vw, 290px); aspect-ratio: 16 / 9; padding: 0;
+         border: 0; border-radius: 6px; overflow: hidden; background: #1a1a1a; cursor: pointer; scroll-snap-align: start;
+      }
+      .mv-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .mv-card span {
+         position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; text-align: left;
+         background: linear-gradient(0deg, rgba(0, 0, 0, .85), rgba(0, 0, 0, 0));
+         color: #fff; font: 700 .88rem "Poppins", Arial, sans-serif;
+         white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .mv-card:hover, .mv-card:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+      /* top 10: a big number next to a tall poster */
+      .mv-rank { flex: 0 0 auto; display: flex; align-items: flex-end; height: clamp(170px, 15vw, 220px); aspect-ratio: auto; background: none; overflow: visible; }
+      .mv-rank b {
+         font: 900 clamp(5rem, 9vw, 8.5rem)/.78 "Poppins", Arial, sans-serif; color: #000;
+         -webkit-text-stroke: 3px rgba(255, 255, 255, .7); margin-right: -2px; padding-left: 6px;
+      }
+      .mv-rank img { width: auto; height: 100%; aspect-ratio: 2 / 3; border-radius: 6px; position: relative; }
+      .mv-rank:hover, .mv-rank:focus-visible { outline: none; }
+      .mv-rank:hover img, .mv-rank:focus-visible img { outline: 2px solid #fff; outline-offset: -2px; }
+
+      .mv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 0 4vw; }
+      .mv-grid .mv-card { flex: none; width: 100%; }
+      .mv-status { margin: 10px 0 24px; text-align: center; color: rgba(255, 255, 255, .6); font: 600 .95rem "Poppins", Arial, sans-serif; }
+      .mv-credit { margin: 40px 4vw 0; text-align: center; color: rgba(255, 255, 255, .35); font: 500 .75rem "Poppins", Arial, sans-serif; }
+      .mv-credit a { color: inherit; }
+
+      /* details popup */
+      .mv-modal { position: fixed; inset: 0; z-index: 1000; display: none; overflow-y: auto; padding: 40px 16px 120px; background: rgba(0, 0, 0, .72); }
+      .mv-modal.open { display: block; }
+      .mv-panel { position: relative; max-width: 860px; margin: 0 auto; border-radius: 12px; overflow: hidden; background: #181818; color: #fff; font-family: "Poppins", Arial, sans-serif; }
+      .mv-close {
+         position: absolute; top: 14px; right: 14px; z-index: 3; width: 38px; height: 38px; border: 0; border-radius: 50%;
+         background: #181818; color: #fff; font-size: 1.05rem; cursor: pointer;
+      }
+      .mv-close:hover { background: #2a2a2a; }
+      .mv-media { position: relative; aspect-ratio: 16 / 9; background: #000 center / cover no-repeat; }
+      .mv-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #181818 0%, rgba(24, 24, 24, 0) 45%); pointer-events: none; }
+      .mv-media.playing::after { display: none; }
+      .mv-media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .mv-media-body { position: absolute; left: 36px; bottom: 26px; z-index: 2; right: 36px; }
+      .mv-media-body h2 { margin: 0 0 14px; font: 800 clamp(1.5rem, 3.4vw, 2.4rem)/1.1 "Poppins", Arial, sans-serif; }
+      .mv-info { display: grid; grid-template-columns: 2fr 1fr; gap: 28px; padding: 18px 36px 30px; }
+      .mv-info p { margin: 0; font-size: .95rem; line-height: 1.6; color: rgba(255, 255, 255, .9); }
+      .mv-side { font-size: .85rem; color: rgba(255, 255, 255, .6); line-height: 1.6; }
+      .mv-side b { color: rgba(255, 255, 255, .9); font-weight: 600; }
+      .mv-section { padding: 0 36px 28px; }
+      .mv-section h4 { margin: 0 0 12px; font-size: 1.1rem; }
+      .mv-providers { display: flex; flex-wrap: wrap; gap: 10px; }
+      .mv-provider { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 8px; background: #262626; color: #fff; font-size: .82rem; font-weight: 600; text-decoration: none; }
+      .mv-provider img { width: 30px; height: 30px; border-radius: 6px; }
+      .mv-provider small { color: rgba(255, 255, 255, .5); font-weight: 600; }
+      .mv-provider:hover { background: #333; }
+      .mv-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+      .mv-more .mv-card { flex: none; width: 100%; }
+      .mv-none { color: rgba(255, 255, 255, .55); font-size: .9rem; }
+
+      @media (max-width: 700px) {
+         .mv-hero { margin: 0 12px 26px; min-height: 420px; }
+         .mv-hero-body { padding: 0 20px 26px; }
+         .mv-info { grid-template-columns: 1fr; padding: 16px 20px 24px; gap: 14px; }
+         .mv-section { padding: 0 20px 24px; }
+         .mv-media-body { left: 20px; right: 20px; bottom: 16px; }
+         .mv-card { flex-basis: 62vw; }
       }
    </style>
 </head>
@@ -58,404 +286,1097 @@
       </div>
    </div>
 
-   <main class="wip">
+   <main class="movies">
+      <button class="mv-settings-btn" type="button" id="mvSettingsOpen" aria-label="movie settings" title="movie settings"><i class="fa-solid fa-gear"></i></button>
       <div class="game-title">movies</div>
-      <div class="games-title">movies are being worked on</div>
-      <p>back in a few weeks - check the discord for updates</p>
-      <p class="wip-hint">try leaving and coming back</p>
-      <style>
-         .wip .wip-hint { margin-top: 28px; font-size: 0.8rem; color: rgba(255, 255, 255, 0.25); }
-      </style>
+      <div class="games-title">imagine banging radiators</div>
+
+      <form class="search-bar-container mv-search" id="mvSearchForm" autocomplete="off">
+         <input type="text" id="mvSearch" class="search-bar" placeholder="search movies and shows...">
+      </form>
+
+      <section class="mv-hero" id="mvHero" hidden>
+         <div class="mv-hero-body">
+            <p class="mv-hero-tag" id="mvHeroTag">featured movie</p>
+            <h2 id="mvHeroTitle"></h2>
+            <div class="mv-meta" id="mvHeroMeta"></div>
+            <p class="mv-overview" id="mvHeroOverview"></p>
+            <div class="mv-buttons">
+               <a class="mv-btn play" id="mvHeroWatch" hidden><i class="fa-solid fa-play" aria-hidden="true"></i> watch movie</a>
+               <button class="mv-btn info" type="button" id="mvHeroPlay"><i class="fa-solid fa-film" aria-hidden="true"></i> trailer</button>
+               <button class="mv-btn info" type="button" id="mvHeroInfo"><i class="fa-solid fa-circle-info"></i> more info</button>
+            </div>
+         </div>
+      </section>
+
+      <div id="mvRows"></div>
+      <div class="mv-all-head" id="mvAllHead" hidden>
+         <button class="mv-back" type="button" id="mvBack"><i class="fa-solid fa-arrow-left"></i> back</button>
+         <h3 id="mvAllTitle"></h3>
+      </div>
+      <div class="mv-grid" id="mvResults" hidden></div>
+      <div id="mvMoreSentinel" style="height:1px"></div>
+      <p class="mv-status" id="mvStatus">loading movies...</p>
+
+      <p class="mv-credit">film info and pictures from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a> · where to watch from <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>. this product uses the TMDB API but is not endorsed or certified by TMDB.<br>BBFC age rating symbols are trademarks of the <a href="https://www.bbfc.co.uk/" target="_blank" rel="noopener">British Board of Film Classification</a>, shown here only to say what each film is rated. nexus isn't connected to or endorsed by the BBFC.</p>
    </main>
 
+   <div class="mv-modal" id="mvModal" role="dialog" aria-modal="true" aria-label="movie details">
+      <div class="mv-panel">
+         <button class="mv-close" type="button" id="mvClose" aria-label="close">&#x2715;</button>
+         <div class="mv-media" id="mvMedia">
+            <div class="mv-media-body">
+               <h2 id="mvTitle"></h2>
+               <div class="mv-buttons">
+                  <a class="mv-btn play" id="mvWatch" hidden><i class="fa-solid fa-play" aria-hidden="true"></i> watch movie</a>
+                  <button class="mv-btn info" type="button" id="mvPlay"><i class="fa-solid fa-film" aria-hidden="true"></i> trailer</button>
+               </div>
+            </div>
+         </div>
+         <div class="mv-section" id="mvTrailerActions" hidden>
+            <button type="button" class="mv-btn info" id="mvTrailerInline">play without proxy</button>
+         </div>
+         <div class="mv-info">
+            <div>
+               <div class="mv-meta" id="mvMeta"></div>
+               <p id="mvOverview"></p>
+            </div>
+            <div class="mv-side" id="mvSide"></div>
+         </div>
+         <div class="mv-section">
+            <h4>where to watch</h4>
+            <div class="mv-providers" id="mvProviders"></div>
+         </div>
+         <div class="mv-section">
+            <h4>more like this</h4>
+            <div class="mv-more" id="mvMore"></div>
+         </div>
+      </div>
+   </div>
+
+   <div class="mvs-modal" id="mvsModal" role="dialog" aria-modal="true" aria-label="movie settings">
+      <div class="mvs-panel">
+         <button class="mvs-close" type="button" id="mvsClose" aria-label="close">&#x2715;</button>
+         <h2>movie settings</h2>
+         <div class="mvs-cols">
+            <div>
+               <h3>age</h3>
+               <p>only show movies up to this age rating.</p>
+               <label class="mvs-item">
+                  <span class="mvs-icon"><i class="fa-solid fa-user-shield"></i></span>
+                  <span class="mvs-label">age rating<small id="mvsAgeHint">all ages shown</small></span>
+                  <select id="mvsAge" data-nx-select data-icon-shape="square"></select>
+               </label>
+               <label class="mvs-item">
+                  <span class="mvs-icon"><i class="fa-solid fa-earth-europe"></i></span>
+                  <span class="mvs-label">country<small>for age ratings and where to watch</small></span>
+                  <select id="mvsRegion" data-nx-select>
+                     <option value="GB">united kingdom</option>
+                     <option value="US">united states</option>
+                  </select>
+               </label>
+               <p class="mvs-note">with an age rating picked, tv shows are hidden (they don't have age filters) and only movies rated in your country show up.</p>
+            </div>
+            <div>
+               <h3>what shows up</h3>
+               <label class="mvs-item">
+                  <span class="mvs-icon"><i class="fa-solid fa-tv"></i></span>
+                  <span class="mvs-label">tv shows<small>show rows and search results</small></span>
+                  <input type="checkbox" id="mvsShows"><span class="mvs-switch"></span>
+               </label>
+               <label class="mvs-item">
+                  <span class="mvs-icon"><i class="fa-solid fa-ghost"></i></span>
+                  <span class="mvs-label">horror<small>the horror row</small></span>
+                  <input type="checkbox" id="mvsHorror"><span class="mvs-switch"></span>
+               </label>
+               <h3 class="gap">look</h3>
+               <label class="mvs-item">
+                  <span class="mvs-icon"><i class="fa-solid fa-shuffle"></i></span>
+                  <span class="mvs-label">random featured movie<small>a different one every visit</small></span>
+                  <input type="checkbox" id="mvsRandom"><span class="mvs-switch"></span>
+               </label>
+               <label class="mvs-item">
+                  <span class="mvs-icon"><i class="fa-solid fa-arrows-left-right"></i></span>
+                  <span class="mvs-label">moving row<small>"popular on nexus" scrolls by itself</small></span>
+                  <input type="checkbox" id="mvsAuto"><span class="mvs-switch"></span>
+               </label>
+               <button class="mvs-reset" type="button" id="mvsReset">reset to default</button>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <script src="/storage/js/custom-select.js?v=8"></script>
+   <script src="/storage/js/proxy-url.js?v=8"></script>
+   <script src="./availability.js?v=1"></script>
    <script>
-      // go somewhere else on the navbar and come back - it notices
       (function () {
-         const subtitle = document.querySelector(".games-title");
-         // nexus's story, one line per return. the last line repeats after that.
-         // it ends with the popcorn wallpaper (settings > themes > popcorn) being unlocked
-         const lines = [
-            "too early. it's still not done",
-            "back already?",
-            "i just look after this page. i don't make the movies",
-            "the guy who makes them says 'soon'. he's said 'soon' about forty times",
-            "i've started counting",
-            "no, you can't go in. there's nothing in there yet anyway",
-            "ok there's a projector. and a desk. and a very old chair",
-            "that's it. that's the tour",
-            "stop looking at me like that",
-            "do you not have games to play? there's like 140 of them",
-            "ok. you're one of those",
-            "the ones who come back",
-            "fine. i'll tell you things. one thing per visit",
-            "go away and come back. that's how it works",
-            "...",
-            "you came back",
+         const KEY = "22e40eda03c997570e3dbc0c3a30edbc";
+         const API = "https://api.themoviedb.org/3/";
+         const IMG = "https://image.tmdb.org/t/p/";
+         // ---------- movie settings (saved in this browser) ----------
+         const PREFS_KEY = "nexusMovieSettings";
+         const DEFAULTS = { age: "all", region: "auto", shows: true, horror: true, random: false, auto: true };
+         function loadPrefs() {
+            try { return Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(PREFS_KEY) || "{}")); }
+            catch (e) { return Object.assign({}, DEFAULTS); }
+         }
+         let prefs = loadPrefs();
+         // only the uk and us are offered - "auto" picks the us for us english, otherwise the uk
+         function autoRegion() { return ((navigator.language || "").split("-")[1] || "").toUpperCase() === "US" ? "US" : "GB"; }
+         function pickRegion() { return prefs.region === "US" || prefs.region === "GB" ? prefs.region : autoRegion(); }
+         let REGION = pickRegion();
 
-            // nexus
-            "nobody usually comes back this many times",
-            "the last person who did was a search engine bot",
-            "it didn't say much",
-            "do i have a name? funny you ask",
-            "the site's called nexus. so i guess i'm nexus too",
-            "no wait. that's confusing",
-            "...actually it's fine. call me nexus",
-            "nexus. guardian of the movies page",
-            "guardian of nothing, technically",
-            "i'm putting it on my business card anyway",
+         // age ratings, youngest first. TMDB filters with "this rating or lower"
+         const AGES = {
+            GB: [["U", "U"], ["PG", "PG"], ["12", "12 / 12A"], ["15", "15"], ["18", "18"]],
+            US: [["G", "G"], ["PG", "PG"], ["PG-13", "PG-13"], ["R", "R"]],
+            IE: [["G", "G"], ["PG", "PG"], ["12A", "12A"], ["15A", "15A"], ["16", "16"], ["18", "18"]],
+            CA: [["G", "G"], ["PG", "PG"], ["14A", "14A"], ["18A", "18A"], ["R", "R"]],
+            AU: [["G", "G"], ["PG", "PG"], ["M", "M"], ["MA15+", "MA15+"], ["R18+", "R18+"]],
+            NZ: [["G", "G"], ["PG", "PG"], ["M", "M"], ["R13", "R13"], ["R16", "R16"], ["R18", "R18"]],
+            DE: [["0", "0"], ["6", "6"], ["12", "12"], ["16", "16"], ["18", "18"]],
+            FR: [["U", "U"], ["12", "12"], ["16", "16"], ["18", "18"]],
+            ES: [["A", "A"], ["7", "7"], ["12", "12"], ["16", "16"], ["18", "18"]],
+            IT: [["T", "T"], ["6+", "6+"], ["14+", "14+"], ["18+", "18+"]],
+            NL: [["AL", "AL"], ["6", "6"], ["9", "9"], ["12", "12"], ["16", "16"]],
+         };
+         function ageList() { return AGES[REGION] || AGES.US; }
+         function ageLimit() {
+            if (prefs.age === "all") return null;
+            return ageList().some(function (a) { return a[0] === prefs.age; }) ? prefs.age : null;
+         }
 
-            // the other pages
-            "you want to know what the other pages are like?",
-            "the games page is loud. so many games. always beeping",
-            "the apps page is very organised. it alphabetises everything",
-            "the settings page thinks it runs the place",
-            "it kind of does. don't tell it i said that",
-            "the music page is my neighbour",
-            "it plays songs through the wall all day",
-            "30 seconds of every song. never the whole thing",
-            "it's driving me a bit mad",
-            "and the 404 page lives at the end of the hall",
-            "nice guy. always lost",
-            "that was a joke. you're allowed to laugh",
-
-            // the projector
-            "ok, something happened",
-            "i tried the projector. you know. to check it works",
-            "it made a noise like a hairdryer",
-            "then a light came on",
-            "then the light went off",
-            "then it showed one frame. just one",
-            "it was a picture of a bowl of popcorn",
-            "i don't know which movie that's from",
-            "i've been staring at it all night",
-            "it's a very good bowl of popcorn",
-            "the projector's stuck on it now",
-            "i've tried turning it off and on again",
-            "it shows the popcorn harder",
-            "i'm starting to think the projector is hungry",
-            "is that something projectors do?",
-            "don't answer. i'll find out myself",
-
-            // the machine
-            "i found something behind the projector",
-            "a popcorn machine",
-            "a real one. red, with the little glass box on top",
-            "it has a sticker on it that says 'do not turn on'",
-            "so obviously i'm not going to turn it on",
-            "i'm just looking at it",
-            "it has a very nice button",
-            "big. round. red",
-            "i'm still not pressing it",
-            "the sticker is a bit peeled off actually",
-            "now it says 'do not turn'",
-            "i'm not turning it. i'm pressing it. different thing",
-            "...",
-            "ok i pressed it",
-            "nothing happened",
-            "good. that's fine. nothing happened",
-            "i'm going to sit down now",
-
-            // the noise
-            "remember the popcorn machine?",
-            "it's making a noise",
-            "a little 'pop'",
-            "then a bit later, another 'pop'",
-            "it's been popping since your last visit",
-            "slowly. like it's thinking about it",
-            "the glass box is a quarter full",
-            "now half full",
-            "i put the 'coming soon' sign in front of it so nobody sees",
-            "if anyone asks, the noise is the music page",
-
-            "the box is full",
-            "the box is very full",
-            "the lid is open now",
-            "it didn't open on its own. it got pushed",
-            "by popcorn",
-            "there's popcorn on the desk",
-            "there's popcorn on the chair",
-            "there's popcorn on me. i'm a webpage. how",
-            "i've tried unplugging it",
-            "it isn't plugged in",
-            "i don't want to talk about that",
-
-            // the power cut
-            "the lights went out",
-            "the whole movies page. pitch black",
-            "the machine's still going. i can hear it",
-            "pop. pop. pop",
-            "the music page knocked on the wall to ask what the noise was",
-            "i said it was a movie",
-            "it said 'what movie'",
-            "i said 'coming soon'",
-            "it didn't knock again",
-            "it's very dark in here. are you still there?",
-            "...yeah. i can tell you're there. the page loaded",
-            "that's nice actually. thanks",
-
-            "the lights are back",
-            "the settings page fixed them. i owe it one now",
-            "it's going to be unbearable about this",
-            "the popcorn didn't stop while the lights were off",
-            "it's up to my knees",
-            "i don't have knees. it's up to where my knees would be",
-            "the 'coming soon' sign is completely buried",
-            "honestly? improvement",
-
-            // up
-            "something weird is happening",
-            "the popcorn isn't just coming out of the machine anymore",
-            "it's coming from the ceiling",
-            "slowly. drifting down",
-            "like snow. but buttery",
-            "i looked up and there's a hole in the ceiling",
-            "it goes all the way up to the top of the site",
-            "to the background",
-            "the popcorn is falling from the background",
-            "i didn't know the background could do that",
-            "i don't think the background knew either",
-
-            "it's kind of pretty, actually",
-            "i turned the projector towards it",
-            "now there's popcorn on the screen and popcorn in the air",
-            "the projector seems happy",
-            "i think this is what it wanted the whole time",
-            "it wasn't hungry. it just wanted to watch popcorn",
-            "relatable",
-
-            // the movie guy
-            "the movie guy came in",
-            "he stood in the doorway for a long time",
-            "he said 'what happened'",
-            "i said 'i didn't turn it on'",
-            "technically true. i pressed it",
-            "he looked at the ceiling",
-            "he looked at the projector",
-            "he looked at me",
-            "then he sat down in the popcorn and laughed",
-            "i've never heard him laugh before",
-            "he said this is the best thing that's happened on this page",
-            "he said he's been stuck on the movies for ages",
-            "the code kept breaking. he got tired of it",
-            "he said 'maybe i'll start again. properly this time'",
-            "a fresh start. no broken buttons",
-            "he asked how long i've been guarding the page",
-            "i said 'since you said soon'",
-            "he said sorry",
-            "i didn't know webpages could get apologised to",
-            "it was nice",
-
-            // the cinema
-            "he's working on the movies again",
-            "every time you leave, he types a bit more",
-            "he lets me watch. i don't understand any of it",
-            "he said there's going to be a search bar that actually finds things",
-            "and posters. real ones",
-            "and seats. i asked for a comfy one. for you",
-            "he wrote it on a sticky note. so it's official",
-            "he also cleaned up some of the popcorn",
-            "not the ceiling though. he said leave that",
-            "he said 'every cinema needs a bit of magic'",
-            "i think he was talking about the popcorn",
-            "or maybe me. probably the popcorn",
-
-            "i asked him if the machine will ever stop",
-            "he said 'probably not'",
-            "he said he's getting a second one",
-            "i asked him not to",
-            "he's getting a second one",
-
-            // the gift
-            "ok. i have something for you",
-            "you kept coming back. even when it was just a sign",
-            "so i asked the settings page for a favour",
-            "it still owes me one for the lights. well. i owe it. we're working it out",
-            "it said it can put the popcorn on your background",
-            "the falling kind. from the ceiling",
-            "so wherever you go on nexus, it'll be falling for you too",
-            "you can turn it on in settings, under themes",
-            "it's called popcorn. obviously",
-            "it'll be there after this. i promise",
-
-            // the ending
-            "so... i guess we're friends now. you and me",
-            "you, me, the popcorn machine, and the 404 page",
-            "when the movies are done, i won't be guarding anything",
-            "i'll miss this a bit, honestly",
-            "promise you'll still visit when the movies are here?",
-            "you don't have to answer. i know you will. you always come back",
-            "ok. go. play something. i've got a ceiling to look at",
-            "thanks for keeping me company",
-            "see you next time",
-            "- nexus",
+         const ROWS = [
+            { title: "top 10 movies this week", path: "trending/movie/week", rank: true },
+            { title: "popular on nexus", path: "movie/popular", auto: true },
+            { title: "top 10 shows this week", path: "trending/tv/week", rank: true, type: "tv" },
+            { title: "new in cinemas", path: "movie/now_playing", region: true },
+            { title: "coming soon", path: "movie/upcoming", region: true, soon: true },
+            { title: "popular shows", path: "tv/popular", type: "tv" },
+            { title: "top rated", path: "movie/top_rated" },
+            { title: "top rated shows", path: "tv/top_rated", type: "tv" },
+            { title: "action", path: "discover/movie", params: { with_genres: 28 } },
+            { title: "comedy", path: "discover/movie", params: { with_genres: 35 } },
+            { title: "animation", path: "discover/movie", params: { with_genres: 16 } },
+            { title: "sci-fi", path: "discover/movie", params: { with_genres: 878 } },
+            { title: "horror", path: "discover/movie", params: { with_genres: 27 } },
+            { title: "family", path: "discover/movie", params: { with_genres: 10751 } },
+            { title: "animated shows", path: "discover/tv", params: { with_genres: 16 }, type: "tv" },
+            { title: "reality tv", path: "discover/tv", params: { with_genres: 10764 }, type: "tv" },
          ];
-         let visits = 0;
-         let recent = null;
 
-         try {
-            visits = Number(localStorage.getItem("moviesVisits")) || 0;
-            recent = JSON.parse(localStorage.getItem("nexusRecentlyPlayed") || "[]")[0];
-         } catch (error) {
-            return;
+         const $ = function (id) { return document.getElementById(id); };
+         const status = $("mvStatus");
+         const rows = $("mvRows");
+         const results = $("mvResults");
+         const hero = $("mvHero");
+         const modal = $("mvModal");
+         const media = $("mvMedia");
+         let current = null;
+         let searchTimer = null;
+         let searchRequest = null;
+         let detailsRequest = null;
+
+         function setWatchLink(link, id) {
+            const valid = Number.isSafeInteger(id) && id > 0;
+            link.hidden = !valid;
+            if (valid) link.href = "./player.html?" + new URLSearchParams({ tmdbid: String(id) });
+            else link.removeAttribute("href");
          }
 
-         // "no" - nexus sends you to the games page
-         function takeYouToGames() {
-            try {
-               if (window.parent !== window && window.frameElement) {
-                  const link = window.parent.document.querySelector('.nexus-nav a[href*="pages/g.html"]');
-                  if (link) {
-                     link.click();
-                     return;
-                  }
-               }
-            } catch (error) {}
-            location.href = "/pages/g.html";
-         }
-
-         // the popup for finishing the story: just the image (storage/images/unlocked.png), top right
-         function showUnlocked() {
-            const toast = document.createElement("img");
-            toast.src = "/storage/images/unlocked.png";
-            toast.alt = "";
-            toast.onerror = function () { toast.style.visibility = "hidden"; }; // no image yet: nothing shows
-            toast.style.cssText = "position:fixed;top:10px;right:10px;z-index:1000;max-width:min(360px,calc(100vw - 20px));" +
-               "image-rendering:pixelated;transform:translateX(calc(100% + 40px));transition:transform .45s ease;";
-            document.body.appendChild(toast);
-
-            requestAnimationFrame(function () {
-               requestAnimationFrame(function () { toast.style.transform = "translateX(0)"; });
-            });
-            setTimeout(function () {
-               toast.style.transform = "translateX(calc(100% + 40px))";
-               setTimeout(function () { toast.remove(); }, 500);
-            }, 5000);
-
-            // the browser might block sound until you've clicked the page - then it plays on a click while the popup is up
-            const sound = new Audio("/storage/mp3/unlocked.wav");
-            sound.volume = 0.6;
-            sound.play().catch(function () {
-               document.addEventListener("pointerdown", function () { if (toast.isConnected) sound.play().catch(function () {}); }, { once: true });
+         function get(path, params, signal) {
+            const query = new URLSearchParams(Object.assign({ api_key: KEY, include_adult: "false", sort_by: "popularity.desc" }, params || {}));
+            return fetch(API + path + "?" + query, { signal: signal }).then(function (response) {
+               if (!response.ok) throw new Error("tmdb " + response.status);
+               return response.json();
             });
          }
 
-         function showCounter(step) {
-            if (step < 1) return;
-            // how far into the story you are - the total stays hidden until the end
-            const counter = document.createElement("div");
-            counter.textContent = step + " / " + (step >= lines.length ? lines.length : "???");
-            counter.style.cssText = "position:fixed;right:18px;bottom:14px;color:rgba(255,255,255,0.35);font:13px Poppins,Arial,sans-serif;";
-            document.body.appendChild(counter);
-
-            // start the story again
-            const reset = document.createElement("button");
-            reset.type = "button";
-            reset.textContent = "reset";
-            reset.style.cssText = "position:fixed;right:18px;bottom:34px;padding:0;border:0;background:none;color:rgba(255,255,255,0.3);font:12px Poppins,Arial,sans-serif;cursor:pointer;";
-            reset.addEventListener("mouseenter", function () { reset.style.color = "rgba(255,255,255,0.7)"; });
-            reset.addEventListener("mouseleave", function () { reset.style.color = "rgba(255,255,255,0.3)"; });
-            reset.addEventListener("click", function () {
-               localStorage.removeItem("moviesVisits");
-               localStorage.removeItem("moviesAskedAbout");
-               localStorage.removeItem("moviesEndUnlocked");
-               location.reload();
-            });
-            document.body.appendChild(reset);
+         // shows use name / first_air_date where movies use title / release_date
+         function typeOf(movie) { return movie._type || (movie.media_type === "tv" ? "tv" : "movie"); }
+         function tag(list, type) { return (list || []).map(function (m) { m._type = type || "movie"; return m; }); }
+         function nameOf(movie) { return movie.title || movie.name || ""; }
+         function year(movie) { return (movie.release_date || movie.first_air_date || "").slice(0, 4); }
+         function showUsable(show) {
+            const today = new Date().toISOString().slice(0, 10);
+            return Number.isSafeInteger(show.id) && show.id > 0 && !show.adult && show.backdrop_path &&
+               /^\d{4}-\d{2}-\d{2}$/.test(show.first_air_date || "") && show.first_air_date <= today;
+         }
+         // coming soon: films that aren't out yet (no watch button for these)
+         function soonUsable(movie) {
+            const today = new Date().toISOString().slice(0, 10);
+            return movie && Number.isSafeInteger(movie.id) && movie.id > 0 && !movie.adult && movie.backdrop_path &&
+               /^\d{4}-\d{2}-\d{2}$/.test(movie.release_date || "") && movie.release_date > today;
+         }
+         function soonDate(movie) {
+            const d = new Date(movie.release_date + "T00:00:00");
+            return "out " + d.getDate() + " " + d.toLocaleString("en-GB", { month: "short" }).toLowerCase() +
+               (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "");
+         }
+         function rowFilter(def) {
+            return def.soon ? function (m) { m._soon = true; return soonUsable(m); } : usable;
+         }
+         function usable(movie) {
+            if (!movie) return false;
+            if (typeOf(movie) === "tv") return showUsable(movie);
+            return movie.backdrop_path && nexusMovieAvailability.eligible(movie);
          }
 
-         // once ever: nexus asks about your last game instead of the next story line.
-         // the story doesn't move on, so the next visit carries on where it was
-         if (visits > 0 && recent && recent.title && !localStorage.getItem("moviesAskedAbout")) {
-            localStorage.setItem("moviesAskedAbout", "true");
-            subtitle.textContent = "how was " + recent.title + "?";
-            showCounter(Math.min(visits - 1, lines.length));
-            return;
+         function el(tag, cls, text) {
+            const node = document.createElement(tag);
+            if (cls) node.className = cls;
+            if (text) node.textContent = text;
+            return node;
          }
 
-         // changed the theme since last time? nexus notices (story doesn't move on)
-         const themeNow = localStorage.getItem("nexusTheme") || "default";
-         const themeBefore = localStorage.getItem("moviesLastTheme");
-         localStorage.setItem("moviesLastTheme", themeNow);
-         if (visits > 0 && themeBefore && themeBefore !== themeNow) {
-            subtitle.textContent = "oh you changed the theme. it's nice";
-            showCounter(Math.min(visits - 1, lines.length));
-            return;
+         // ---------- cards ----------
+         function card(movie) {
+            const button = el("button", "mv-card");
+            button.type = "button";
+            button.setAttribute("aria-label", nameOf(movie));
+            const img = el("img");
+            img.loading = "lazy";
+            img.alt = "";
+            img.src = IMG + "w500" + movie.backdrop_path;
+            const label = el("span", "", nameOf(movie));
+            if (movie._soon) label.append(el("small", "mv-date", soonDate(movie)));
+            button.append(img, label);
+            button.addEventListener("click", function () { openMovie(movie.id, false, typeOf(movie)); });
+            return button;
          }
 
-         localStorage.setItem("moviesVisits", visits + 1);
+         function rankCard(movie, index) {
+            const button = el("button", "mv-card mv-rank");
+            button.type = "button";
+            button.setAttribute("aria-label", (index + 1) + ". " + nameOf(movie));
+            const img = el("img");
+            img.loading = "lazy";
+            img.alt = "";
+            img.src = IMG + "w342" + movie.poster_path;
+            button.append(el("b", "", String(index + 1)), img);
+            button.addEventListener("click", function () { openMovie(movie.id, false, typeOf(movie)); });
+            return button;
+         }
 
-         if (visits > 0) {
-            subtitle.textContent = lines[Math.min(visits - 1, lines.length - 1)];
-            showCounter(Math.min(visits, lines.length));
-
-            // reached the end of the story for the first time
-            if (visits >= lines.length && !localStorage.getItem("moviesEndUnlocked")) {
-               localStorage.setItem("moviesEndUnlocked", "true");
-               showUnlocked();
-            }
-
-            // you get to answer this one
-            if (subtitle.textContent.startsWith("do you not have games to play?")) {
-               const answers = {
-                  yes: "then go play them. i'll still be here",
-                  no: "...there's literally a whole page of them. go look",
-               };
-               const row = document.createElement("div");
-               row.style.cssText = "display:flex;gap:12px;margin-top:22px;";
-               Object.keys(answers).forEach(function (answer) {
-                  const button = document.createElement("button");
-                  button.type = "button";
-                  button.textContent = answer;
-                  button.style.cssText = "min-width:84px;padding:9px 0;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.05);color:#fff;font:500 15px Poppins,Arial,sans-serif;cursor:pointer;";
-                  button.addEventListener("click", function () {
-                     subtitle.textContent = answers[answer];
-                     row.remove();
-                     setTimeout(takeYouToGames, 1200);
-                  });
-                  row.appendChild(button);
+         function row(def, movies) {
+            const section = el("section", "mv-row");
+            const heading = el("h3");
+            const open = el("button");
+            open.type = "button";
+            open.append(document.createTextNode(def.title + " "), el("small", "", "see all \u203a"));
+            open.addEventListener("click", function () { openAll(def); });
+            heading.append(open);
+            section.append(heading);
+            const wrap = el("div", "mv-track-wrap");
+            const track = el("div", "mv-track");
+            const list = def.rank ? movies.filter(function (m) { return m.poster_path; }).slice(0, 10) : movies;
+            list.forEach(function (movie, i) { track.append(def.rank ? rankCard(movie, i) : card(movie)); });
+            ["left", "right"].forEach(function (side) {
+               const arrow = el("button", "mv-arrow " + side);
+               arrow.type = "button";
+               arrow.setAttribute("aria-label", "scroll " + side);
+               arrow.innerHTML = side === "left" ? "&#10094;" : "&#10095;";
+               arrow.addEventListener("click", function () {
+                  track.scrollBy({ left: (side === "left" ? -1 : 1) * track.clientWidth * 0.85, behavior: "smooth" });
                });
-               // under the small note, with room to breathe
-               (document.querySelector(".wip p") || subtitle).after(row);
+               wrap.append(arrow);
+            });
+            wrap.prepend(track);
+            section.append(wrap);
+            if (def.auto) autoScroll(track);
+            return section;
+         }
+
+         // a row that slowly drifts sideways on its own. the cards sit on a "belt" that's moved
+         // with transform (smooth, not pixel steps) and are doubled so it loops without a jump.
+         // it stops while the mouse (or a finger) is on it, or the tab is hidden
+         function autoScroll(track) {
+            const originals = Array.prototype.slice.call(track.children);
+            if (originals.length < 4) return;
+            const belt = el("div", "mv-belt");
+            originals.forEach(function (child) { belt.append(child); });
+            originals.forEach(function (child) {
+               const copy = child.cloneNode(true);
+               copy.setAttribute("aria-hidden", "true");
+               copy.tabIndex = -1;
+               copy.addEventListener("click", function () { child.click(); });
+               belt.append(copy);
+            });
+            track.append(belt);
+            track.classList.add("mv-auto");
+
+            // stretch the row from the left edge of the screen to the right edge
+            function fit() {
+               track.style.marginLeft = "0px";
+               track.style.width = "";
+               const left = track.getBoundingClientRect().left;
+               track.style.marginLeft = (-left) + "px";
+               track.style.width = document.documentElement.clientWidth + "px";
+            }
+            // the row isn't on the page yet when this runs - measure once it is
+            requestAnimationFrame(fit);
+            setTimeout(fit, 500);
+            addEventListener("resize", fit);
+
+            const SPEED = 40; // px per second
+            let pos = 0;
+            let paused = false;
+            let last = performance.now();
+
+            function setWidth() {
+               return belt.children[originals.length].offsetLeft - belt.children[0].offsetLeft;
+            }
+
+            function place() {
+               const w = setWidth();
+               if (w > 0) pos = ((pos % w) + w) % w;
+               belt.style.transform = "translate3d(" + (-pos) + "px,0,0)";
+            }
+
+            // the d-pad / keyboard picked a card in this row: slide it into view
+            track._show = function (card) {
+               const gap = window.innerWidth * 0.04 + 8;
+               const left = card.offsetLeft - belt.children[0].offsetLeft;
+               if (left - gap < pos) pos = left - gap;
+               else if (left + card.offsetWidth + gap > pos + track.clientWidth) pos = left + card.offsetWidth + gap - track.clientWidth;
+               place();
+            };
+
+            const pause = function () { paused = true; };
+            const play = function () { paused = false; last = performance.now(); };
+            track.addEventListener("mouseenter", pause);
+            track.addEventListener("mouseleave", play);
+            track.addEventListener("focusin", pause);
+            track.addEventListener("focusout", play);
+            track.addEventListener("touchstart", pause, { passive: true });
+            track.addEventListener("touchend", function () { setTimeout(play, 2500); });
+
+            // the arrows jump it along instead of scrolling
+            track.parentElement.querySelectorAll(".mv-arrow").forEach(function (arrow) {
+               const fresh = arrow.cloneNode(true);
+               arrow.replaceWith(fresh);
+               fresh.addEventListener("mouseenter", pause);
+               fresh.addEventListener("mouseleave", play);
+               fresh.addEventListener("click", function () {
+                  pos += (fresh.classList.contains("left") ? -1 : 1) * track.clientWidth * 0.85;
+                  place();
+               });
+            });
+
+            function step(now) {
+               const dt = Math.min(0.1, (now - last) / 1000);
+               last = now;
+               // only on the home rows (not while search results are showing)
+               if (!track.isConnected) return; // the rows were rebuilt
+               if (!paused && !document.hidden && results.hidden) {
+                  pos += SPEED * dt;
+                  place();
+               }
+               requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+         }
+
+         // ---------- featured film ----------
+         function showHero(movie) {
+            hero.style.backgroundImage = "url('" + IMG + "original" + movie.backdrop_path + "')";
+            $("mvHeroTitle").textContent = movie.title;
+            $("mvHeroOverview").textContent = movie.overview || "";
+            const meta = $("mvHeroMeta");
+            meta.replaceChildren();
+            if (movie.vote_average) meta.append(el("span", "mv-score", Math.round(movie.vote_average * 10) + "% rating"));
+            if (year(movie)) meta.append(el("span", "", year(movie)));
+            setWatchLink($("mvHeroWatch"), movie.id);
+            $("mvHeroInfo").onclick = function () { openMovie(movie.id); };
+            $("mvHeroPlay").onclick = function () { openMovie(movie.id, true); };
+            hero.hidden = false;
+         }
+
+         // the rows to show with the current settings. with an age rating, every movie row is
+         // fetched through "discover" (the only list TMDB can filter by rating) and shows are left out
+         function activeRows() {
+            const limit = ageLimit();
+            const today = new Date().toISOString().slice(0, 10);
+            const monthAgo = new Date(Date.now() - 45 * 864e5).toISOString().slice(0, 10);
+            return ROWS.filter(function (def) {
+               if (def.type === "tv" && (!prefs.shows || limit)) return false;
+               if (!prefs.horror && def.params && def.params.with_genres === 27) return false;
+               return true;
+            }).map(function (def) {
+               const out = Object.assign({}, def, { params: Object.assign({}, def.params || {}) });
+               if (def.region) out.params.region = REGION;
+               if (def.auto && !prefs.auto) out.auto = false;
+               if (limit && out.type !== "tv") {
+                  const extra = { certification_country: REGION, "certification.lte": limit };
+                  if (def.path === "trending/movie/week") extra.sort_by = "popularity.desc";
+                  if (def.path === "movie/popular") Object.assign(extra, { sort_by: "popularity.desc", page: 2 });
+                  if (def.path === "movie/now_playing") Object.assign(extra, { "primary_release_date.gte": monthAgo, "primary_release_date.lte": today, with_release_type: "2|3", region: REGION });
+                  if (def.path === "movie/top_rated") Object.assign(extra, { sort_by: "vote_average.desc", "vote_count.gte": 2000 });
+                  if (def.path === "movie/upcoming") Object.assign(extra, { "primary_release_date.gte": new Date(Date.now() + 864e5).toISOString().slice(0, 10), sort_by: "popularity.desc", region: REGION });
+                  out.path = "discover/movie";
+                  Object.assign(out.params, extra);
+               }
+               return out;
+            });
+         }
+
+         // checks a list of movies against the age rating (for search and "more like this",
+         // which TMDB can't filter itself). anything without a rating in this country is left out
+         function certOf(movie) {
+            const all = (movie.release_dates && movie.release_dates.results) || [];
+            const here = all.find(function (r) { return r.iso_3166_1 === REGION; });
+            const found = here && here.release_dates.map(function (d) { return d.certification; }).find(Boolean);
+            return found || "";
+         }
+         function allowedCert(cert) {
+            const limit = ageLimit();
+            if (!limit) return true;
+            const order = ageList().map(function (a) { return a[0]; });
+            // GB "12A" counts as 12
+            const value = REGION === "GB" && cert === "12A" ? "12" : cert;
+            const at = order.indexOf(value);
+            return at !== -1 && at <= order.indexOf(limit);
+         }
+         // official BBFC symbols (UK only) - see the credit line at the bottom of the page
+         const BBFC = { U: "u", PG: "pg", "12A": "12a", "12": "12", "15": "15", "18": "18", R18: "r18" };
+         function bbfcIcon(cert) {
+            const key = BBFC[String(cert).toUpperCase().trim()];
+            return REGION === "GB" && key ? "/storage/images/ratings/bbfc-" + key + ".svg" : null;
+         }
+
+         // the same badge as a tiny picture, for the age dropdown
+         const BADGE_COLOURS = { all: ["#0f9d58", "#fff"], pg: ["#f4b400", "#111"], teen: ["#f2711c", "#fff"], mid: ["#e0367f", "#fff"], adult: ["#d93025", "#fff"], x: ["#000", "#fff"], "": ["#3a3a3a", "#fff"] };
+         // us: a black-on-white box with the rating in it
+         function mpaIcon(cert) {
+            const text = String(cert).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+            const size = text.length > 4 ? 10 : text.length > 2 ? 12 : 17;
+            const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">' +
+               '<rect x="2" y="2" width="36" height="36" rx="3" fill="#fff" stroke="#000" stroke-width="3"/>' +
+               '<text x="20" y="21" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-weight="900" font-size="' + size + '" fill="#000">' + text + "</text></svg>";
+            return "data:image/svg+xml," + encodeURIComponent(svg);
+         }
+
+         function badgeIcon(cert) {
+            const official = bbfcIcon(cert);
+            if (official) return official;
+            if (REGION === "US") return mpaIcon(cert);
+            const c = BADGE_COLOURS[ageColour(cert)] || BADGE_COLOURS[""];
+            const text = String(cert);
+            const size = text.length > 3 ? 11 : text.length > 2 ? 13 : 16;
+            const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">' +
+               '<rect width="40" height="40" rx="9" fill="' + c[0] + '"/>' +
+               '<text x="20" y="21" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-weight="800" font-size="' + size + '" fill="' + c[1] + '">' +
+               text.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text></svg>";
+            return "data:image/svg+xml," + encodeURIComponent(svg);
+         }
+
+         // which colour a rating gets (uk, us, ireland, australia and tv ratings)
+         function ageColour(cert) {
+            const c = String(cert).toUpperCase().replace(/\s/g, "");
+            if (/^(U|G|TV-Y|TV-G|0|AL|A|T|E|L)$/.test(c)) return "all";
+            if (/^(PG|TV-Y7|TV-Y7-FV|TV-PG|6|6\+|7|9)$/.test(c)) return "pg";
+            if (/^(12A?|PG-13|TV-14|14A|M|R13|12\+?|13|14\+?)$/.test(c)) return "teen";
+            if (/^(15A?|16|MA15\+|R16|16\+)$/.test(c)) return "mid";
+            if (/^(18A?|R|TV-MA|R18\+|18\+|NC-17)$/.test(c)) return "adult";
+            if (/^(R18|X|XXX)$/.test(c)) return "x";
+            return "";
+         }
+
+         function ageCheck(list, signal) {
+            if (!ageLimit()) return Promise.resolve(list);
+            const movies = list.filter(function (m) { return typeOf(m) === "movie"; }).slice(0, 15);
+            return Promise.all(movies.map(function (m) {
+               return get("movie/" + m.id + "/release_dates", {}, signal).then(function (data) {
+                  return allowedCert(certOf({ release_dates: data })) ? m : null;
+               }).catch(function () { return null; });
+            })).then(function (checked) { return checked.filter(Boolean); });
+         }
+
+         function loadHome() {
+            const ROWS_NOW = activeRows();
+            const jobs = ROWS_NOW.map(function (def) {
+               return get(def.path, def.params).then(function (data) {
+                  return tag(data.results, def.type).filter(rowFilter(def)).sort(def.soon ? function (a, b) { return a.release_date < b.release_date ? -1 : 1; } : function () { return 0; });
+               }).catch(function () { return []; });
+            });
+            Promise.all(jobs).then(function (lists) {
+               // the featured spot stays a movie
+               const candidates = [...new Map(lists.flat().filter(m => typeOf(m) === "movie").map(movie => [movie.id, movie])).values()];
+               const random = prefs.random || new URLSearchParams(location.search).get("pick") === "1";
+               const featured = random ? candidates[Math.floor(Math.random() * candidates.length)]
+                  : (lists[0][0] || candidates[0]);
+               if (featured) {
+                  $("mvHeroTag").textContent = random ? "random pick" : "featured movie";
+                  showHero(featured);
+                  hero.hidden = Boolean($("mvSearch").value.trim());
+               }
+               lists.forEach(function (movies, i) {
+                  if (movies.length) rows.append(row(ROWS_NOW[i], movies));
+               });
+               status.textContent = rows.children.length ? "" : "couldn't load movies - check your connection and try again";
+            });
+         }
+
+         // ---------- search ----------
+         function search(text) {
+            if (allDef) closeAll(true);
+            clearTimeout(searchTimer);
+            if (searchRequest) searchRequest.abort();
+            const query = text.trim();
+            const home = !query;
+            rows.hidden = home ? false : true;
+            hero.hidden = home ? !$("mvHeroTitle").textContent : true;
+            results.hidden = home;
+            if (home) { status.textContent = ""; return; }
+            status.textContent = "searching...";
+            searchTimer = setTimeout(function () {
+               const controller = new AbortController();
+               searchRequest = controller;
+               get("search/multi", { query: query }, controller.signal).then(function (data) {
+                  const found = (data.results || []).filter(function (m) {
+                     if (m.media_type !== "movie" && m.media_type !== "tv") return false;
+                     if (m.media_type === "tv" && (!prefs.shows || ageLimit())) return false;
+                     m._type = m.media_type;
+                     return usable(m);
+                  });
+                  return ageCheck(found, controller.signal);
+               }).then(function (movies) {
+                  if (controller.signal.aborted) return;
+                  results.replaceChildren.apply(results, movies.map(function (m) { return card(m); }));
+                  status.textContent = movies.length ? "" : "nothing found";
+               }).catch(function (error) {
+                  if (error.name !== "AbortError") status.textContent = "couldn't search - try again";
+               });
+            }, 300);
+         }
+
+         $("mvSearch").addEventListener("input", function (event) { search(event.target.value); });
+         $("mvSearchForm").addEventListener("submit", function (event) { event.preventDefault(); search($("mvSearch").value); });
+
+         // ---------- details popup ----------
+         function trailerOf(movie) {
+            const videos = (movie.videos && movie.videos.results) || [];
+            const yt = videos.filter(function (v) { return v.site === "YouTube"; });
+            return yt.find(function (v) { return v.type === "Trailer" && v.official; }) ||
+               yt.find(function (v) { return v.type === "Trailer"; }) || yt[0] || null;
+         }
+
+         function playTrailer(direct = false) {
+            const trailer = current && trailerOf(current);
+            if (!trailer || !/^[A-Za-z0-9_-]{11}$/.test(trailer.key)) return;
+            const existingFrame = media.querySelector("iframe");
+            const frame = existingFrame || document.createElement("iframe");
+            frame.title = nameOf(current) + " trailer";
+            frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+            frame.allowFullscreen = true;
+            frame.referrerPolicy = "strict-origin-when-cross-origin";
+            const trailerUrl = new URL("https://www.youtube-nocookie.com/embed/" + trailer.key);
+            trailerUrl.search = new URLSearchParams({ autoplay: "1", rel: "0", origin: location.origin, widget_referrer: location.origin });
+            $("mvTrailerActions").hidden = direct;
+            if (!direct) window.nexusKeepUltravioletConnected?.();
+            frame.src = direct ? trailerUrl.href
+               : "/ultraviolet/index.html?embed=1#" + encodeURIComponent(trailerUrl.href);
+            if (!existingFrame) media.append(frame);
+            media.classList.add("playing");
+            media.querySelector(".mv-media-body").hidden = true;
+         }
+
+         function provider(item, kind, link) {
+            const a = el("a", "mv-provider");
+            a.href = link;
+            a.target = "_blank";
+            a.rel = "noopener";
+            const img = el("img");
+            img.alt = "";
+            img.src = IMG + "w92" + item.logo_path;
+            const name = el("span", "", item.provider_name + " ");
+            name.append(el("small", "", kind));
+            a.append(img, name);
+            return a;
+         }
+
+         function fillProviders(movie) {
+            const box = $("mvProviders");
+            box.replaceChildren();
+            const all = movie["watch/providers"] && movie["watch/providers"].results;
+            const here = all && (all[REGION] || all.US);
+            if (!here) { box.append(el("p", "mv-none", "not streaming anywhere in your country right now")); return; }
+            const seen = {};
+            [["free", "free"], ["ads", "free with ads"], ["flatrate", "subscription"], ["rent", "rent"], ["buy", "buy"]].forEach(function (pair) {
+               (here[pair[0]] || []).forEach(function (item) {
+                  if (seen[item.provider_id]) return;
+                  seen[item.provider_id] = true;
+                  box.append(provider(item, pair[1], here.link));
+               });
+            });
+            if (!box.children.length) box.append(el("p", "mv-none", "not streaming anywhere in your country right now"));
+         }
+
+         function openMovie(id, autoplay, type) {
+            type = type === "tv" ? "tv" : "movie";
+            detailsRequest?.abort();
+            const request = new AbortController();
+            detailsRequest = request;
+            $("mvTrailerActions").hidden = true;
+            current = null;
+            setWatchLink($("mvWatch"), null);
+            media.querySelectorAll("iframe").forEach(function (f) { f.remove(); });
+            media.classList.remove("playing");
+            media.querySelector(".mv-media-body").hidden = false;
+            media.style.backgroundImage = "";
+            $("mvTitle").textContent = "loading...";
+            $("mvMeta").replaceChildren();
+            $("mvOverview").textContent = "";
+            $("mvSide").replaceChildren();
+            $("mvProviders").replaceChildren();
+            $("mvMore").replaceChildren();
+            $("mvPlay").hidden = true;
+            modal.classList.add("open");
+            modal.scrollTop = 0;
+            document.documentElement.style.overflow = "hidden";
+
+            get(type + "/" + id, { append_to_response: "videos,watch/providers,recommendations,credits" + (type === "movie" ? ",release_dates" : ",content_ratings") }, request.signal).then(function (movie) {
+               if (request.signal.aborted) return;
+               movie._type = type;
+               current = movie;
+               // the watch button is for movies only
+               setWatchLink($("mvWatch"), type === "movie" && usable(movie) ? movie.id : null);
+               if (movie.backdrop_path) media.style.backgroundImage = "url('" + IMG + "w1280" + movie.backdrop_path + "')";
+               $("mvTitle").textContent = nameOf(movie);
+               $("mvPlay").hidden = !trailerOf(movie);
+
+               const meta = $("mvMeta");
+               const age = type === "movie" ? certOf(movie) : (function () {
+                  const list = (movie.content_ratings && movie.content_ratings.results) || [];
+                  const here = list.find(function (r) { return r.iso_3166_1 === REGION; }) || list.find(function (r) { return r.iso_3166_1 === "US"; });
+                  return here ? here.rating : "";
+               })();
+               if (age) {
+                  const official = type === "movie" ? bbfcIcon(age) : null;
+                  let badge;
+                  if (official) {
+                     badge = el("img", "mv-age-img");
+                     badge.src = official;
+                     badge.alt = "BBFC " + age;
+                  } else if (REGION === "US") {
+                     badge = el("span", "mv-age mpa", age);
+                  } else {
+                     badge = el("span", "mv-age " + ageColour(age), age);
+                  }
+                  badge.title = "rated " + age + " (" + REGION + ")";
+                  meta.append(badge);
+               }
+               if (movie.vote_average) meta.append(el("span", "mv-score", Math.round(movie.vote_average * 10) + "% rating"));
+               if (year(movie)) meta.append(el("span", "", year(movie)));
+               if (movie.runtime) meta.append(el("span", "", Math.floor(movie.runtime / 60) + "h " + (movie.runtime % 60) + "m"));
+               if (movie.number_of_seasons) meta.append(el("span", "", movie.number_of_seasons + (movie.number_of_seasons === 1 ? " season" : " seasons")));
+               if (type === "tv" && movie.number_of_episodes) meta.append(el("span", "", movie.number_of_episodes + " episodes"));
+               $("mvOverview").textContent = movie.overview || "no description yet";
+
+               const side = $("mvSide");
+               const cast = ((movie.credits && movie.credits.cast) || []).slice(0, 4).map(function (c) { return c.name; }).join(", ");
+               const genres = (movie.genres || []).map(function (g) { return g.name.toLowerCase(); }).join(", ");
+               [["cast: ", cast], ["genres: ", genres]].forEach(function (pair) {
+                  if (!pair[1]) return;
+                  const line = el("div");
+                  line.append(el("b", "", pair[0]), document.createTextNode(pair[1]));
+                  side.append(line);
+               });
+
+               fillProviders(movie);
+
+               ageCheck(tag(movie.recommendations && movie.recommendations.results, type).filter(usable), request.signal).then(function (list) {
+                  if (request.signal.aborted) return;
+                  const more = list.slice(0, 9);
+                  if (more.length) more.forEach(function (m) { $("mvMore").append(card(m)); });
+                  else $("mvMore").append(el("p", "mv-none", "nothing similar found"));
+               });
+
+               if (autoplay) playTrailer();
+            }).catch(function () {
+               if (!request.signal.aborted) $("mvTitle").textContent = "couldn't load this " + (type === "tv" ? "show" : "movie");
+            });
+         }
+
+         function closeMovie() {
+            detailsRequest?.abort();
+            detailsRequest = null;
+            setWatchLink($("mvWatch"), null);
+            modal.classList.remove("open");
+            $("mvTrailerActions").hidden = true;
+            media.querySelectorAll("iframe").forEach(function (f) { f.remove(); });
+            document.documentElement.style.overflow = "";
+            current = null;
+         }
+
+         $("mvPlay").addEventListener("click", function () { playTrailer(); });
+         $("mvTrailerInline").addEventListener("click", function () { playTrailer(true); });
+         $("mvClose").addEventListener("click", closeMovie);
+         modal.addEventListener("click", function (event) { if (event.target === modal) closeMovie(); });
+         document.addEventListener("keydown", function (event) { if (event.key === "Escape" && modal.classList.contains("open")) closeMovie(); });
+
+         // ---------- settings popup ----------
+         const settings = $("mvsModal");
+         function fillAges() {
+            const select = $("mvsAge");
+            select.replaceChildren();
+            const all = el("option", "", "all ages");
+            all.value = "all";
+            select.append(all);
+            ageList().forEach(function (a) {
+               const option = el("option", "", "up to " + a[1]);
+               option.value = a[0];
+               option.dataset.icon = badgeIcon(a[0]);
+               select.append(option);
+            });
+            if (select.nxRebuild) select.nxRebuild();
+            select.value = ageLimit() || "all";
+            $("mvsAgeHint").textContent = ageLimit() ? "up to " + select.selectedOptions[0].textContent.replace("up to ", "") + " in the " + (REGION === "US" ? "us" : "uk") : "all ages shown";
+         }
+         function showPrefs() {
+            $("mvsRegion").value = REGION;
+            $("mvsShows").checked = prefs.shows;
+            $("mvsHorror").checked = prefs.horror;
+            $("mvsRandom").checked = prefs.random;
+            $("mvsAuto").checked = prefs.auto;
+            fillAges();
+         }
+         function savePrefs() {
+            try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
+            REGION = pickRegion();
+            if (prefs.age !== "all" && !ageLimit()) prefs.age = "all"; // that rating isn't used in the new country
+            showPrefs();
+            rows.replaceChildren();
+            status.textContent = "loading movies...";
+            loadHome();
+            if ($("mvSearch").value.trim()) search($("mvSearch").value);
+         }
+         $("mvsAge").addEventListener("change", function (e) { prefs.age = e.target.value; savePrefs(); });
+         $("mvsRegion").addEventListener("change", function (e) { prefs.region = e.target.value; savePrefs(); });
+         [["mvsShows", "shows"], ["mvsHorror", "horror"], ["mvsRandom", "random"], ["mvsAuto", "auto"]].forEach(function (pair) {
+            $(pair[0]).addEventListener("change", function (e) { prefs[pair[1]] = e.target.checked; savePrefs(); });
+         });
+         $("mvsReset").addEventListener("click", function () { prefs = Object.assign({}, DEFAULTS); savePrefs(); });
+
+         // turning horror ON lets a few ghosts out of the switch. each one drifts up on its own
+         // smooth path (a slow sideways sway, not fixed points), fading in and then out.
+         // turning it off (or it already being on) does nothing
+         function ghosts(from) {
+            const box = from.getBoundingClientRect();
+            const startX = box.left + box.width / 2;
+            const startY = box.top + box.height / 2;
+            const count = 4;
+            for (let i = 0; i < count; i++) {
+               const ghost = document.createElement("i");
+               ghost.className = "fa-solid fa-ghost";
+               ghost.setAttribute("aria-hidden", "true");
+               const size = 15 + Math.random() * 9;
+               ghost.style.cssText = "position:fixed;left:0;top:0;z-index:1100;pointer-events:none;color:#fff;" +
+                  "font-size:" + size + "px;opacity:0;will-change:transform,opacity;";
+               document.body.appendChild(ghost);
+
+               const life = 2600 + Math.random() * 900;     // ms
+               const rise = 150 + Math.random() * 90;       // px up
+               const lean = (Math.random() - 0.5) * 70;     // overall sideways drift
+               const sway = 10 + Math.random() * 10;        // side-to-side size
+               const swaySpeed = 1.2 + Math.random() * 0.6; // sways per life
+               const phase = Math.random() * Math.PI * 2;
+               const peak = 0.55 + Math.random() * 0.25;    // how solid it gets
+               const delay = i * 260 + Math.random() * 120;
+               let begin = null;
+
+               function frame(now) {
+                  if (begin === null) begin = now + delay;
+                  const t = (now - begin) / life;
+                  if (t < 0) { requestAnimationFrame(frame); return; }
+                  if (t >= 1) { ghost.remove(); return; }
+                  // rises steadily, easing off a little near the top
+                  const up = rise * (1 - Math.pow(1 - t, 1.6));
+                  const x = lean * t + Math.sin(phase + t * swaySpeed * Math.PI * 2) * sway;
+                  const tilt = Math.cos(phase + t * swaySpeed * Math.PI * 2) * 8;
+                  // quick soft fade in, long fade out
+                  const fade = t < 0.18 ? t / 0.18 : t > 0.5 ? 1 - (t - 0.5) / 0.5 : 1;
+                  ghost.style.transform = "translate(" + (startX - size / 2 + x) + "px," + (startY - size / 2 - up) + "px) rotate(" + tilt + "deg)";
+                  ghost.style.opacity = String(peak * fade * fade);
+                  requestAnimationFrame(frame);
+               }
+               requestAnimationFrame(frame);
             }
          }
-      })();
-   </script>
-
-   <script>
-      // poke nexus's line and he says something back, then goes back to what he was saying
-      (function () {
-         const subtitle = document.querySelector(".games-title");
-         const replies = [
-            "don't poke me",
-            "that tickles",
-            "hey",
-            "i'm working here",
-            "do you click everything you see?",
-            "stop that",
-            "ow",
-            "very funny",
-            "i will tell the movie guy",
-            "...",
-         ];
-         let original = null;
-         let timer = null;
-         let last = -1;
-
-         subtitle.style.cursor = "pointer";
-         subtitle.addEventListener("click", function () {
-            if (original === null) original = subtitle.textContent;
-            let pick;
-            do {
-               pick = Math.floor(Math.random() * replies.length);
-            } while (pick === last && replies.length > 1);
-            last = pick;
-            subtitle.textContent = replies[pick];
-            clearTimeout(timer);
-            timer = setTimeout(function () {
-               subtitle.textContent = original;
-               original = null;
-            }, 2000);
+         $("mvsHorror").addEventListener("change", function (e) {
+            if (e.target.checked) ghosts(e.target.nextElementSibling || e.target.closest(".mvs-item"));
          });
+         $("mvSettingsOpen").addEventListener("click", function () { showPrefs(); settings.classList.add("open"); });
+         $("mvsClose").addEventListener("click", function () { settings.classList.remove("open"); });
+         settings.addEventListener("click", function (event) { if (event.target === settings) settings.classList.remove("open"); });
+         document.addEventListener("keydown", function (event) { if (event.key === "Escape") settings.classList.remove("open"); });
+
+         // ---------- "see all": a full grid for one row, more loads as you scroll ----------
+         let allDef = null;
+         let allPage = 0;
+         let allLoading = false;
+         let allSeen = null;
+         let allDone = false;
+         let allScroll = 0;
+         const allHead = $("mvAllHead");
+
+         function openAll(def) {
+            allDef = def;
+            allPage = 0;
+            allSeen = new Set();
+            allDone = false;
+            allScroll = window.scrollY;
+            $("mvAllTitle").textContent = def.title;
+            rows.hidden = true;
+            hero.hidden = true;
+            allHead.hidden = false;
+            results.hidden = false;
+            results.replaceChildren();
+            status.textContent = "";
+            window.scrollTo(0, 0);
+            loadAllPage();
+         }
+
+         function closeAll(keepView) {
+            allDef = null;
+            allHead.hidden = true;
+            results.hidden = true;
+            results.replaceChildren();
+            status.textContent = "";
+            if (!keepView) {
+               rows.hidden = false;
+               hero.hidden = !$("mvHeroTitle").textContent;
+               window.scrollTo(0, allScroll);
+            }
+         }
+
+         function loadAllPage() {
+            if (!allDef || allLoading || allDone) return;
+            const def = allDef;
+            allLoading = true;
+            allPage += 1;
+            status.textContent = "loading...";
+            get(def.path, Object.assign({}, def.params, { page: allPage })).then(function (data) {
+               if (def !== allDef) return;
+               const list = tag(data.results, def.type).filter(rowFilter(def));
+               list.forEach(function (m) {
+                  if (allSeen.has(m.id)) return;
+                  allSeen.add(m.id);
+                  results.append(card(m, def.type));
+               });
+               allDone = allPage >= Math.min(data.total_pages || 1, 15);
+               status.textContent = allDone ? (results.children.length ? "that's everything" : "nothing here") : "";
+            }).catch(function () {
+               status.textContent = "couldn't load more - try again";
+               allPage -= 1;
+            }).finally(function () {
+               allLoading = false;
+               if (def === allDef) checkMore();
+            });
+         }
+
+         function checkMore() {
+            if (!allDef) return;
+            const rect = $("mvMoreSentinel").getBoundingClientRect();
+            if (rect.top < window.innerHeight + 600) loadAllPage();
+         }
+         window.addEventListener("scroll", checkMore, { passive: true });
+         $("mvBack").addEventListener("click", function () { closeAll(); });
+
+         // ---------- d-pad / keyboard: move between cards and buttons ----------
+         // arrows (or the d-pad) pick the nearest thing in that direction, A / enter opens it,
+         // B / escape goes back. the picked card gets the white ring
+         let picked = null;
+         let pickedBeforePopup = null;
+         const PICKABLE = ".mv-card, .mv-btn, .mv-row h3 button, .mv-back, .mv-settings-btn, #mvClose, .mv-provider";
+         // in the settings popup: the close button, each switch row, the dropdowns and reset
+         const SETTINGS_PICKABLE = ".mvs-close, label.mvs-item:not(:has(.nx-select)), .nx-select-button, .mvs-reset";
+         function openDropdown() { return settings.querySelector(".nx-select.is-open"); }
+
+         function visible(node) {
+            if (node.closest("[hidden]") || node.getAttribute("aria-hidden") === "true") return false;
+            const r = node.getBoundingClientRect();
+            return r.width > 0 && r.height > 0;
+         }
+
+         function scope() {
+            if (modal.classList.contains("open")) return modal;
+            return document.querySelector("main.movies");
+         }
+
+         function candidates() {
+            if (settings.classList.contains("open")) {
+               const dropdown = openDropdown();
+               const list = dropdown ? dropdown.querySelectorAll(".nx-select-option") : settings.querySelectorAll(SETTINGS_PICKABLE);
+               return Array.prototype.filter.call(list, function (c) { return visible(c) && !c.disabled; });
+            }
+            return Array.prototype.filter.call(scope().querySelectorAll(PICKABLE), visible);
+         }
+
+         // A: press the picked thing. options close their dropdown, so go back to its button after
+         function press() {
+            if (!picked || !picked.isConnected) return;
+            const option = picked.classList.contains("nx-select-option") ? picked : null;
+            const wrap = option && option.closest(".nx-select");
+            const opener = picked.classList.contains("nx-select-button") ? picked : null;
+            picked.click();
+            if (wrap) pick(wrap.querySelector(".nx-select-button"));
+            else if (opener) {
+               const dropdown = opener.closest(".nx-select");
+               if (dropdown && dropdown.classList.contains("is-open")) {
+                  pick(dropdown.querySelector(".nx-select-option.is-selected") || dropdown.querySelector(".nx-select-option"));
+               }
+            }
+         }
+
+         function pick(node) {
+            if (picked) picked.classList.remove("is-picked");
+            picked = node;
+            document.body.classList.toggle("pad-mode", !!node);
+            if (!node) return;
+            node.classList.add("is-picked");
+            node.focus({ preventScroll: true });
+            const track = node.closest(".mv-track");
+            if (track && track._show) track._show(node);
+            else if (track) {
+               // slide the row so the picked card (and its ring) isn't cut off at either side
+               const gap = window.innerWidth * 0.04 + 12;
+               const t = track.getBoundingClientRect();
+               const c = node.getBoundingClientRect();
+               if (c.left - gap < t.left) track.scrollBy({ left: c.left - gap - t.left, behavior: "smooth" });
+               else if (c.right + gap > t.right) track.scrollBy({ left: c.right + gap - t.right, behavior: "smooth" });
+               if (c.top < 80 || c.bottom > window.innerHeight - 110) node.scrollIntoView({ block: "center", behavior: "smooth" });
+            }
+            else node.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+            if (track && track._show) {
+               const r = node.getBoundingClientRect();
+               if (r.top < 80 || r.bottom > window.innerHeight - 110) node.scrollIntoView({ block: "center", behavior: "smooth" });
+            }
+         }
+
+         function move(dir) {
+            const list = candidates();
+            if (!list.length) return;
+            if (!picked || !list.includes(picked)) {
+               // start with the first thing that's on screen
+               pick(list.find(function (c) { const r = c.getBoundingClientRect(); return r.top >= 0 && r.top < window.innerHeight; }) || list[0]);
+               return;
+            }
+            const from = picked.getBoundingClientRect();
+            const fx = from.left + from.width / 2;
+            const fy = from.top + from.height / 2;
+            let best = null;
+            let bestScore = Infinity;
+            let cy_ = 0;
+            list.forEach(function (c) {
+               if (c === picked) return;
+               const r = c.getBoundingClientRect();
+               const dx = r.left + r.width / 2 - fx;
+               const dy = r.top + r.height / 2 - fy;
+               let main, side;
+               if (dir === "left") { main = -dx; side = dy; }
+               else if (dir === "right") { main = dx; side = dy; }
+               else if (dir === "up") { main = -dy; side = dx; }
+               else { main = dy; side = dx; }
+               if (main <= 4) return;
+               // left / right only moves along the same line
+               // (anything that overlaps it up/down a bit counts as the same line)
+               if ((dir === "left" || dir === "right") && (r.bottom < from.top - 24 || r.top > from.bottom + 24)) return;
+               // sideways stays on the same row; up / down goes to the row above / below
+               const weight = dir === "left" || dir === "right" ? 6 : 0.6;
+               const score = main + Math.abs(side) * weight;
+               if (score < bestScore) { bestScore = score; best = c; }
+            });
+            if (best) pick(best);
+         }
+
+         function goBack() {
+            const dropdown = openDropdown();
+            if (dropdown) { const b = dropdown.querySelector(".nx-select-button"); b.click(); pick(b); return; }
+            if (settings.classList.contains("open")) { settings.classList.remove("open"); return; }
+            if (modal.classList.contains("open")) { closeMovie(); return; }
+            if (allDef) closeAll();
+         }
+
+         // remember which card opened the popup, and go back to it after
+         document.addEventListener("click", function (event) {
+            const opener = event.target.closest && event.target.closest(".mv-card");
+            if (opener && !modal.contains(opener)) pickedBeforePopup = opener;
+         }, true);
+         new MutationObserver(function () {
+            if (!modal.classList.contains("open") && picked && modal.contains(picked)) {
+               pick(pickedBeforePopup && pickedBeforePopup.isConnected ? pickedBeforePopup : null);
+            }
+         }).observe(modal, { attributes: true, attributeFilter: ["class"] });
+         new MutationObserver(function () {
+            if (!settings.classList.contains("open") && picked && settings.contains(picked)) pick($("mvSettingsOpen"));
+         }).observe(settings, { attributes: true, attributeFilter: ["class"] });
+
+         // the mouse takes over: drop the ring
+         document.addEventListener("mousemove", function (event) {
+            if (event.isTrusted && picked && Math.abs(event.movementX) + Math.abs(event.movementY) > 2) pick(null);
+         });
+
+         // keyboard
+         const KEYS = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
+         document.addEventListener("keydown", function (event) {
+            if (openDropdown()) return;
+            // enter on a switch row (labels can't take focus, so the browser won't do it)
+            if (event.key === "Enter" && picked && picked.matches("label.mvs-item")) { event.preventDefault(); press(); return; }
+            const dir = KEYS[event.key];
+            if (!dir) return;
+            const typing = event.target.matches && event.target.matches("input, textarea, select");
+            if (typing && dir !== "down") return;
+            event.preventDefault();
+            if (typing) event.target.blur();
+            move(dir);
+         });
+
+         // controller d-pad (the stick moves nexus's controller cursor instead)
+         (function () {
+            const BTN = { 12: "up", 13: "down", 14: "left", 15: "right" };
+            const held = {};
+            function pads() {
+               let list = [];
+               try { list = list.concat(Array.prototype.slice.call(navigator.getGamepads() || [])); } catch (e) {}
+               try { if (window.parent !== window) list = list.concat(Array.prototype.slice.call(window.parent.navigator.getGamepads() || [])); } catch (e) {}
+               return list.filter(function (p) { return p && p.connected; });
+            }
+            function cursorShowing() {
+               try { return !!(window.parent.nexusControllerCursorShown && window.parent.nexusControllerCursorShown()); } catch (e) { return false; }
+            }
+            function hideCursor() {
+               try { if (window.parent.nexusHideControllerCursor) window.parent.nexusHideControllerCursor(); } catch (e) {}
+            }
+            function loop(now) {
+               const pad = pads().sort(function (a, b) { return b.timestamp - a.timestamp; })[0];
+               if (pad && !document.hidden) {
+                  const swap = localStorage.getItem("nexusPadSwapAB") === "true";
+                  const button = function (index, action, repeat) {
+                     const down = !!(pad.buttons[index] && pad.buttons[index].pressed);
+                     const state = held[index];
+                     if (down && !state) { held[index] = { next: now + 380 }; action(); }
+                     else if (down && repeat && now >= state.next) { state.next = now + 120; action(); }
+                     else if (!down) delete held[index];
+                  };
+                  Object.keys(BTN).forEach(function (i) {
+                     button(Number(i), function () {
+                        hideCursor();
+                        move(BTN[i]);
+                     }, true);
+                  });
+                  // A opens the picked thing (unless the controller cursor is out - it clicks then)
+                  button(swap ? 1 : 0, function () { if (!cursorShowing()) press(); }, false);
+                  // B goes back
+                  button(swap ? 0 : 1, goBack, false);
+               }
+               requestAnimationFrame(loop);
+            }
+            requestAnimationFrame(loop);
+         })();
+
+         loadHome();
       })();
    </script>
 

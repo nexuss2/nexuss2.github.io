@@ -22,7 +22,7 @@
    <link href="/storage/css/settings.css?v=5" rel="stylesheet">
 
    <script src="/storage/js/cursor.js"></script>
-   <script src="/storage/themes/particles/theme.js?v=25"></script>
+   <script src="/storage/themes/particles/theme.js?v=26"></script><script src="/storage/js/wallpaper.js?v=2"></script>
    <script src="/storage/js/translate.js?v=2"></script>
    <style>
       /* ---------- page + grid ---------- */
@@ -647,7 +647,13 @@
 
             <div class="settings-card nav-style-card">
                <h2>nav bar</h2>
-               <p>show or hide the bottom bar</p>
+               <p>where the bar sits and when it shows</p>
+
+               <select id="navPositionSelect">
+                  <option value="bottom">bottom (default)</option>
+                  <option value="left">left</option>
+                  <option value="right">right</option>
+               </select>
 
                <select id="navStyleSelect">
                   <option value="always">always show</option>
@@ -688,6 +694,19 @@
                </label>
 
                <p class="setting-status" id="seasonalStatus">off - always uses the theme above</p>
+            </div>
+
+            <div class="settings-card wallpaper-card">
+               <h2>wallpaper</h2>
+               <p>use your own picture as the background</p>
+
+               <div class="button-row">
+                  <button id="wallpaperUpload" type="button">upload picture</button>
+                  <button id="wallpaperRemove" type="button">remove</button>
+               </div>
+
+               <input id="wallpaperFile" type="file" accept="image/*" hidden>
+               <p class="setting-status" id="wallpaperStatus">no wallpaper</p>
             </div>
 
             <div class="settings-card update-card">
@@ -745,6 +764,12 @@
             <div class="settings-card controller-card">
                <h2>controller</h2>
                <p>how a controller works in games</p>
+
+               <label class="switch-row">
+                  <span>controller mode</span>
+                  <input type="checkbox" id="padModeToggle">
+                  <span class="switch"></span>
+               </label>
 
                <label class="switch-row">
                   <span>works in every game</span>
@@ -1508,12 +1533,26 @@
 
          const navStyle = document.getElementById("navStyleSelect");
          const navStatus = document.getElementById("navStyleStatus");
+         const navPosition = document.getElementById("navPositionSelect");
 
          if (navStyle && navStatus) {
+            function side() {
+               return navPosition && navPosition.value !== "bottom" ? navPosition.value : "bottom";
+            }
+
             function showNav() {
                navStatus.textContent = navStyle.value === "games"
-                  ? "hides during games - move your mouse to the bottom to show it"
-                  : "always showing";
+                  ? "hides during games - move your mouse to the " + side() + " edge to show it"
+                  : "always showing on the " + side();
+            }
+
+            if (navPosition) {
+               const saved = read("nexusNavPosition");
+               navPosition.value = saved === "left" || saved === "right" ? saved : "bottom";
+               navPosition.addEventListener("change", function () {
+                  save("nexusNavPosition", navPosition.value);
+                  showNav();
+               });
             }
 
             navStyle.value = read("nexusNavStyle") === "games" ? "games" : "always";
@@ -1524,6 +1563,48 @@
                showNav();
             });
          }
+      }());
+   </script>
+   <script>
+      (function () {
+         const upload = document.getElementById("wallpaperUpload");
+         const remove = document.getElementById("wallpaperRemove");
+         const file = document.getElementById("wallpaperFile");
+         const status = document.getElementById("wallpaperStatus");
+         const wall = window.nexusWallpaper;
+
+         if (!upload || !remove || !file || !status || !wall) {
+            return;
+         }
+
+         function refresh() {
+            const on = wall.has();
+            status.textContent = on ? "using your picture" : "no wallpaper";
+            remove.disabled = !on;
+         }
+
+         upload.addEventListener("click", function () {
+            file.click();
+         });
+
+         file.addEventListener("change", function () {
+            const picked = file.files && file.files[0];
+            file.value = "";
+            if (!picked) {
+               return;
+            }
+
+            status.textContent = "saving...";
+            wall.save(picked).then(refresh).catch(function (error) {
+               status.textContent = (error && error.message) || "couldn't save that picture";
+            });
+         });
+
+         remove.addEventListener("click", function () {
+            wall.remove().then(refresh);
+         });
+
+         refresh();
       }());
    </script>
    <script type="module" src="../storage/themes/minecraft/theme.js?v=4"></script>
@@ -1802,6 +1883,12 @@
             deadValue.textContent = dead.value + "%";
             save("nexusPadDeadzone", String(dead.value / 100));
          });
+         // controller mode changes the whole site, so reload nexus to switch it
+         const padMode = on("padModeToggle", "change", function () {
+            save("nexusControllerMode", padMode.checked ? "true" : "false");
+            try { window.top.location.reload(); } catch (error) { location.reload(); }
+         });
+         if (padMode) padMode.checked = read("nexusControllerMode") === "true";
          if (padKeys) padKeys.checked = read("nexusControllerKeys") !== "false";
          if (padSwap) padSwap.checked = read("nexusPadSwapAB") === "true";
          if (dead) {

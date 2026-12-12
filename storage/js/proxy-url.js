@@ -45,6 +45,7 @@
    };
 
    window.nexusProxyName = proxyName;
+   window.nexusKeepUltravioletConnected = keepUltravioletConnected;
 
    if (window.top === window && proxyName() === "ultraviolet") keepUltravioletConnected();
 })();

@@ -367,7 +367,7 @@ body:has(#player-container) main {
    max-width: none;
    height: calc(100vh - 68px);
    margin: 0;
-   padding: 34px 44px 122px;
+   padding: 20px 36px 118px;
    display: flex;
    flex-direction: column;
    align-items: center;
@@ -375,20 +375,9 @@ body:has(#player-container) main {
    overflow: hidden !important;
 }
 
-body:has(#player-container) .source-box,
-body:has(#player-container) main > div:first-child {
-   width: 100%;
-   margin: 0 0 28px;
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   gap: 8px;
-   flex: 0 0 auto;
-}
-
 body:has(#player-container) #player-container {
-   width: min(1500px, calc(100vw - 88px));
-   height: min(600px, calc(100vh - 270px));
+   width: min(1540px, 100%);
+   height: min(660px, calc(100vh - 210px));
    aspect-ratio: 16 / 9;
    margin: 0 auto;
    border-radius: 18px;
@@ -468,17 +457,12 @@ body:has(#player-container) *::-webkit-scrollbar {
 
    body:has(#player-container) main {
       height: calc(100vh - 58px);
-      padding: 24px 18px 118px;
-   }
-
-   body:has(#player-container) .source-box,
-   body:has(#player-container) main > div:first-child {
-      margin-bottom: 20px;
+      padding: 16px 18px 108px;
    }
 
    body:has(#player-container) #player-container {
       width: calc(100vw - 36px);
-      height: min(500px, calc(100vh - 245px));
+      height: min(560px, calc(100vh - 185px));
       border-radius: 14px;
    }
 }
@@ -659,7 +643,7 @@ html:has(.movies-ui),
 
 @media (max-width: 560px) {
    .movies-ui:has(#player-container) nav h1 { font-size: .85rem; }
-   .movies-ui:has(#player-container) main { padding: 20px 12px; }
+   .movies-ui:has(#player-container) main { padding: 14px 12px; }
    .movies-ui:has(#player-container) #player-container {
       width: 100%;
       height: auto;
